@@ -11,7 +11,7 @@
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&family=Lora:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600&family=Kalam:wght@400&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&family=Lora:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --background:#ffffff; --foreground:#0a0a0a; --card:#ffffff; --card-muted:#f9f8f6; --accent:#f3f1ef;
@@ -303,8 +303,8 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
 .pinned .pin::after{display:none}
 .pinned .pin svg{display:block;width:28px;height:36px;fill:initial;stroke:initial}
 .pinned .info-h{display:block;font-size:11px;line-height:28px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:#77683a}
-/* v11: plain Geist (not handwritten), still sitting on the ruled lines */
-.pinned .info-v{margin-top:0;font-family:var(--sans);font-size:15px;line-height:28px;font-weight:400;color:#2b2716}
+/* handwritten, in the Frank system's handwriting face (Kalam), sitting on the ruled lines */
+.pinned .info-v{margin-top:0;font-family:"Kalam","Figtree",var(--sans);font-size:17px;line-height:28px;font-weight:400;color:#2b2716}
 @media (prefers-reduced-motion:no-preference){.opt.open .pinned{animation:pin-in .35s var(--ease-out) both}}
 @keyframes pin-in{from{opacity:0;transform:rotate(-.8deg) translateY(-6px)}to{opacity:1;transform:rotate(-.8deg)}}
 /* primary action + "Read our Guide" side by side under the note */
