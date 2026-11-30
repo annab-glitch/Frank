@@ -924,7 +924,7 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
     };
     // clicking the open option closes it (the stage keeps showing its scene); clicking a closed one opens it
     const close = o => { o.classList.remove("open"); $(".opt-head", o).setAttribute("aria-expanded", "false"); };
-    opts.forEach(o => $(".opt-head", o).addEventListener("click", () => { if (!o.classList.contains("open")) open(o);   /* one option always stays open: clicking the open one keeps it */ }));
+    opts.forEach(o => $(".opt-head", o).addEventListener("click", () => { o.classList.contains("open") ? close(o) : open(o); }));
   })();
   /* Entrance: the glasses arrive in "Welcome" and settle to "Ready"; then the content rises in.
      They look "Curious" while an option card is hovered, and nod when the link is copied. */
