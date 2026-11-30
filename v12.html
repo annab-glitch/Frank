@@ -622,7 +622,7 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
 .opt-head:hover .chev-d{background:#e8e3d7;color:#262626}
 
 
-/* v12 link scene (13s loop): 1 copy the link, the card goes away; 2 a compose window opens and the link is pasted;
+/* v12 link scene (9s loop): 1 copy the link, the card goes away; 2 a compose window opens and the link is pasted;
    3 Send; 4 the email flies off and interviews come in. One caption at a time says what is happening.
    Static (reduced motion): the compose window with the link pasted, and the interviews pill. */
 .s-link .lk-card{left:20px;top:118px;height:156px;opacity:0}
@@ -660,45 +660,45 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
   --x0:470px;--y0:400px; --x1:365px;--y1:236px; --x2:47px;--y2:184px; --x3:71px;--y3:244px}
 
 @media (prefers-reduced-motion:no-preference){
-  .s-link.play .lk-card{animation:lkcard 13s var(--ease-out) infinite both}
-  .s-link.play .x-copy{animation:lkcpbg 13s ease infinite both}
-  .s-link.play .cp-a{animation:lkcpa 13s ease infinite both}
-  .s-link.play .cp-b{animation:lkcpb 13s var(--ease-out) infinite both}
-  .s-link.play .em{animation:lkem 13s var(--ease-out) infinite both}
-  .s-link.play .em-url{animation:lkurl 13s var(--ease-out) infinite both}
-  .s-link.play .em-caret{display:block;animation:lkcaret 13s steps(1) infinite both}
-  .s-link.play .em-send{animation:lksdbg 13s ease infinite both}
-  .s-link.play .sd-a{animation:lksda 13s ease infinite both}
-  .s-link.play .sd-b{animation:lksdb 13s var(--ease-out) infinite both}
-  .s-link.play .em-toast{animation:lktoast 13s var(--ease-out) infinite both}
-  .s-link.play .m-back{animation:lkback 13s var(--ease-out) infinite both}
-  .s-link.play .a1{animation:lka1 13s var(--ease-out) infinite both}
-  .s-link.play .a2{animation:lka2 13s var(--ease-out) infinite both}
-  .s-link.play .a3{animation:lka3 13s var(--ease-out) infinite both}
-  .s-link.play .n1{animation:lkn1 13s ease infinite both}
-  .s-link.play .n2{animation:lkn2 13s ease infinite both}
-  .s-link.play .n3{animation:lkn3 13s ease infinite both}
-  .s-link.play .cur-link{animation:lkcur 13s linear infinite both}
-  .s-link.play .lk-cap .c1{animation:lkc1 13s var(--ease-out) infinite both}
-  .s-link.play .lk-cap .c2{animation:lkc2 13s var(--ease-out) infinite both}
-  .s-link.play .lk-cap .c3{animation:lkc3 13s var(--ease-out) infinite both}
-  .s-link.play .lk-cap .c4{animation:lkc4 13s var(--ease-out) infinite both}
+  .s-link.play .lk-card{animation:lkcard 9s var(--ease-out) infinite both}
+  .s-link.play .x-copy{animation:lkcpbg 9s ease infinite both}
+  .s-link.play .cp-a{animation:lkcpa 9s ease infinite both}
+  .s-link.play .cp-b{animation:lkcpb 9s var(--ease-out) infinite both}
+  .s-link.play .em{animation:lkem 9s var(--ease-out) infinite both}
+  .s-link.play .em-url{animation:lkurl 9s var(--ease-out) infinite both}
+  .s-link.play .em-caret{display:block;animation:lkcaret 9s steps(1) infinite both}
+  .s-link.play .em-send{animation:lksdbg 9s ease infinite both}
+  .s-link.play .sd-a{animation:lksda 9s ease infinite both}
+  .s-link.play .sd-b{animation:lksdb 9s var(--ease-out) infinite both}
+  .s-link.play .em-toast{animation:lktoast 9s var(--ease-out) infinite both}
+  .s-link.play .m-back{animation:lkback 9s var(--ease-out) infinite both}
+  .s-link.play .a1{animation:lka1 9s var(--ease-out) infinite both}
+  .s-link.play .a2{animation:lka2 9s var(--ease-out) infinite both}
+  .s-link.play .a3{animation:lka3 9s var(--ease-out) infinite both}
+  .s-link.play .n1{animation:lkn1 9s ease infinite both}
+  .s-link.play .n2{animation:lkn2 9s ease infinite both}
+  .s-link.play .n3{animation:lkn3 9s ease infinite both}
+  .s-link.play .cur-link{animation:lkcur 9s linear infinite both}
+  .s-link.play .lk-cap .c1{animation:lkc1 9s var(--ease-out) infinite both}
+  .s-link.play .lk-cap .c2{animation:lkc2 9s var(--ease-out) infinite both}
+  .s-link.play .lk-cap .c3{animation:lkc3 9s var(--ease-out) infinite both}
+  .s-link.play .lk-cap .c4{animation:lkc4 9s var(--ease-out) infinite both}
 }
 /* 1. copy (0-26%) */
-@keyframes lkcard{0%,1%{opacity:0;transform:translateY(12px) scale(.97)}4%,23%{opacity:1;transform:none}26%,100%{opacity:0;transform:translateY(-12px) scale(.96)}}
-@keyframes lkcpbg{0%,14.5%{background:#1a1714;color:#fff;box-shadow:none}15.5%,100%{background:var(--brand);color:var(--brand-fg);box-shadow:inset 0 0 0 1px rgba(42,50,30,.12)}}
-@keyframes lkcpa{0%,14.5%{opacity:1;transform:none}15.5%,100%{opacity:0;transform:translateY(-8px)}}
-@keyframes lkcpb{0%,14.5%{opacity:0;transform:translateY(8px)}16%,100%{opacity:1;transform:none}}
+@keyframes lkcard{0%,1%{opacity:0;transform:translateY(12px) scale(.97)}5%,15%{opacity:1;transform:none}19%,100%{opacity:0;transform:translateY(-12px) scale(.96)}}
+@keyframes lkcpbg{0%,10.5%{background:#1a1714;color:#fff;box-shadow:none}12%,100%{background:var(--brand);color:var(--brand-fg);box-shadow:inset 0 0 0 1px rgba(42,50,30,.12)}}
+@keyframes lkcpa{0%,10.5%{opacity:1;transform:none}12%,100%{opacity:0;transform:translateY(-8px)}}
+@keyframes lkcpb{0%,10.5%{opacity:0;transform:translateY(8px)}12.5%,100%{opacity:1;transform:none}}
 /* 2. compose + paste (28-48%) */
-@keyframes lkem{0%,28%{opacity:0;transform:translateY(16px) scale(.97)}31%,60%{opacity:1;transform:none}64%,100%{opacity:0;transform:translateY(-40px) scale(.94)}}
-@keyframes lkcaret{0%,35%{opacity:0}36%,39%{opacity:1}39.5%,41%{opacity:0}41.5%,44%{opacity:1}44.5%,100%{opacity:0}}
-@keyframes lkurl{0%,44.5%{opacity:0;clip-path:inset(0 100% 0 0);background:transparent}45%{opacity:1;clip-path:inset(0 0 0 0);background:var(--brand)}50%,100%{opacity:1;clip-path:inset(0 0 0 0);background:transparent}}
+@keyframes lkem{0%,17%{opacity:0;transform:translateY(16px) scale(.97)}21.5%,51%{opacity:1;transform:none}56%,100%{opacity:0;transform:translateY(-40px) scale(.94)}}
+@keyframes lkcaret{0%,22%{opacity:0}22.5%,26%{opacity:1}26.5%,28.5%{opacity:0}29%,32%{opacity:1}32.5%,100%{opacity:0}}
+@keyframes lkurl{0%,32%{opacity:0;clip-path:inset(0 100% 0 0);background:transparent}33.5%{opacity:1;clip-path:inset(0 0 0 0);background:var(--brand)}38%,100%{opacity:1;clip-path:inset(0 0 0 0);background:transparent}}
 /* 3. send (52-62%) */
-@keyframes lksdbg{0%,57%{background:#1a1714;color:#fff}58%,100%{background:var(--brand);color:var(--brand-fg)}}
-@keyframes lksda{0%,57%{opacity:1;transform:none}58%,100%{opacity:0;transform:translateY(-8px)}}
-@keyframes lksdb{0%,57%{opacity:0;transform:translateY(8px)}58.5%,100%{opacity:1;transform:none}}
+@keyframes lksdbg{0%,46.5%{background:#1a1714;color:#fff}48%,100%{background:var(--brand);color:var(--brand-fg)}}
+@keyframes lksda{0%,46.5%{opacity:1;transform:none}48%,100%{opacity:0;transform:translateY(-8px)}}
+@keyframes lksdb{0%,46.5%{opacity:0;transform:translateY(8px)}48.5%,100%{opacity:1;transform:none}}
 /* 4. sent, interviews come in (66-96%) */
-@keyframes lktoast{0%,65%{opacity:0;transform:translate(-50%,10px)}68%,94%{opacity:1;transform:translate(-50%,0)}98%,100%{opacity:0;transform:translate(-50%,0)}}
+@keyframes lktoast{0%,54%{opacity:0;transform:translate(-50%,10px)}58%,94%{opacity:1;transform:translate(-50%,0)}98%,100%{opacity:0;transform:translate(-50%,0)}}
 @keyframes lka1{0%,77%{opacity:0;transform:translateX(-6px)}80%,100%{opacity:1;transform:none}}
 @keyframes lka2{0%,82%{opacity:0;transform:translateX(-6px)}85%,100%{opacity:1;transform:none}}
 @keyframes lka3{0%,87%{opacity:0;transform:translateX(-6px)}90%,100%{opacity:1;transform:none}}
@@ -707,19 +707,19 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
 @keyframes lkn3{0%,85%{opacity:0}86%,100%{opacity:1}}
 /* the cursor: in, click Copy, click into the email body (paste), click Send, out */
 @keyframes lkcur{
-  0%,3%{opacity:0;transform:translate(var(--x0),var(--y0))}
-  5%{opacity:1;transform:translate(var(--x0),var(--y0));animation-timing-function:cubic-bezier(.77,0,.175,1)}
-  13%{opacity:1;transform:translate(var(--x1),var(--y1))}13.5%{transform:translate(var(--x1),var(--y1)) scale(.9)}14.5%{opacity:1;transform:translate(var(--x1),var(--y1));animation-timing-function:cubic-bezier(.77,0,.175,1)}
-  22%{opacity:1;transform:translate(calc(var(--x1) - 20px),calc(var(--y1) + 10px));animation-timing-function:cubic-bezier(.77,0,.175,1)}
-  31%{opacity:1;transform:translate(calc(var(--x1) - 40px),calc(var(--y1) + 24px));animation-timing-function:cubic-bezier(.77,0,.175,1)}
-  41%{opacity:1;transform:translate(var(--x2),var(--y2))}41.5%{transform:translate(var(--x2),var(--y2)) scale(.9)}42.5%{opacity:1;transform:translate(var(--x2),var(--y2));animation-timing-function:cubic-bezier(.77,0,.175,1)}
-  56%{opacity:1;transform:translate(var(--x3),var(--y3))}56.5%{transform:translate(var(--x3),var(--y3)) scale(.9)}57.5%{opacity:1;transform:translate(var(--x3),var(--y3))}
-  62%,100%{opacity:0;transform:translate(var(--x3),var(--y3))}}
+  0%,1%{opacity:0;transform:translate(var(--x0),var(--y0))}
+  2.5%{opacity:1;transform:translate(var(--x0),var(--y0));animation-timing-function:cubic-bezier(.77,0,.175,1)}
+  10%{opacity:1;transform:translate(var(--x1),var(--y1))}10.5%{transform:translate(var(--x1),var(--y1)) scale(.9)}11.5%{opacity:1;transform:translate(var(--x1),var(--y1))}
+  15%{opacity:1;transform:translate(var(--x1),var(--y1));animation-timing-function:cubic-bezier(.77,0,.175,1)}
+  30%{opacity:1;transform:translate(var(--x2),var(--y2))}30.5%{transform:translate(var(--x2),var(--y2)) scale(.9)}31.5%{opacity:1;transform:translate(var(--x2),var(--y2))}
+  36%{opacity:1;transform:translate(var(--x2),var(--y2));animation-timing-function:cubic-bezier(.77,0,.175,1)}
+  46%{opacity:1;transform:translate(var(--x3),var(--y3))}46.5%{transform:translate(var(--x3),var(--y3)) scale(.9)}47.5%{opacity:1;transform:translate(var(--x3),var(--y3))}
+  52%,100%{opacity:0;transform:translate(var(--x3),var(--y3))}}
 /* captions: one step at a time */
-@keyframes lkc1{0%,3%{opacity:0;transform:translateY(6px)}5%,24%{opacity:1;transform:none}26%,100%{opacity:0;transform:translateY(-6px)}}
-@keyframes lkc2{0%,28%{opacity:0;transform:translateY(6px)}30%,49%{opacity:1;transform:none}51%,100%{opacity:0;transform:translateY(-6px)}}
-@keyframes lkc3{0%,51%{opacity:0;transform:translateY(6px)}53%,62%{opacity:1;transform:none}64%,100%{opacity:0;transform:translateY(-6px)}}
-@keyframes lkc4{0%,65%{opacity:0;transform:translateY(6px)}67%,94%{opacity:1;transform:none}98%,100%{opacity:0}}
+@keyframes lkc1{0%,2%{opacity:0;transform:translateY(6px)}5%,16%{opacity:1;transform:none}18.5%,100%{opacity:0;transform:translateY(-6px)}}
+@keyframes lkc2{0%,18.5%{opacity:0;transform:translateY(6px)}21%,34%{opacity:1;transform:none}36.5%,100%{opacity:0;transform:translateY(-6px)}}
+@keyframes lkc3{0%,36.5%{opacity:0;transform:translateY(6px)}39%,51%{opacity:1;transform:none}54%,100%{opacity:0;transform:translateY(-6px)}}
+@keyframes lkc4{0%,54%{opacity:0;transform:translateY(6px)}57%,94%{opacity:1;transform:none}98%,100%{opacity:0}}
 
 /* step 4: the email is sent, then finished interviews land one by one in a results card */
 .s-link .em-toast{top:84px}
@@ -738,37 +738,64 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
 .rs-min{margin-left:auto;color:#6b665c;font-family:var(--mono);font-size:10.5px}
 .rs-ok{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 8px;border-radius:999px;background:var(--brand-subtle);box-shadow:inset 0 0 0 1px var(--brand-subtle-border);color:var(--brand-fg);font-size:10.5px;font-weight:500}
 @media (prefers-reduced-motion:reduce){
-  .s-link.play .lk-card{animation:lkfa 13s ease infinite both}
-  .s-link.play .em{animation:lkfb 13s ease infinite both}
-  .s-link.play .em-toast,.s-link.play .lk-res{animation:lkfc 13s ease infinite both}
-  .s-link.play .lk-cap .c1{animation:lkfa 13s ease infinite both}
-  .s-link.play .lk-cap .c2,.s-link.play .lk-cap .c3{animation:lkfb 13s ease infinite both}
+  .s-link.play .lk-card{animation:lkfa 9s ease infinite both}
+  .s-link.play .em{animation:lkfb 9s ease infinite both}
+  .s-link.play .em-toast,.s-link.play .lk-res{animation:lkfc 9s ease infinite both}
+  .s-link.play .lk-cap .c1{animation:lkfa 9s ease infinite both}
+  .s-link.play .lk-cap .c2,.s-link.play .lk-cap .c3{animation:lkfb 9s ease infinite both}
   .s-link.play .lk-cap .c3{animation:none;opacity:0}
-  .s-link.play .lk-cap .c4{animation:lkfc 13s ease infinite both}
+  .s-link.play .lk-cap .c4{animation:lkfc 9s ease infinite both}
   .s-link .sd-a{opacity:1}.s-link .sd-b{opacity:0}.s-link .em-send{background:#1a1714;color:#fff}
   .s-link .em-toast{transform:translateX(-50%)}
 }
-@keyframes lkfa{0%,26%{opacity:1}30%,96%{opacity:0}100%{opacity:1}}
-@keyframes lkfb{0%,28%{opacity:0}32%,62%{opacity:1}66%,100%{opacity:0}}
-@keyframes lkfc{0%,64%{opacity:0}68%,94%{opacity:1}98%,100%{opacity:0}}
+@keyframes lkfa{0%,16%{opacity:1}20%,96%{opacity:0}100%{opacity:1}}
+@keyframes lkfb{0%,17%{opacity:0}21%,51%{opacity:1}55%,100%{opacity:0}}
+@keyframes lkfc{0%,54%{opacity:0}58%,94%{opacity:1}98%,100%{opacity:0}}
 @media (prefers-reduced-motion:no-preference){
-  .s-link.play .lk-res{animation:lkres 13s var(--ease-out) infinite both}
-  .s-link.play .rs-row{animation:13s var(--ease-out) infinite both}
+  .s-link.play .lk-res{animation:lkres 9s var(--ease-out) infinite both}
+  .s-link.play .rs-row{animation:9s var(--ease-out) infinite both}
   .s-link.play .r1{animation-name:lkr1}.s-link.play .r2{animation-name:lkr2}.s-link.play .r3{animation-name:lkr3}
   .s-link.play .rs-live i{animation:lkpulse 1.6s ease-in-out infinite}
 }
-@keyframes lkres{0%,69%{opacity:0;transform:translate(-50%,14px) scale(.97)}72%,94%{opacity:1;transform:translate(-50%,0)}98%,100%{opacity:0;transform:translate(-50%,0)}}
-@keyframes lkr1{0%,75%{opacity:0;transform:translateY(-6px)}77%,94%{opacity:1;transform:none}98%,100%{opacity:0}}
-@keyframes lkr2{0%,80%{opacity:0;transform:translateY(-6px)}82%,94%{opacity:1;transform:none}98%,100%{opacity:0}}
-@keyframes lkr3{0%,85%{opacity:0;transform:translateY(-6px)}87%,94%{opacity:1;transform:none}98%,100%{opacity:0}}
+@keyframes lkres{0%,57%{opacity:0;transform:translate(-50%,14px) scale(.97)}61%,94%{opacity:1;transform:translate(-50%,0)}98%,100%{opacity:0;transform:translate(-50%,0)}}
+@keyframes lkr1{0%,61%{opacity:0;transform:translateY(-6px)}64%,94%{opacity:1;transform:none}98%,100%{opacity:0}}
+@keyframes lkr2{0%,64%{opacity:0;transform:translateY(-6px)}67%,94%{opacity:1;transform:none}98%,100%{opacity:0}}
+@keyframes lkr3{0%,67%{opacity:0;transform:translateY(-6px)}70%,94%{opacity:1;transform:none}98%,100%{opacity:0}}
 @keyframes lkpulse{0%,100%{opacity:1}50%{opacity:.35}}
 
 /* the copied link rides along with the cursor from Copy link to the email, then drops in where it is pasted */
 .x-cur.cur-link svg{position:relative;z-index:1}
 .cur-chip{position:absolute;left:-30px;top:18px;display:flex;align-items:center;gap:5px;height:22px;padding:0 9px 0 7px;border-radius:999px;background:var(--brand);color:var(--brand-fg);
   font-family:var(--mono);font-size:10px;line-height:22px;white-space:nowrap;box-shadow:0 0 0 1px rgba(42,50,30,.12),0 10px 18px -8px rgba(26,23,20,.35);transform-origin:30px 0;opacity:0}
-@media (prefers-reduced-motion:no-preference){.s-link.play .cur-chip{animation:lkchip 13s var(--ease-out) infinite both}}
-@keyframes lkchip{0%,15%{opacity:0;transform:translateY(-6px) scale(.9)}17%,42%{opacity:1;transform:none}44%,100%{opacity:0;transform:translateY(-6px) scale(.8)}}
+@media (prefers-reduced-motion:no-preference){.s-link.play .cur-chip{animation:lkchip 9s var(--ease-out) infinite both}}
+@keyframes lkchip{0%,11%{opacity:0;transform:translateY(-6px) scale(.9)}13.5%,31%{opacity:1;transform:none}33.5%,100%{opacity:0;transform:translateY(-6px) scale(.8)}}
+
+/* results show volume: a live count that climbs to 42 of 248, the latest three, and "+ 39 more" */
+@property --lkn{syntax:'<integer>';inherits:false;initial-value:42}
+@property --lkm{syntax:'<integer>';inherits:false;initial-value:39}
+.rs-big{display:flex;align-items:baseline;gap:6px;margin-top:2px}
+.rs-count{counter-reset:lkn var(--lkn);font-size:26px;line-height:32px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;min-width:2ch}
+.rs-count::after{content:counter(lkn)}
+.rs-big span{font-size:12px;font-weight:500}
+.rs-big em{margin-left:auto;font-style:normal;font-size:11px;color:#6b665c}
+.rs-bar{display:block;height:5px;margin-top:8px;border-radius:3px;background:#efece4;overflow:hidden}
+.rs-bar i{display:block;height:100%;width:100%;border-radius:3px;background:var(--brand-strong);transform-origin:0 50%;transform:scaleX(.17)}
+.rs-sub{margin-top:10px;font-size:10.5px;line-height:14px;color:#6b665c}
+.lk-res ul{margin-top:2px}
+.rs-row{height:36px}
+.rs-more{display:flex;gap:3px;align-items:baseline;padding:8px 0 4px;border-top:1px solid #efece5;font-size:11px;color:#6b665c}
+.rs-rest{counter-reset:lkm var(--lkm);font-weight:600;color:#1a1714;font-variant-numeric:tabular-nums}
+.rs-rest::after{content:counter(lkm)}
+.s-link .lk-res{top:96px}
+.s-link .em-toast{top:52px}
+@media (prefers-reduced-motion:no-preference){
+  .s-link.play .rs-count{animation:lkcount 9s linear infinite both}
+  .s-link.play .rs-rest{animation:lkrest 9s linear infinite both}
+  .s-link.play .rs-bar i{animation:lkbar 9s var(--ease-out) infinite both}
+}
+@keyframes lkcount{0%,60%{--lkn:0}88%,100%{--lkn:42}}
+@keyframes lkrest{0%,67%{--lkm:0}88%,100%{--lkm:39}}
+@keyframes lkbar{0%,60%{transform:scaleX(0)}88%,100%{transform:scaleX(.17)}}
 </style>
 </head>
 <body>
@@ -889,7 +916,7 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
                   </div>
                 </div>
                 <div class="em-toast"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Email sent to 248 customers</div>
-                <div class="lk-res"><div class="rs-h"><span>Interviews</span><span class="rs-live"><i></i>Live</span><span class="rs-n"><span class="x-cnt"><b class="n1">1</b><b class="n2">2</b><b class="n3">3</b></span> done</span></div><ul><li class="rs-row r1"><span class="x-av fc1"></span><span class="rs-nm">Maya L.<i>Product designer</i></span><span class="rs-min">8 min</span><span class="rs-ok"><svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Done</span></li><li class="rs-row r2"><span class="x-av fc3"></span><span class="rs-nm">Tom R.<i>Founder</i></span><span class="rs-min">12 min</span><span class="rs-ok"><svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Done</span></li><li class="rs-row r3"><span class="x-av fc6"></span><span class="rs-nm">Priya S.<i>Ops lead</i></span><span class="rs-min">6 min</span><span class="rs-ok"><svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Done</span></li></ul></div>
+                <div class="lk-res"><div class="rs-h"><span>Interviews</span><span class="rs-live"><i></i>Live</span></div><div class="rs-big"><b class="rs-count"></b><span>done</span><em>of 248 invited</em></div><span class="rs-bar"><i></i></span><p class="rs-sub">Latest</p><ul><li class="rs-row r1"><span class="x-av fc1"></span><span class="rs-nm">Maya L.<i>Product designer</i></span><span class="rs-min">8 min</span><span class="rs-ok"><svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Done</span></li><li class="rs-row r2"><span class="x-av fc3"></span><span class="rs-nm">Tom R.<i>Founder</i></span><span class="rs-min">12 min</span><span class="rs-ok"><svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Done</span></li><li class="rs-row r3"><span class="x-av fc6"></span><span class="rs-nm">Priya S.<i>Ops lead</i></span><span class="rs-min">6 min</span><span class="rs-ok"><svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Done</span></li></ul><p class="rs-more">+ <b class="rs-rest"></b> more interviews</p></div>
                 <span class="x-cur cur-link"><svg viewBox="0 0 16 20" width="16" height="20"><path d="M2 1.5v14.2l3.9-3.6 2.6 6 2.3-1-2.6-5.9 5.3-.3z" fill="#1a1714" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg><span class="cur-chip"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3.5-3.5a4 4 0 0 0-5.7-5.7L12 6.3"/><path d="M14 10a4 4 0 0 0-5.7 0l-3.5 3.5a4 4 0 0 0 5.7 5.7L12 17.7"/></svg>hifrank.ai/study/qz4p</span></span>
                 <ol class="lk-cap" aria-hidden="true"><li class="c1"><b>1</b>Copy the link</li><li class="c2"><b>2</b>Paste it into an email</li><li class="c3"><b>3</b>Send it</li><li class="c4"><b>4</b>Interviews come in</li></ol>
               </div>
