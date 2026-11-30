@@ -621,14 +621,19 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
 .two-left h1,.two-left .d-sub{text-align:center;justify-self:center;align-self:center}
 .two-left .opts{width:100%}
 
-/* v10 box: only v2s hairline border and corners around the content, 16px from the window edges; the page stays white */
-#c-d{padding:0 16px 16px!important}
-.d-left{border-radius:24px!important;background:transparent!important;box-shadow:inset 0 0 0 1px var(--border)!important}
+/* v10 frame: v2's hairline border and 24px corners wrap the whole screen (header + content), 16px from every window edge; white inside */
+body{padding:16px}
+.frame{min-height:calc(100dvh - 32px);display:flex;flex-direction:column;border:1px solid var(--border);border-radius:24px;overflow:hidden}
+.frame .nav{flex:none;background:transparent;padding-left:20px;padding-right:20px}
+#c-d{flex:1;height:auto!important;min-height:0!important;padding:0!important;background:transparent}
+.d-left{border-radius:0!important;background:transparent!important;box-shadow:none!important}
+@media (max-width:640px){body{padding:8px}.frame{min-height:calc(100dvh - 16px);border-radius:18px}.frame .nav{padding-left:12px;padding-right:12px}}
 </style>
 </head>
 <body>
 
 <!-- App header (Figma ✦ Frank Design › Navigation, node 8857:72976) -->
+<div class="frame">
 <header class="nav">
   <a class="nav-logo" href="#home" aria-label="Frank home">
     <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7.11" fill="#575950"/><path fill="#FEFCE8" d="M7.5 6.55958V5H24.3178L24.55 10.8069L23.0927 10.6584L22.6631 8.1621C22.5095 7.26955 21.727 6.62301 20.8215 6.64049L14.6981 6.75867C14.676 8.15234 14.6539 9.546 14.6318 10.9397C14.6318 12.3112 14.6318 13.6053 14.6318 14.822H16.191C17.8685 14.822 19.2933 13.5942 19.5411 11.9351H21.2329V19.7662H19.5411C19.2745 17.9371 17.706 16.5807 15.8576 16.5807H14.6318C14.6318 18.1513 14.6318 19.6335 14.6318 21.0272C14.6539 22.3987 14.676 23.7592 14.6981 25.1086L17.7167 25.4404V27H7.5V25.4404L10.2864 25.1418C10.3306 23.7702 10.3527 22.3766 10.3527 20.9608C10.3527 19.545 10.3527 18.1292 10.3527 16.7134V15.2866C10.3527 13.8929 10.3527 12.4992 10.3527 11.1056C10.3527 9.6898 10.3306 8.27401 10.2864 6.85822L7.5 6.55958Z"/></svg>
@@ -717,6 +722,7 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
     </div>
   </div>
 </section>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z"/><path d="M8 12.5L10.5 15L16 9"/></svg><span id="toastText"></span></div>
 
