@@ -1,0 +1,14 @@
+# Frank · "Your interview is live" page
+
+Live previews (GitHub Pages):
+
+| Version | What it is | Preview |
+|---|---|---|
+| **v9** | Two columns: the three sharing options on the left, an animated explainer on the right | [annab-glitch.github.io/Frank/v9.html](https://annab-glitch.github.io/Frank/v9.html) |
+| **v10** | One centred column, no animation | [annab-glitch.github.io/Frank/v10.html](https://annab-glitch.github.io/Frank/v10.html) |
+
+The main link, [annab-glitch.github.io/Frank](https://annab-glitch.github.io/Frank/), opens v9.
+
+Each page is a single self-contained HTML file. A new version added as `vN.html` opens at `https://annab-glitch.github.io/Frank/vN.html`.
+
+Right after an update, your browser may still show the previous page for a few minutes. Press Cmd+Shift+R to load the latest one.
