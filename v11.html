@@ -172,7 +172,7 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
 /* options: one quiet list, hairline between rows, no boxes */
 .opts{margin-top:32px;width:100%;border-top:1px solid #ecebe7}
 .opt{border-bottom:1px solid #ecebe7}
-.opt-head{width:100%;display:grid;grid-template-columns:40px minmax(0,1fr) 16px;align-items:center;gap:14px;padding:14px 2px;text-align:left}
+.opt-head{width:100%;display:grid;grid-template-columns:40px minmax(0,1fr) 24px;align-items:center;gap:14px;padding:14px 2px;text-align:left}
 .opt-head .ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:transparent;color:#737373;box-shadow:inset 0 0 0 1px #ecebe7;transition:background-color .25s ease,color .25s ease,box-shadow .25s ease}
 .opt-head .ic svg{display:block;width:22px;height:22px;overflow:visible}
 .opt.open .opt-head .ic,.opt-head:hover .ic{box-shadow:none}
@@ -634,6 +634,10 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
 .nbtn .arr svg{width:14px;height:14px}
 .nbtn-solid:hover .arr{background:rgba(42,50,30,.1)}
 .opt-in .way-cta{padding-right:12px}
+
+/* open/close chevrons: darker, in a beige circle */
+.opt-head .chev-d{width:24px;height:24px;padding:5px;border-radius:50%;background:#f1eee6;color:#525252;transition:transform .3s var(--ease-out),background-color .2s ease,color .2s ease}
+.opt-head:hover .chev-d{background:#e8e3d7;color:#262626}
 </style>
 </head>
 <body>
