@@ -292,12 +292,12 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
    a bottom-right corner that curls up off the page, and a glossy pushpin through the top. */
 .pinned{position:relative;isolation:isolate;margin:18px 0 6px;padding:7px 22px 21px;transform:rotate(-.8deg)}
 .pinned::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:10px;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .36 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/140px 140px,#fffdf3;
-  box-shadow:inset 0 0 0 1px rgba(150,128,70,.16),inset 0 1px 0 rgba(255,255,255,.9);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .36 0 0 0 0 .2 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/140px 140px,#fffefa;
+  box-shadow:inset 0 0 0 1px rgba(150,128,70,.12),inset 0 1px 0 rgba(255,255,255,.9);
   clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%)}
 /* the curl: the corner lifts and catches light; a whisper of shade where it leaves the page */
 .pinned::after{content:"";position:absolute;right:0;bottom:0;width:22px;height:22px;z-index:-1;border-radius:0 0 2px 0;
-  background:linear-gradient(135deg,#efe3be 0%,#fbf4dc 48%,#fffdf3 52%,rgba(255,255,255,0) 53%);
+  background:linear-gradient(135deg,#f5eed8 0%,#fdfaef 48%,#fffefa 52%,rgba(255,255,255,0) 53%);
   filter:drop-shadow(-1px -1px .6px rgba(120,100,50,.18))}
 .pinned .pin{position:absolute;top:-17px;right:4px;width:28px;height:36px;background:none;box-shadow:none;transform:rotate(8deg) scale(.86);transform-origin:50% 82%}
 .pinned .pin::after{display:none}
