@@ -299,7 +299,7 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
 .pinned::after{content:"";position:absolute;right:0;bottom:0;width:22px;height:22px;z-index:-1;border-radius:0 0 2px 0;
   background:linear-gradient(135deg,#efe3be 0%,#fbf4dc 48%,#fffdf3 52%,rgba(255,255,255,0) 53%);
   filter:drop-shadow(-1px -1px .6px rgba(120,100,50,.18))}
-.pinned .pin{position:absolute;top:-17px;right:12px;width:28px;height:36px;background:none;box-shadow:none;transform:rotate(8deg) scale(.86);transform-origin:50% 82%}
+.pinned .pin{position:absolute;top:-17px;right:4px;width:28px;height:36px;background:none;box-shadow:none;transform:rotate(8deg) scale(.86);transform-origin:50% 82%}
 .pinned .pin::after{display:none}
 .pinned .pin svg{display:block;width:28px;height:36px;fill:initial;stroke:initial}
 .pinned .info-h{display:block;font-size:11px;line-height:28px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:#77683a}
@@ -620,6 +620,48 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
 /* open/close chevrons: darker, in a beige circle */
 .opt-head .chev-d{width:24px;height:24px;padding:5px;border-radius:50%;background:#f1eee6;color:#525252;transition:transform .3s var(--ease-out),background-color .2s ease,color .2s ease}
 .opt-head:hover .chev-d{background:#e8e3d7;color:#262626}
+
+/* v12 link scene: copy the link, paste it into an email, send, interviews come back (9s loop) */
+.s-link .x-win{height:156px}
+.x-mail{position:absolute;left:40px;top:146px;width:400px;padding:12px 16px 14px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px rgba(26,23,20,.06),0 18px 36px -24px rgba(64,44,24,.28);font-size:11.5px;line-height:16px;color:#1a1714}
+.m-top{font-size:12px;font-weight:600;line-height:16px;padding-bottom:8px}
+.m-row{display:flex;align-items:center;gap:10px;height:30px;border-top:1px solid rgba(26,23,20,.07)}
+.m-k{width:46px;flex:none;color:#6b665c}
+.m-to{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;background:#f4f1ea;font-weight:500}
+.m-to .dot{width:6px;height:6px;border-radius:50%;background:var(--d)}
+.m-body{padding-top:10px;border-top:1px solid rgba(26,23,20,.07);color:#3d3a33}
+.m-link{display:inline-block;margin-top:6px;padding:2px 7px;border-radius:6px;background:var(--brand-subtle);box-shadow:inset 0 0 0 1px var(--brand-subtle-border);color:#3f6212;font-size:11px;line-height:16px;transform-origin:0 50%}
+.m-send{position:absolute;right:14px;bottom:12px;display:grid;height:28px;min-width:72px;border-radius:999px;background:var(--brand);color:var(--brand-fg);font-weight:500;overflow:hidden}
+.m-send span{grid-area:1/1;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 12px}
+.m-send svg{width:12px;height:12px}
+.m-send .sd-a{opacity:0}
+.m-back{position:absolute;left:72px;top:334px;display:flex;align-items:center;gap:10px;height:36px;padding:0 14px 0 6px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px rgba(26,23,20,.06),0 12px 24px -16px rgba(64,44,24,.26);font-size:12px;color:#1a1714}
+.m-back .x-stack .x-av{width:24px;height:24px;border-radius:50%}
+.m-back .x-cnt b{font-weight:600}
+@media (prefers-reduced-motion:no-preference){
+  .s-link.play .x-mail{animation:mlin 9s var(--ease-out) infinite both}
+  .s-link.play .m-link{animation:mpaste 9s var(--ease-out) infinite both}
+  .s-link.play .m-send{animation:msbg 9s ease infinite both}
+  .s-link.play .sd-a{animation:msa 9s ease infinite both}
+  .s-link.play .sd-b{animation:msb 9s var(--ease-out) infinite both}
+  .s-link.play .m-back{animation:mback 9s var(--ease-out) infinite both}
+  .s-link.play .cur-link{animation:curm 9s var(--ease-out) infinite both}
+}
+@keyframes mlin{0%,28%{opacity:0;transform:translateY(16px)}35%,92%{opacity:1;transform:none}99%,100%{opacity:0;transform:none}}
+@keyframes mpaste{0%,40%{opacity:0;transform:scale(.92)}42%{opacity:1;transform:scale(1.04);background:var(--brand)}46%,92%{opacity:1;transform:none;background:var(--brand-subtle)}99%,100%{opacity:0}}
+@keyframes msbg{0%,52%{background:#1a1714;color:#fff}55%,92%{background:var(--brand);color:var(--brand-fg)}99%,100%{background:#1a1714;color:#fff}}
+@keyframes msa{0%,52%{opacity:1;transform:none}55%,100%{opacity:0;transform:translateY(-8px)}}
+@keyframes msb{0%,52%{opacity:0;transform:translateY(8px)}56%,92%{opacity:1;transform:none}99%,100%{opacity:0}}
+@keyframes mback{0%,58%{opacity:0;transform:translateY(10px)}64%,92%{opacity:1;transform:none}99%,100%{opacity:0;transform:none}}
+/* the cursor clicks Copy link, then travels to Send and clicks it (--sx/--sy: Copy -> Send) */
+.cur-link{--sx:60px;--sy:164px}
+@keyframes curm{
+  0%,11%{opacity:0;transform:translate(-140px,120px)}
+  14%{opacity:1;transform:translate(-130px,112px);animation-timing-function:cubic-bezier(.77,0,.175,1)}
+  20%{opacity:1;transform:none}21.5%{opacity:1;transform:scale(.88)}23%{opacity:1;transform:none}
+  40%{opacity:1;transform:none;animation-timing-function:cubic-bezier(.65,0,.35,1)}
+  49%{opacity:1;transform:translate(var(--sx),var(--sy))}50.5%{opacity:1;transform:translate(var(--sx),var(--sy)) scale(.88)}52%{opacity:1;transform:translate(var(--sx),var(--sy))}
+  58%,100%{opacity:0;transform:translate(var(--sx),var(--sy))}}
 </style>
 </head>
 <body>
@@ -712,7 +754,7 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
       </div>
         <div class="two-right seq" aria-hidden="true">
           <div class="stage" data-on="link">
-            <!-- 1. share a link: copy it, share it, answers come back -->
+            <!-- 1. share a link: copy it, paste it into an email, send it, interviews come back -->
             <div class="scene s-link play">
               <div class="x-comp">
                 <div class="x-win k k1">
@@ -722,21 +764,17 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
                   <div class="x-field k k2"><span class="mono">app.hifrank.ai/study/qz4p</span>
                     <span class="x-copy"><span class="cp-a">Copy link</span><span class="cp-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Copied</span></span>
                   </div>
-                  <p class="x-l k k3">Shared to</p>
-                  <ul class="x-chips"><li class="k k3"><i class="dot" style="--d:#a78bfa"></i>#customer-feedback</li><li class="k k4"><i class="dot" style="--d:#7cc4f0"></i>Newsletter</li><li class="k k5"><i class="dot" style="--d:#a0d05f"></i>LinkedIn post</li></ul>
+                </div>
+                <div class="x-mail">
+                  <p class="m-top">New email</p>
+                  <div class="m-row"><span class="m-k">To</span><span class="m-to"><i class="dot" style="--d:#a78bfa"></i>Customers</span></div>
+                  <div class="m-row"><span class="m-k">Subject</span><span class="m-v">Got 10 minutes to chat?</span></div>
+                  <p class="m-body">Hi! We'd love to hear how it's going. Talk to us here:</p>
+                  <span class="m-link mono">app.hifrank.ai/study/qz4p</span>
+                  <span class="m-send"><span class="sd-a">Send</span><span class="sd-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Sent</span></span>
                 </div>
                 <span class="x-cur cur-link"><svg viewBox="0 0 16 20" width="16" height="20"><path d="M2 1.5v14.2l3.9-3.6 2.6 6 2.3-1-2.6-5.9 5.3-.3z" fill="#1a1714" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg></span>
-                <div class="x-front k k6">
-                  <div class="x-fh"><span class="x-stack"><span class="x-av fc1 a1"></span><span class="x-av fc3 a2"></span><span class="x-av fc6 a3"></span></span><span class="x-n"><span class="x-cnt"><b class="n1">1</b><b class="n2">2</b><b class="n3">3</b></span> interviews</span></div>
-                  <span class="x-bar"><i class="f-link"></i></span>
-                  <div class="x-quote">
-                    <span class="x-shot fp6"><span class="x-time"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg>02:14</span></span>
-                    <div class="x-qb">
-                      <p>“Finding old research takes me far too long.”</p>
-                      <div class="x-who">Maya L. <span class="x-role">· Product designer</span></div>
-                    </div>
-                  </div>
-                </div>
+                <div class="m-back"><span class="x-stack"><span class="x-av fc1 a1"></span><span class="x-av fc3 a2"></span><span class="x-av fc6 a3"></span></span><span>Interviews in: <span class="x-cnt"><b class="n1">1</b><b class="n2">2</b><b class="n3">3</b></span></span></div>
               </div>
             </div>
             <!-- 2. website: add the widget, visitors get invited, they talk to Frank -->
