@@ -841,7 +841,7 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
   /* stage v3: scale the fixed 460x470 composition to fit the stage */
   const stg = $(".stage");
   if (stg) { const fit = () => { const w = stg.clientWidth, hh = stg.clientHeight, st = $(".sc-steps", stg), r = st ? st.offsetHeight + 56 : 16;
-      stg.style.setProperty("--s", Math.max(.5, Math.min((w - 40) / 460, (hh - r - 24) / 470, 1.3)).toFixed(3)); stg.style.setProperty("--ty", (-r / 2 + 8) + "px"); };
+      stg.style.setProperty("--s", (Math.max(.5, Math.min((w - 40) / 460, (hh - r - 24) / 470, 1.05))).toFixed(3)); stg.style.setProperty("--ty", (-r / 2 + 8) + "px"); };
     fit(); new ResizeObserver(fit).observe(stg); }
   /* v4: accordion (one way open at a time) drives the stage scene on the right */
   (() => {
