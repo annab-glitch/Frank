@@ -803,6 +803,8 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
 .stage[data-on="link"] .sv[data-way="link"],.stage[data-on="widget"] .sv[data-way="widget"],.stage[data-on="panel"] .sv[data-way="panel"]{opacity:1;visibility:visible;transition:opacity .3s var(--ease-out)}
 @media (max-width:900px){.stage{min-height:0;height:auto;flex:none;width:100%;max-width:440px;margin:0 auto;aspect-ratio:1300/1592}}
 @media (min-width:901px){.two-right{justify-content:center}.two-right .stage{flex:none;width:calc(100% - 120px);margin-top:-16px;height:calc(100% + 16px)}}
+/* no glasses above the title; the title starts the column */
+.two-left .mark{display:none}.two-left h1{margin-top:0}
 </style>
 </head>
 <body>
