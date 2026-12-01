@@ -287,14 +287,14 @@ kit.scene('site', {
 
   FILM["panel"] = (kit) => {
 const { seg, eo, ei, eio, eob, lerp } = kit;
-const PANEL_PICKS = [18, 52, 70];
+const PANEL_PICKS = [16, 46, 62];
 kit.scene('panel', {
   init(kit) {
     const r = kit.rng(7);
     this.dots = [];
     let field = '';
-    for (let row = 0; row < 5; row++) for (let col = 0; col < 15; col++) {
-      const x = 215 + col * 68 + (row % 2 ? 18 : -6), y = 520 + row * 68, i = this.dots.length;
+    for (let row = 0; row < 5; row++) for (let col = 0; col < 13; col++) {
+      const x = 282 + col * 68 + (row % 2 ? 18 : -6), y = 520 + row * 68, i = this.dots.length;
       const m = PANEL_PICKS.includes(i) || r() < 0.2;
       this.dots.push({ x, y, m, j: r() });
       field += '<svg class="panel-dot" viewBox="0 0 44 44" style="position:absolute;left:' + (x - 22) + 'px;top:' + (y - 22) + 'px;width:44px;height:44px;overflow:visible"><circle class="panel-ring" cx="22" cy="24" r="27" style="fill:var(--lav-soft);stroke:var(--lav);stroke-width:2"/><circle cx="22" cy="14" r="8" style="fill:currentColor"/><path d="M7 40 Q7 25 22 25 Q37 25 37 40 Z" style="fill:currentColor"/></svg>';
@@ -308,7 +308,7 @@ kit.scene('panel', {
         '<div class="panel-field">' + field + '</div>' +
         '<div class="panel-specs" style="position:absolute;left:0;top:0;filter:drop-shadow(0 10px 18px rgba(42,50,30,.18))">' + W.glasses('panel-g', 220, 'color-mix(in srgb, var(--main) 38%, transparent)') + '</div>' +
         
-        '<div class="fk-card panel-list" style="left:150px;top:880px;width:1080px;padding:4px 40px 12px">' + '<div style="display:flex;align-items:baseline;gap:16px;padding:28px 0 18px;border-bottom:1.5px solid var(--wash)"><span class="panel-n" style="font-size:60px;line-height:1;font-weight:500;letter-spacing:-0.02em;color:var(--second);font-variant-numeric:tabular-nums">1,284</span><span style="font-size:28px;color:var(--muted-fg)">people in the panel match</span></div>' + person('LS', 'Lena S.', 'PM · Berlin') + person('MD', 'Marco D.', 'Senior PM · Lisbon') + person('JV', 'Jonas V.', 'Product lead · Amsterdam') + '</div>' +
+        '<div class="fk-card panel-list" style="left:230px;top:880px;width:920px;padding:4px 40px 12px">' + '<div style="display:flex;align-items:baseline;gap:16px;padding:28px 0 18px;border-bottom:1.5px solid var(--wash)"><span class="panel-n" style="font-size:60px;line-height:1;font-weight:500;letter-spacing:-0.02em;color:var(--second);font-variant-numeric:tabular-nums">1,284</span><span style="font-size:28px;color:var(--muted-fg)">people in the panel match</span></div>' + person('LS', 'Lena S.', 'PM · Berlin') + person('MD', 'Marco D.', 'Senior PM · Lisbon') + person('JV', 'Jonas V.', 'Product lead · Amsterdam') + '</div>' +
         flyers +
       '</div>' + W.caps(['Tell Frank who you need', 'Frank searches the panel', 'Invites go out for you']) + '</div>'));
     const q = (s) => kit.stage.querySelector(s), all = (s) => [...kit.stage.querySelectorAll(s)];
@@ -322,13 +322,13 @@ kit.scene('panel', {
     this.cam.style.transform = 'scale(' + lerp(1, 1.025, eio(seg(t, 0, 6))).toFixed(4) + ')';
     this.chips.forEach((el, i) => W.pop(kit, el, t, 0.45 + i * 0.3));
     // Frank sweeps the crowd like a lens; each person resolves as the glasses pass
-    const s = eio(seg(t, 0.6, 2.9)), gx = lerp(120, 1260, s), gy = 690 + 18 * Math.sin(s * Math.PI * 2);
+    const s = eio(seg(t, 0.6, 2.9)), gx = lerp(230, 1150, s), gy = 690 + 18 * Math.sin(s * Math.PI * 2);
     const away = eio(seg(t, 2.9, 3.4));
     this.specs.style.transform = 'translate(' + (gx - 110).toFixed(1) + 'px,' + (gy - 71 - 40 * away).toFixed(1) + 'px) rotate(' + (-4 * Math.sin(s * Math.PI * 3)).toFixed(2) + 'deg)';
     this.specs.style.opacity = eo(seg(t, 0.3, 0.7)) * (1 - away);
     this.g.set(t, { blinks: [0.8, 2.2], dx: 6, brow: 4 + 4 * Math.sin(t * 3) });
     this.dots.forEach((d, i) => {
-      const rt = 0.6 + (d.x - 120) / 1140 * 2.3 - 0.15, p = eo(seg(t, rt, rt + 0.3));
+      const rt = 0.6 + (d.x - 230) / 920 * 2.3 - 0.15, p = eo(seg(t, rt, rt + 0.3));
       const pick = PANEL_PICKS.indexOf(i);
       const breathe = 1 + 0.03 * Math.sin(t * 2 + d.j * 6);
       if (d.m) {
@@ -343,7 +343,7 @@ kit.scene('panel', {
       d.ring.style.opacity = pick < 0 ? 0 : eo(seg(t, 3.0 + pick * 0.15, 3.3 + pick * 0.15)) * (1 - seg(t, 3.4 + pick * 0.3, 3.5 + pick * 0.3));
       if (pick >= 0) {
         const a = 3.4 + pick * 0.3, f = eio(seg(t, a, a + 0.6)), el = this.fly[pick];
-        const tx = 226, ty = 1044 + pick * 105.5, mx = (d.x + tx) / 2 - 120, my = Math.min(d.y, ty) - 60;
+        const tx = 306, ty = 1044 + pick * 105.5, mx = (d.x + tx) / 2 - 120, my = Math.min(d.y, ty) - 60;
         const x = (1 - f) * (1 - f) * d.x + 2 * (1 - f) * f * mx + f * f * tx, y = (1 - f) * (1 - f) * d.y + 2 * (1 - f) * f * my + f * f * ty;
         el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + (1 + 0.3 * Math.sin(Math.PI * f)).toFixed(3) + ')';
         el.style.opacity = (t >= a ? 1 : 0) * (1 - seg(t, a + 0.55, a + 0.7));
