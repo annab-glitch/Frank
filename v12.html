@@ -797,11 +797,11 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
 @keyframes lkrest{0%,67%{--lkm:0}88%,100%{--lkm:39}}
 @keyframes lkbar{0%,60%{transform:scaleX(0)}88%,100%{transform:scaleX(.17)}}
 
-/* stage = the film: one 8s clip per way, shown whole (contain) on the film's own background */
-.stage{background:#fbf9f7;box-shadow:inset 0 0 0 1px #efede9}
-.stage .sv{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;visibility:hidden;transition:opacity .3s var(--ease-out),visibility 0s .3s}
+/* stage = the film: one 8s scene per way, drawn live and scaled whole into the box (contain) on the film's own background */
+.stage{background:#faf9f7;box-shadow:inset 0 0 0 1px #efede9}
+.stage .sv{position:absolute;inset:0;width:100%;height:100%;opacity:0;visibility:hidden;transition:opacity .3s var(--ease-out),visibility 0s .3s}
 .stage[data-on="link"] .sv[data-way="link"],.stage[data-on="widget"] .sv[data-way="widget"],.stage[data-on="panel"] .sv[data-way="panel"]{opacity:1;visibility:visible;transition:opacity .3s var(--ease-out)}
-@media (max-width:900px){.stage{min-height:0;height:auto;flex:none;width:100%;max-width:560px;margin:0 auto;aspect-ratio:1080/1246}}
+@media (max-width:900px){.stage{min-height:0;height:auto;flex:none;width:100%;max-width:560px;margin:0 auto;aspect-ratio:1300/1592}}
 @media (min-width:901px){.two-right .stage{margin-top:-16px;height:calc(100% + 16px)}}
 </style>
 </head>
@@ -895,10 +895,10 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
       </div>
         <div class="two-right seq" aria-hidden="true">
           <div class="stage" data-on="link">
-            <!-- one 8s clip per way; the open option picks the clip, which plays from the start and loops -->
-            <video class="sv" data-way="link" src="media/way-link.mp4" muted loop playsinline preload="auto" autoplay></video>
-            <video class="sv" data-way="widget" src="media/way-widget.mp4" muted loop playsinline preload="metadata"></video>
-            <video class="sv" data-way="panel" src="media/way-panel.mp4" muted loop playsinline preload="metadata"></video>
+            <!-- the Motion film, live: one 8s scene per way (media/way-film.js); the open option picks the scene, which plays from the start and loops -->
+            <div class="sv" data-way="link"></div>
+            <div class="sv" data-way="widget"></div>
+            <div class="sv" data-way="panel"></div>
           </div>
         </div>
     </div>
@@ -907,6 +907,7 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
 
 <div class="toast" id="toast" role="status" aria-live="polite"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z"/><path d="M8 12.5L10.5 15L16 9"/></svg><span id="toastText"></span></div>
 
+<script src="media/way-film.js"></script>
 <script>
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1034,13 +1035,25 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
   })();
 
 
-  /* stage videos: with reduced motion they do not play; each rests on a late frame that shows the outcome */
-  $$(".stage .sv").forEach(v => {
-    if (!reduce) return;
-    v.removeAttribute("autoplay"); v.pause();
-    const rest = () => { v.currentTime = 6.5; };
-    v.readyState >= 1 ? rest() : v.addEventListener("loadedmetadata", rest, { once: true });
-  });
+  /* the film: each way's scene drawn live from t, scaled to fit the box. Only the shown scene runs, and only while
+     the box is on screen; with reduced motion each scene rests on a late frame that shows the outcome. */
+  const film = (() => {
+    const box = $(".stage"), F = window.FrankFilm;
+    if (!box || !F) return { play() {} };
+    const ids = { link: "link", widget: "site", panel: "panel" }, sc = {};
+    $$(".sv", box).forEach(el => { sc[el.dataset.way] = F.mount(el, ids[el.dataset.way]); });
+    const fit = () => { const s = Math.min(box.clientWidth / 1300, box.clientHeight / 1592);
+      Object.values(sc).forEach(o => { o.el.style.transform = `translate(-50%,-50%) scale(${s.toFixed(4)})`; }); };
+    fit(); new ResizeObserver(fit).observe(box);
+    let way = box.dataset.on, t0 = performance.now(), seen = true, raf = 0;
+    const tick = now => { raf = 0; if (!seen || document.hidden) return; sc[way].render(((now - t0) / 1000) % F.dur); raf = requestAnimationFrame(tick); };
+    const go = () => { if (!raf && !reduce) raf = requestAnimationFrame(tick); };
+    Object.values(sc).forEach(o => o.render(reduce ? 6.5 : 0));
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(); }).observe(box);
+    document.addEventListener("visibilitychange", go);
+    go();
+    return { play(k) { way = k; t0 = performance.now(); if (!reduce) sc[k].render(0); go(); } };   // each scene starts from its beginning
+  })();
   /* stage v3: scale the fixed 460x470 composition to fit the stage */
   const stg = $(".stage");
   if (stg) { const fit = () => { const w = stg.clientWidth, hh = stg.clientHeight, st = $(".sc-steps", stg), r = st ? st.offsetHeight + 56 : 16;
@@ -1052,9 +1065,7 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
     const open = o => {
       opts.forEach(x => { const on = x === o; x.classList.toggle("open", on); $(".opt-head", x).setAttribute("aria-expanded", on); });
       const k = o.dataset.way; stage.dataset.on = k;
-      $$(".sv", stage).forEach(v => { if (v.dataset.way !== k) v.pause(); });
-      const v = $(`.sv[data-way="${k}"]`, stage);
-      if (v) { v.currentTime = 0; if (!reduce) v.play().catch(() => {}); }   // each clip starts from its beginning
+      film.play(k);
     };
     // clicking the open option closes it (the stage keeps showing its scene); clicking a closed one opens it
     const close = o => { o.classList.remove("open"); $(".opt-head", o).setAttribute("aria-expanded", "false"); };
