@@ -158,7 +158,7 @@ kit.scene('link', {
   FILM["site"] = (kit) => {
 const { seg, eo, ei, eio, lerp } = kit;
 const SITE_TICKS = [7, 9, 8, 11, 10, 13, 15, 12, 10, 8, 7, 6, 7, 9, 11, 13, 11, 9, 8, 7, 9, 11, 10, 8];
-const SITE_H = 252;
+const SITE_H = 274;
 kit.scene('site', {
   init(kit) {
     const dot = '<i style="width:14px;height:14px;border-radius:50%;background:var(--line);display:block"></i>';
@@ -168,26 +168,43 @@ kit.scene('site', {
       '<div class="m-card" style="left:170px;top:520px;width:960px;height:560px;overflow:hidden;background:var(--wash);border-radius:36px">' +
         '<div style="height:72px;display:flex;align-items:center;gap:12px;padding:0 28px">' + dot + dot + dot + '<span style="flex:1;margin-left:18px;padding:10px 24px;border-radius:999px;background:var(--card);font-size:21px;color:var(--muted-fg)">prelaunch.com/projects/keyboard-se</span></div>' +
         '<div style="position:absolute;left:10px;right:10px;top:72px;bottom:10px;background:var(--card);border-radius:28px;overflow:hidden;font-family:Inter, var(--sans, system-ui, sans-serif);letter-spacing:-0.01em">' +
-          '<div class="site-photo" style="position:absolute;left:36px;top:36px;width:400px;height:400px;border-radius:20px;background-color:#EEEFF1;background-size:cover;background-position:52% 50%"></div>' +
-          '<div style="position:absolute;left:472px;width:432px;top:44px"><div style="font-size:36px;font-weight:600;letter-spacing:-0.025em;color:#1A202C">Keyboard SE</div><div style="margin-top:8px;font-size:19px;line-height:1.5;color:#4A5568">Enhance gaming, programming, and typing with the Keyboard SE.</div></div>' +
+          // the whole keyboard fits: a landscape tile close to the photo's own shape, then three views
+          '<div class="site-photo" style="position:absolute;left:36px;top:36px;width:400px;height:272px;border-radius:20px;background-color:#EEEFF1;background-size:cover;background-position:50% 50%"></div>' +
+          '<div style="position:absolute;left:36px;top:324px;display:flex;gap:11px"><i class="site-photo" style="display:block;width:126px;height:118px;border-radius:14px;background-color:#EEEFF1;background-size:cover;background-position:50% 50%;box-shadow:0 0 0 2px var(--ink)"></i><i class="site-photo" style="display:block;width:126px;height:118px;border-radius:14px;background-color:#EEEFF1;background-size:380% auto;background-position:35% 40%"></i><i class="site-photo" style="display:block;width:126px;height:118px;border-radius:14px;background-color:#EEEFF1;background-size:260% auto;background-position:8% 55%"></i></div>' +
+          '<div style="position:absolute;left:472px;width:432px;top:36px"><div style="font-size:36px;font-weight:600;letter-spacing:-0.025em;color:#1A202C">Keyboard SE</div><div style="margin-top:8px;font-size:19px;line-height:1.5;color:#4A5568">Enhance gaming, programming, and typing with the Keyboard SE.</div></div>' +
           // Frank opens here, inside the page
           '<div class="site-slot" style="position:absolute;left:472px;width:432px;top:168px;height:0;overflow:hidden">' +
-            '<div class="site-card" style="position:absolute;left:1px;right:1px;top:1px;height:' + (SITE_H - 2) + 'px;box-sizing:border-box;padding:24px 26px;border-radius:24px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);display:flex;flex-direction:column;font-family:var(--sans, system-ui, sans-serif);letter-spacing:-0.005em">' +
+            '<div class="site-card" style="position:absolute;left:1px;right:1px;top:1px;height:' + (SITE_H - 2) + 'px;box-sizing:border-box;border-radius:24px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);display:flex;flex-direction:column;font-family:var(--sans, system-ui, sans-serif);letter-spacing:-0.005em">' +
+              '<div class="site-a" style="position:absolute;inset:0;box-sizing:border-box;padding:24px 26px;display:flex;flex-direction:column">' +
               '<div style="display:flex;align-items:center;gap:12px"><span class="site-av" style="width:44px;height:44px;border-radius:50%;background:var(--lime-soft);display:grid;place-items:center;box-shadow:0 0 0 2.5px var(--main)">' + W.glasses('site-g', 26) + '</span><span style="font-size:19px;font-weight:500;color:var(--ink-soft)">Frank</span><span style="margin-left:auto;font-size:18px;color:var(--muted-fg)">2 min</span></div>' +
               '<div style="margin-top:18px;font-size:25px;font-weight:500;letter-spacing:-0.02em;color:var(--ink)">Got two minutes?</div>' +
               '<div style="margin-top:4px;font-size:19px;color:var(--muted-fg)">What would make you buy this keyboard?</div>' +
               '<div style="margin-top:auto;display:flex;align-items:center;gap:14px"><div style="flex:1;height:32px;display:flex;align-items:center;justify-content:space-between;padding-right:4px">' + ticks + '</div>' +
-                '<span class="m-btn site-btn" style="height:50px;padding:0 5px 0 20px;gap:12px;font-size:19px"><span class="m-stack"><span class="site-start">Start interview</span><span class="site-live" style="font-variant-numeric:tabular-nums">Listening <span class="site-time" style="color:var(--main)">0:01</span></span></span><span style="width:40px;height:40px;border-radius:50%;background:var(--main);display:grid;place-items:center">' + mic + '</span></span></div>' +
+                '<span class="m-btn site-btn" style="height:50px;padding:0 5px 0 20px;gap:12px;font-size:19px"><span class="site-start">Start interview</span><span style="width:40px;height:40px;border-radius:50%;background:var(--main);display:grid;place-items:center">' + mic + '</span></span></div>' +
+              '</div>' +
+              // after the tap: a live call, Frank and the visitor
+              '<div class="site-b" style="position:absolute;inset:0;box-sizing:border-box;padding:20px 26px 22px;display:flex;flex-direction:column">' +
+                '<div style="flex:1;display:flex;align-items:center;justify-content:center;gap:76px">' +
+                  '<div style="display:flex;flex-direction:column;align-items:center;gap:8px"><span class="site-pa" style="width:72px;height:72px;border-radius:50%;background:var(--lime-soft);display:grid;place-items:center;box-shadow:0 0 0 2.5px var(--main)">' + W.glasses('site-g2', 42) + '</span><span style="font-size:18px;font-weight:500;color:var(--ink-soft)">Frank</span>' + '<span style="display:flex;gap:4px;align-items:center;height:16px">' + [0,1,2,3,4].map(() => '<i class="site-fb" style="display:block;width:3px;height:4px;border-radius:2px;background:var(--lime-strong)"></i>').join('') + '</span>' + '</div>' +
+                  '<div style="display:flex;flex-direction:column;align-items:center;gap:8px"><span class="site-pb" style="width:72px;height:72px;border-radius:50%;background:var(--wash);display:grid;place-items:center">' + '<svg viewBox="0 0 32 32" style="width:38px;height:38px"><circle cx="16" cy="11" r="6" style="fill:color-mix(in srgb, var(--second) 55%, var(--card))"/><path d="M5 30 Q5 19.5 16 19.5 Q27 19.5 27 30 Z" style="fill:color-mix(in srgb, var(--second) 55%, var(--card))"/></svg>' + '</span><span style="font-size:18px;font-weight:500;color:var(--ink-soft)">Visitor</span>' + '<span style="display:flex;gap:4px;align-items:center;height:16px">' + [0,1,2,3,4].map(() => '<i class="site-vb" style="display:block;width:3px;height:4px;border-radius:2px;background:var(--lime-strong)"></i>').join('') + '</span>' + '</div>' +
+                '</div>' +
+                // call controls: mute, end, speaker
+                '<div style="display:flex;justify-content:center;align-items:center;gap:18px">' +
+                  '<span class="site-ctl" style="width:52px;height:52px;border-radius:50%;background:var(--wash);display:grid;place-items:center"><svg viewBox="0 0 24 24" style="width:22px;height:22px"><rect x="9" y="3" width="6" height="11" rx="3" style="fill:none;stroke:var(--ink-soft);stroke-width:1.8"/><path d="M5.5 11 a6.5 6.5 0 0 0 13 0 M12 17.5 V21" style="fill:none;stroke:var(--ink-soft);stroke-width:1.8;stroke-linecap:round"/></svg></span>' +
+                  '<span class="site-ctl" style="width:64px;height:52px;border-radius:999px;background:#E5484D;display:grid;place-items:center"><svg viewBox="0 0 24 24" style="width:26px;height:26px"><path d="M3.5 13.2 C7.9 9.4 16.1 9.4 20.5 13.2 L19.2 16 L15.6 15 L15.2 12.9 C13.1 12.3 10.9 12.3 8.8 12.9 L8.4 15 L4.8 16 Z" style="fill:#FFFFFF"/></svg></span>' +
+                  '<span class="site-ctl" style="width:52px;height:52px;border-radius:50%;background:var(--wash);display:grid;place-items:center"><svg viewBox="0 0 24 24" style="width:22px;height:22px"><path d="M4.5 9.5 H8 L12.5 5.5 V18.5 L8 14.5 H4.5 Z" style="fill:none;stroke:var(--ink-soft);stroke-width:1.8;stroke-linejoin:round"/><path d="M15.5 9 Q17.5 12 15.5 15 M18 6.5 Q21.5 12 18 17.5" style="fill:none;stroke:var(--ink-soft);stroke-width:1.8;stroke-linecap:round"/></svg></span>' +
+                '</div>' +
+              '</div>' +
             '</div>' +
           '</div>' +
         '</div>' +
       '</div>' +
       W.cursor('site-cur') +
-    '</div>' + W.caps(['Frank sits in your page', 'Visitors tap to talk', 'Every answer becomes an interview'])));
+    '</div>' + W.caps(['Frank sits in your page', 'Visitors tap to talk', 'Frank and the visitor talk live'])));
     const q = (s) => kit.stage.querySelector(s), all = (s) => [...kit.stage.querySelectorAll(s)];
     const photo = kit.assets.url('keyboard-se.jpg');
     all('.site-photo').forEach((el) => { el.style.backgroundImage = 'url(' + photo + ')'; });
-    Object.assign(this, { slot: q('.site-slot'), card: q('.site-card'), av: q('.site-av'), ticks: all('.site-tick'), btn: q('.site-btn'), start: q('.site-start'), live: q('.site-live'), time: q('.site-time'), cur: q('.site-cur'), caps: all('.m-cap') });
+    Object.assign(this, { slot: q('.site-slot'), card: q('.site-card'), av: q('.site-av'), ticks: all('.site-tick'), btn: q('.site-btn'), a: q('.site-a'), b: q('.site-b'), ctl: all('.site-ctl'), pa: q('.site-pa'), pb: q('.site-pb'), fb: all('.site-fb'), vb: all('.site-vb'), cur: q('.site-cur'), caps: all('.m-cap') });
   },
   render(t) {
     // Frank opens inside the page
@@ -197,19 +214,24 @@ kit.scene('site', {
     this.card.style.opacity = c;
     // the visitor taps Start interview
     this.btn.style.transform = 'scale(' + (1 - 0.04 * Math.sin(Math.PI * seg(t, 3.52, 3.78))).toFixed(3) + ')';
-    W.swap(kit, this.start, this.live, t, 3.7);
-    this.time.textContent = '0:0' + Math.max(1, Math.min(9, Math.floor(t - 3.7) + 1));
-    // Frank listens
-    const on = eio(seg(t, 3.8, 4.4));
-    this.ticks.forEach((el, i) => {
-      const wave = 6 + 18 * Math.abs(Math.sin(t * 2.6 + i * 0.45) * Math.sin(t * 1.4 + i * 0.19));
-      el.style.height = lerp(SITE_TICKS[i], wave, on).toFixed(1) + 'px';
-      el.style.background = 'color-mix(in srgb, var(--second) ' + Math.round(lerp(16, 38, on)) + '%, var(--card))';
-    });
-    this.av.style.boxShadow = '0 0 0 2.5px var(--main), 0 0 0 ' + (2.5 + 4 * on * (0.5 + 0.5 * Math.sin(t * 3))).toFixed(1) + 'px color-mix(in srgb, var(--main) ' + Math.round(40 * on) + '%, transparent)';
+    // the card turns into a call: Frank and the visitor
+    const sw = eio(seg(t, 3.75, 4.2));
+    this.a.style.opacity = 1 - sw;
+    this.b.style.opacity = sw;
+    this.b.style.transform = 'scale(' + (0.97 + 0.03 * sw).toFixed(3) + ')';
+    this.ctl.forEach((el, i) => W.rise(kit, el, t, 4.0 + i * 0.08, 8));
+    // who is speaking: Frank asks, then the visitor answers
+    const fOn = seg(t, 4.1, 4.4) * (1 - seg(t, 5.3, 5.6)), vOn = seg(t, 5.6, 5.9) * (1 - seg(t, 7.6, 7.9));
+    const ring = (el, base, on, ph) => { el.style.boxShadow = base + ', 0 0 0 ' + (2.5 + 7 * on * (0.5 + 0.5 * Math.sin(t * 3.2 + ph))).toFixed(1) + 'px color-mix(in srgb, var(--main) ' + Math.round(55 * on) + '%, transparent)'; };
+    ring(this.pa, '0 0 0 2.5px var(--main)', fOn, 0);
+    ring(this.pb, '0 0 0 2.5px color-mix(in srgb, var(--main) ' + Math.round(100 * vOn) + '%, var(--line))', vOn, 1.3);
+    const wave = (els, on, ph) => els.forEach((el, i) => { el.style.height = (4 + 12 * on * Math.abs(Math.sin(t * 5 + i * 0.9 + ph))).toFixed(1) + 'px'; el.style.opacity = 0.35 + 0.65 * on; });
+    wave(this.fb, fOn, 0);
+    wave(this.vb, vOn, 2);
+    W.blink(kit.stage, 'site-g2', t, [4.9, 6.9]);
     W.blink(kit.stage, 'site-g', t, [2.6, 5.8]);
     // the visitor's pointer
-    W.moveCursor(kit, this.cur, t, [{ t: 0.4, x: 1100, y: 1180 }, { t: 1.1, x: 520, y: 820 }, { t: 2.6, x: 880, y: 1040 }, { t: 3.35, x: 950, y: 962 }, { t: 4.3, x: 780, y: 1160 }], [3.6], 4.1);
+    W.moveCursor(kit, this.cur, t, [{ t: 0.4, x: 1100, y: 1180 }, { t: 1.1, x: 520, y: 820 }, { t: 2.6, x: 880, y: 1040 }, { t: 3.35, x: 950, y: 984 }, { t: 4.3, x: 780, y: 1160 }], [3.6], 4.1);
     W.capsRender(kit, this.caps, t, [0, 1.2, 3.6]);
   },
 });
