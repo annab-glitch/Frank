@@ -805,6 +805,14 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
 @media (min-width:901px){.two{grid-template-columns:minmax(0,1fr) calc((100% - 20px) / 2 - 180px)}.two-left{padding:32px 48px}.two-right .stage{flex:none;width:100%;margin-top:-16px;height:calc(100% + 16px)}}
 /* no glasses above the title; the title starts the column */
 .two-left .mark{display:none}.two-left h1{margin-top:0}
+/* one button shape for every option (Copy link, Set up the widget, Find participants):
+   a 36px dark pill, 14px label, its icon in a 28px soft circle inset 4px, so the circle never touches the pill's edge */
+.opt-in .d-link .pill,.opt-in .way-cta{height:36px;padding:0 4px 0 18px;gap:10px;font-size:14px;font-weight:500}
+.opt-in .d-link .pill .orb,.opt-in .way-cta .arr{width:28px;height:28px;margin:0;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12)}
+.opt-in .d-link .pill .orb .lu{width:16px;height:16px}
+.opt-in .way-cta .arr svg{width:16px;height:16px}
+.opt-in .d-link .pill.copy .lab.alt{inset:0 42px 0 0}
+@media (hover:hover) and (pointer:fine){.opt-in .d-link .pill-dark:hover .orb,.opt-in .way-cta:hover .arr{background:rgba(42,50,30,.12)}}
 </style>
 </head>
 <body>
