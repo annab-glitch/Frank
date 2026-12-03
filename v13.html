@@ -813,11 +813,17 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
 .opt-in .way-cta .arr svg{width:16px;height:16px}
 .opt-in .d-link .pill.copy .lab.alt{inset:0 42px 0 0}
 @media (hover:hover) and (pointer:fine){.opt-in .d-link .pill-dark:hover .orb,.opt-in .way-cta:hover .arr{background:rgba(42,50,30,.12)}}
+/* Study Settings nav (9907:100220): 32px outline icon button for settings; Continue is a plain solid pill with its arrow inline */
+.nbtn-icon{width:32px;padding:0;background:var(--card);box-shadow:inset 0 0 0 1px var(--border),0 1px 1.5px rgba(23,23,23,.05)}
+.nbtn-icon:hover{background:var(--accent)}
+.nbtn-icon img{display:block;width:16px;height:16px}
+.nbtn-outline{box-shadow:inset 0 0 0 1px var(--border),0 1px 3px rgba(23,23,23,.05)}
+@media (max-width:640px){.nav-actions .nbtn-icon{display:none}}
 </style>
 </head>
 <body>
 
-<!-- App header (Figma ✦ Frank Design › Navigation, node 8857:72976) -->
+<!-- App header (Figma ✦ Frank Design › Study Settings › Navigation, node 9907:100220) -->
 <header class="nav">
   <a class="nav-logo" href="#home" aria-label="Frank home">
     <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7.11" fill="#575950"/><path fill="#FEFCE8" d="M7.5 6.55958V5H24.3178L24.55 10.8069L23.0927 10.6584L22.6631 8.1621C22.5095 7.26955 21.727 6.62301 20.8215 6.64049L14.6981 6.75867C14.676 8.15234 14.6539 9.546 14.6318 10.9397C14.6318 12.3112 14.6318 13.6053 14.6318 14.822H16.191C17.8685 14.822 19.2933 13.5942 19.5411 11.9351H21.2329V19.7662H19.5411C19.2745 17.9371 17.706 16.5807 15.8576 16.5807H14.6318C14.6318 18.1513 14.6318 19.6335 14.6318 21.0272C14.6539 22.3987 14.676 23.7592 14.6981 25.1086L17.7167 25.4404V27H7.5V25.4404L10.2864 25.1418C10.3306 23.7702 10.3527 22.3766 10.3527 20.9608C10.3527 19.545 10.3527 18.1292 10.3527 16.7134V15.2866C10.3527 13.8929 10.3527 12.4992 10.3527 11.1056C10.3527 9.6898 10.3306 8.27401 10.2864 6.85822L7.5 6.55958Z"/></svg>
@@ -825,14 +831,13 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
   <nav class="crumbs" aria-label="Breadcrumb">
     <a href="#home">Home</a>
     <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.00005 6C9.00005 6 15 10.4189 15 12C15 13.5812 9 18 9 18"/></svg>
-    <span aria-current="page">Synthesis workflows</span>
-    <span class="nav-live"><b></b>Live</span>
+    <span aria-current="page">New Study</span>
   </nav>
   <div class="nav-actions">
-    <a class="nbtn nbtn-ghost" href="#back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 12.002H19"/><path d="M10.9999 18.002C10.9999 18.002 4.99998 13.583 4.99997 12.0019C4.99996 10.4208 11 6.00195 11 6.00195"/></svg>Back</a>
     <a class="nbtn nbtn-outline" href="#preview"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M6.19085 12.3958C5.52458 12.8058 4.66675 12.3264 4.66675 11.5441V4.45656C4.66675 3.67424 5.52457 3.19488 6.19084 3.6049L11.9495 7.14867C12.584 7.53915 12.584 8.4615 11.9495 8.85198L6.19085 12.3958Z"/></svg>Preview</a>
+    <a class="nbtn nbtn-icon" href="#settings" aria-label="Settings"><img src="media/icon-settings.svg" width="16" height="16" alt=""></a>
     <span class="nav-sep" aria-hidden="true"></span>
-    <a class="nbtn nbtn-solid" href="#study">Go to study<span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.3335 7.99967H12.6668M8.00016 12.6663L12.6668 7.99967L8.00016 3.33301"/></svg></span></a>
+    <a class="nbtn nbtn-solid nbtn-continue" href="#study">Continue<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.3335 7.99967H12.6668M8.00016 12.6663L12.6668 7.99967L8.00016 3.33301"/></svg></a>
   </div>
 </header>
 
