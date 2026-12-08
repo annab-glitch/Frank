@@ -9,6 +9,7 @@ Live previews (GitHub Pages):
 | **v11** | v10 with bigger option icons | [annab-glitch.github.io/Frank/v11.html](https://annab-glitch.github.io/Frank/v11.html) |
 | **v12** | v9 with plain notes: no ruled lines, rounded corners | [annab-glitch.github.io/Frank/v12.html](https://annab-glitch.github.io/Frank/v12.html) |
 | **v13** | v12 with the minimal film on the right (Frank Motion minimal) | [annab-glitch.github.io/Frank/v13.html](https://annab-glitch.github.io/Frank/v13.html) |
+| **Panel Audience modal** | Placeholder for the panel audience modal | [annab-glitch.github.io/Frank/panel-audience-modal.html](https://annab-glitch.github.io/Frank/panel-audience-modal.html) |
 
 The main link, [annab-glitch.github.io/Frank](https://annab-glitch.github.io/Frank/), opens v9.
 
