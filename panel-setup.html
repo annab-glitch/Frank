@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frank · Panel Setup</title>
+<!-- Panel setup modal: "Recruit from a panel" › "Find people" in v13 opens this page.
+     Recruits from Prolific's panel. The study's interviews list sits behind it (loaded as is, not changed). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#f3f1ef;font-family:"Geist",ui-sans-serif,system-ui,sans-serif;color:#0a0a0a}
+button{font-family:inherit}
+.behind{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
+.reopen{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:5;height:40px;display:inline-flex;align-items:center;gap:10px;padding:0 6px 0 16px;border:0;border-radius:9999px;background:#0a0a0a;color:#fff;font:500 14px/20px "Geist",system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 2px rgb(23 23 23 / .2),0 12px 28px -10px rgb(23 23 23 / .45);transition:background-color .3s cubic-bezier(.32,.72,0,1),color .3s cubic-bezier(.32,.72,0,1)}
+.reopen:hover{background:#d1f899;color:#2a321e}
+.reopen .nub{width:28px;height:28px;border-radius:9999px;display:grid;place-items:center;background:rgb(255 255 255 / .14)}
+.reopen:hover .nub{background:rgb(42 50 30 / .1)}
+.reopen svg{width:14px;height:14px}
+.reopen[hidden]{display:none}
+/* =====================================================
+   Panel setup modal (opens from v13: Recruit from a panel › Find people). Fields map to a Prolific study (frank-panel/prolific-panel-settings.md).
+   v13's tokens are scoped to the modal so it looks the same as the approved design.
+   ===================================================== */
+.ps,.ps-toast{
+  --background:#ffffff; --foreground:#0a0a0a; --card:#ffffff; --card-muted:#f9f8f6; --accent:#f3f1ef;
+  --muted-fg:#737373; --border:#e5e5e5; --primary:#474739; --primary-fg:#f4f4f0;
+  --primary-hover:#d1f899; --primary-hover-fg:#2a321e; --success:#86ad43;
+  --brand:#d1f899; --brand-strong:#a0d05f; --brand-subtle:#f4fde6; --brand-subtle-border:#e7f9cc; --brand-fg:#2a321e;
+  --tint-shadow:rgba(42,50,30,.22); --card-subtle:#fcfcfb;
+  --ease:cubic-bezier(.32,.72,0,1); --ease-out:cubic-bezier(.23,1,.32,1);
+  --sans:"Geist",system-ui,sans-serif;
+  font-family:var(--sans);
+}
+.ps :where(button,input,select,textarea){font:inherit;color:inherit;border:0;background:none}
+.ps :where(button){cursor:pointer}
+.ps :where(h2,h3,p){margin:0}
+.ps :where(ul,ol){margin:0;padding:0}
+.ps .lu,.ps-toast .lu{display:block;width:20px;height:20px;flex:none}
+.nbtn{height:32px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 12px;border-radius:999px;font-weight:500;font-size:14px;line-height:20px;transition:background-color .2s ease,color .2s ease,box-shadow .2s ease,transform 160ms var(--ease-out)}
+.nbtn svg{width:16px;height:16px;flex:none}
+.nbtn:active{transform:scale(.97)}
+.nbtn-ghost{color:var(--primary)}
+.nbtn-ghost:hover{background:var(--accent)}
+.nbtn-solid{background:var(--primary);color:var(--primary-fg)}
+.nbtn-solid:hover{background:var(--primary-hover);color:var(--primary-hover-fg)}
+.nbtn .arr{width:24px;height:24px;margin-right:-8px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);transition:background-color .2s ease}
+.nbtn .arr svg{width:14px;height:14px}
+.nbtn-solid:hover .arr{background:rgba(42,50,30,.1)}
+.ps-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);opacity:0;z-index:30;display:flex;align-items:center;gap:8px;padding:10px 16px 10px 12px;border-radius:999px;background:var(--foreground);color:var(--background);font-weight:500;box-shadow:0 16px 40px -16px var(--tint-shadow);transition:opacity .25s ease,transform .3s var(--ease-out);pointer-events:none}
+.ps-toast .lu{color:var(--brand)}
+.ps-toast.show{transform:translate(-50%,0);opacity:1}
+/* =====================================================
+   Panel setup modal ("Find people"): recruits from Prolific's panel.
+   Every field maps to a Prolific study setting (frank-panel/prolific-panel-settings.md).
+   Pill controls (Frank app UI is oval), DS radii: modal 16, cards 14, tiles 10.
+   ===================================================== */
+.ps{position:fixed;inset:0;margin:auto;width:min(980px,calc(100vw - 32px));max-width:none;height:min(760px,calc(100dvh - 48px));max-height:none;padding:0;border:0;border-radius:16px;background:var(--background);color:var(--foreground);box-shadow:0 0 0 1px rgba(71,71,57,.08),0 32px 80px -24px rgba(42,50,30,.35);overflow:hidden;opacity:0;transform:scale(.96);transition:opacity 200ms var(--ease-out),transform 240ms var(--ease-out)}
+.ps.in{opacity:1;transform:none}
+.ps::backdrop{background:rgba(26,23,20,0);transition:background-color 240ms var(--ease-out)}
+.ps.in::backdrop{background:rgba(26,23,20,.32)}
+.ps-shell{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%}
+
+.ps-head{display:flex;align-items:flex-start;gap:14px;padding:22px 24px 18px;border-bottom:1px solid #efeee9}
+.ps-head .ic{width:40px;height:40px;flex:none;border-radius:10px;display:grid;place-items:center;background:#e0f2fe;color:#0284c7}
+.ps-head .ic svg{width:22px;height:22px}
+.ps-head h2{font-family:"Figtree",var(--sans);font-weight:600;font-size:20px;line-height:28px;letter-spacing:-.01em}
+.ps-head p{margin-top:2px;color:var(--muted-fg);max-width:60ch}
+.ps-x{margin-left:auto;width:32px;height:32px;flex:none;border-radius:50%;display:grid;place-items:center;color:#525252;transition:background-color .2s ease}
+.ps-x:hover{background:var(--accent)}
+.ps-x svg{width:18px;height:18px}
+
+.ps-body{display:grid;grid-template-columns:minmax(0,1fr) 320px;min-height:0}
+.ps-form{overflow:auto;padding:0 24px 32px;overscroll-behavior:contain}
+.ps-aside{overflow:auto;padding:24px;background:var(--card-muted);border-left:1px solid #efeee9}
+
+/* sections */
+.ps-sec{padding:20px 0;border-bottom:1px solid #f1f0ec}
+.ps-sec:last-child{border-bottom:0}
+.ps-sec>h3{font-family:"Figtree",var(--sans);font-weight:600;font-size:16px;line-height:24px}
+.ps-sec>h3+p{margin-top:2px;color:var(--muted-fg);font-size:13px;line-height:18px}
+.ps-field{margin-top:16px}
+.ps-field>.lab{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-weight:500;margin-bottom:8px}
+.ps-field>.lab small{font-size:12px;font-weight:400;color:var(--muted-fg)}
+.ps-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+
+/* chips (multi-select toggles) */
+.chip{height:32px;display:inline-flex;align-items:center;gap:6px;padding:0 14px;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1px var(--border);color:#262626;font-weight:500;transition:background-color .15s ease,box-shadow .15s ease,color .15s ease,transform 140ms var(--ease-out)}
+.chip:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.chip:hover{background:var(--accent)}}
+.chip[aria-pressed="true"]{background:var(--brand-subtle);box-shadow:inset 0 0 0 1px var(--brand-strong);color:var(--brand-fg)}
+.chip svg{width:14px;height:14px;flex:none}
+.chip .tick{display:none}
+.chip[aria-pressed="true"] .tick{display:block}
+.chip-add{color:var(--muted-fg);box-shadow:inset 0 0 0 1px var(--border);background:transparent}
+.chip-add select{position:absolute;inset:0;opacity:0;cursor:pointer}
+.chip-add{position:relative}
+
+/* segmented switch */
+.ps-seg{display:inline-flex;padding:3px;border-radius:999px;background:#f3f2ee;gap:2px;flex-wrap:wrap}
+.ps-seg button{height:30px;padding:0 14px;border-radius:999px;color:#525252;font-weight:500;transition:background-color .15s ease,color .15s ease,box-shadow .15s ease}
+.ps-seg button[aria-checked="true"]{background:var(--card);color:var(--foreground);box-shadow:0 1px 2px rgba(42,50,30,.12),inset 0 0 0 1px rgba(71,71,57,.06)}
+
+/* pill inputs */
+.pin-in{height:36px;display:inline-flex;align-items:center;gap:6px;padding:0 6px 0 14px;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1px var(--border);transition:box-shadow .15s ease}
+.pin-in:focus-within{box-shadow:inset 0 0 0 1px var(--brand-strong),0 0 0 3px var(--brand-subtle-border)}
+.pin-in input{width:44px;border:0;outline:0;background:none;font:inherit;font-weight:500;color:var(--foreground);font-variant-numeric:tabular-nums;-moz-appearance:textfield}
+.pin-in input::-webkit-inner-spin-button,.pin-in input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.pin-in .unit{color:var(--muted-fg)}
+.pin-in .pre{color:var(--muted-fg);margin-right:-4px}
+.step{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#525252;transition:background-color .15s ease}
+.step:hover{background:var(--accent)}
+.step svg{width:14px;height:14px}
+.dash{color:var(--muted-fg)}
+.pin-sel{height:36px;padding:0 36px 0 14px;border:0;border-radius:999px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23737373' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M18 9s-4.4 6-6 6-6-6-6-6'/%3E%3C/svg%3E") no-repeat right 12px center/16px;box-shadow:inset 0 0 0 1px var(--border);font:inherit;font-weight:500;color:var(--foreground);appearance:none;cursor:pointer}
+.pin-sel:focus-visible{outline:0;box-shadow:inset 0 0 0 1px var(--brand-strong),0 0 0 3px var(--brand-subtle-border)}
+
+/* switches */
+.sw-list{margin-top:12px;display:grid;gap:2px}
+.sw-row{display:flex;align-items:center;gap:12px;padding:10px 12px;margin:0 -12px;border-radius:12px;cursor:pointer;transition:background-color .15s ease}
+.sw-row:hover{background:var(--card-subtle)}
+.sw-row .t{flex:1;min-width:0}
+.sw-row .t b{display:block;font-weight:500}
+.sw-row .t span{display:block;font-size:13px;line-height:18px;color:var(--muted-fg)}
+.sw{position:relative;width:36px;height:20px;flex:none;border-radius:999px;background:#e5e5e5;transition:background-color .2s ease}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.18);transition:transform 200ms var(--ease-out)}
+.sw-row input{position:absolute;opacity:0;pointer-events:none}
+.sw-row input:checked+.sw{background:var(--primary)}
+.sw-row input:checked+.sw::after{transform:translateX(16px)}
+.sw-row input:focus-visible+.sw{outline:2px solid var(--brand-strong);outline-offset:2px}
+
+/* added filters */
+.af{margin-top:12px;display:grid;gap:10px}
+.af-card{padding:14px 14px 14px 16px;border-radius:14px;box-shadow:inset 0 0 0 1px #ecebe7;background:var(--card)}
+.af-card .af-h{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-weight:500}
+.af-card .af-h .ps-q{font-weight:400;color:var(--muted-fg);font-size:13px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.af-card .af-rm{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#737373;flex:none}
+.af-card .af-rm:hover{background:var(--accent);color:var(--foreground)}
+.af-card .af-rm svg{width:14px;height:14px}
+.af-card .chip{height:28px;padding:0 12px;font-size:13px}
+
+/* add-filter popover */
+.add-wrap{position:relative;margin-top:12px}
+.add-btn{height:32px;display:inline-flex;align-items:center;gap:6px;padding:0 14px 0 10px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--border);font-weight:500;color:#262626}
+.add-btn:hover{background:var(--accent)}
+.add-btn svg{width:16px;height:16px}
+.pop{position:absolute;left:0;top:40px;z-index:5;width:min(360px,100%);padding:6px;border-radius:14px;background:var(--card);box-shadow:0 0 0 1px rgba(71,71,57,.08),0 18px 40px -16px rgba(42,50,30,.3);transform-origin:top left;opacity:0;transform:scale(.97) translateY(-4px);pointer-events:none;transition:opacity 150ms var(--ease-out),transform 180ms var(--ease-out)}
+.pop.open{opacity:1;transform:none;pointer-events:auto}
+.pop .ps-srch{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;margin-bottom:4px;border-radius:999px;background:#f6f5f2}
+.pop .ps-srch svg{width:16px;height:16px;color:#737373}
+.pop .ps-srch input{flex:1;border:0;outline:0;background:none;font:inherit}
+.pop .ps-list{max-height:260px;overflow:auto}
+.pop .grp{padding:8px 10px 4px;font-size:12px;color:var(--muted-fg)}
+.pop .ps-it{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:8px;text-align:left}
+.pop .ps-it:hover,.pop .ps-it:focus-visible{background:var(--accent);outline:0}
+.pop .ps-it small{color:var(--muted-fg)}
+.pop .none{padding:12px 10px;color:var(--muted-fg)}
+
+/* hint lines */
+.hint{margin-top:8px;font-size:13px;line-height:18px;color:var(--muted-fg)}
+.hint.warn{color:#9a3412}
+.hint b{font-weight:500;color:#404040}
+
+/* audience source: two tabs, never mixed. "New audience" builds one; "Saved segments" picks one as it is */
+.ps-tabs{position:sticky;top:0;z-index:3;display:flex;gap:4px;margin:0 -24px;padding:14px 24px 12px;background:var(--background);border-bottom:1px solid #f1f0ec}
+.ps-tabs button{height:32px;display:inline-flex;align-items:center;gap:6px;padding:0 14px;border-radius:999px;color:#525252;font-weight:500;transition:background-color .15s ease,color .15s ease}
+.ps-tabs button:hover{background:var(--accent)}
+.ps-tabs button[aria-selected="true"]{background:var(--primary);color:var(--primary-fg)}
+.ps-tabs .n{min-width:20px;height:20px;padding:0 6px;border-radius:999px;display:inline-grid;place-items:center;font-size:12px;background:#ecebe7;color:#404040}
+.ps-tabs [aria-selected="true"] .n{background:rgba(255,255,255,.16);color:inherit}
+.ps-tab[hidden]{display:none}
+.copy-note{margin-top:16px;padding:10px 14px;border-radius:12px;background:#f6f5f2;color:#404040;font-size:13px;line-height:18px}
+.copy-note b{font-weight:600}
+.copy-note[hidden]{display:none}
+.sl{margin-top:14px;display:grid;gap:8px}
+.sr{position:relative;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 1px #ecebe7;transition:box-shadow .15s ease,background-color .15s ease}
+@media (hover:hover) and (pointer:fine){.sr:hover{box-shadow:inset 0 0 0 1px #d6d4cc}}
+.sr.on{background:var(--brand-subtle);box-shadow:inset 0 0 0 1.5px var(--brand-strong)}
+.sr-pick{width:100%;display:grid;grid-template-columns:20px minmax(0,1fr);gap:4px 12px;padding:14px 16px;text-align:left;border-radius:inherit}
+.sr-pick .rd{grid-row:span 3;width:18px;height:18px;margin-top:3px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #cfcdc5;transition:box-shadow .15s ease}
+.sr.on .rd{box-shadow:inset 0 0 0 5px var(--primary)}
+.sr-pick b{font-weight:600}
+.sr-pick .s{font-size:13px;line-height:18px;color:#525252}
+.sr-pick .m{font-size:12px;line-height:16px;color:var(--muted-fg)}
+.sr-dup{position:absolute;top:12px;right:12px;height:28px;display:none;align-items:center;gap:6px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:500;color:#404040;background:var(--card);box-shadow:inset 0 0 0 1px var(--border)}
+.sr-dup:hover{background:var(--accent)}
+.sr-dup svg{width:14px;height:14px}
+.sr.on .sr-dup{display:inline-flex}
+.sr.on .sr-pick{padding-right:150px}
+.sl-empty{margin-top:14px;padding:20px;border-radius:14px;background:var(--card-subtle);box-shadow:inset 0 0 0 1px #ecebe7;color:var(--muted-fg)}
+@media (max-width:760px){.ps-tabs{margin:0 -16px;padding:12px 16px 10px}.sr.on .sr-pick{padding-right:16px;padding-bottom:52px}.sr-dup{top:auto;bottom:12px;left:48px;right:auto}}
+.chip-lock{cursor:default;background:#f6f5f2;box-shadow:none;color:#404040}
+.chip-lock:active{transform:none}
+.save{margin-top:20px;padding-top:12px;border-top:1px solid #ebe9e3}
+.save .sw-row{margin:0 -12px}
+.save-name{display:flex;width:100%;margin-top:6px;padding-right:14px}
+.save-name input{width:100%;font-weight:400}
+.save-name[hidden]{display:none}
+
+/* summary */
+.sum-k{font-size:12px;line-height:16px;font-weight:500;color:var(--muted-fg);letter-spacing:.02em;text-transform:uppercase}
+.sum-n{margin-top:6px;font-family:"Figtree",var(--sans);font-weight:600;font-size:36px;line-height:40px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.sum-n small{font-family:var(--sans);font-size:14px;font-weight:400;letter-spacing:0;color:var(--muted-fg);margin-left:4px}
+.meter{margin-top:14px;height:6px;border-radius:999px;background:#ebe9e3;overflow:hidden}
+.meter i{display:block;height:100%;width:50%;border-radius:inherit;background:var(--brand-strong);transform-origin:left;transition:width 400ms var(--ease-out),background-color .3s ease}
+.fit{margin-top:10px;display:flex;align-items:center;gap:8px;font-size:13px;line-height:18px;color:#404040}
+.fit .dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--success)}
+.fit.mid .dot{background:#f59e0b}
+.fit.low .dot{background:#dc2626}
+.fit.low .meter i{background:#dc2626}
+.sum-card{margin-top:24px;padding:16px;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 1px #ecebe7}
+.sum-line{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums}
+.sum-line+.sum-line{margin-top:8px}
+.sum-line span:first-child{color:#525252}
+.sum-line.tot{margin-top:12px;padding-top:12px;border-top:1px solid #f1f0ec;font-weight:600;font-size:16px;line-height:24px}
+.sum-line.tot span:first-child{color:var(--foreground)}
+.ps-who{margin-top:24px}
+.ps-who ul{margin-top:10px;list-style:none;display:grid;gap:8px}
+.ps-who li{display:flex;gap:8px;color:#404040}
+.ps-who li svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--success)}
+.by{margin-top:24px;display:flex;align-items:center;gap:8px;font-size:12px;line-height:16px;color:var(--muted-fg)}
+.by svg{width:14px;height:14px;flex:none}
+
+/* footer */
+.ps-foot{display:flex;align-items:center;gap:12px;padding:14px 24px;border-top:1px solid #efeee9;background:var(--background)}
+.ps-foot .ft-sum{display:none;font-variant-numeric:tabular-nums}
+.ps-foot .ft-sum b{font-weight:600}
+.ps-foot .ft-sum span{display:block;font-size:12px;line-height:16px;color:var(--muted-fg)}
+.ps-foot .sp{flex:1}
+.ps-foot .nbtn{height:40px;padding:0 16px;font-size:14px}
+.ps-foot .nbtn-solid{padding:0 4px 0 18px;gap:10px}
+.ps-foot .nbtn-solid .arr{width:32px;height:32px;margin:0}
+.ps-foot .nbtn-solid .arr svg{width:16px;height:16px}
+.ps-foot .nbtn-solid[disabled]{opacity:.45;pointer-events:none}
+
+/* phones: a bottom sheet, one column, the total sits in the footer */
+@media (max-width:760px){
+  .ps{width:100vw;height:calc(100dvh - 24px);margin:auto 0 0;border-radius:20px 20px 0 0;opacity:1;transform:translateY(100%);transition:transform 360ms var(--ease)}
+  .ps.in{transform:none}
+  .ps-head{padding:18px 16px 14px}
+  .ps-head p{display:none}
+  .ps-body{display:block;overflow:auto;overscroll-behavior:contain}
+  .ps-form{overflow:visible;padding:0 16px 8px}
+  .ps-aside{overflow:visible;border-left:0;border-top:1px solid #efeee9;padding:20px 16px 24px}
+  .ps-foot{padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+  .ps-foot .ft-sum{display:block}
+  .ps-foot .sp,.ps-foot .nbtn-ghost{display:none}
+  .ps-foot .nbtn-solid{margin-left:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  .ps,.ps.in{transform:none;transition:opacity 150ms ease}
+  .ps{opacity:0}.ps.in{opacity:1}
+  .pop,.pop.open{transform:none}
+}
+
+/* v13 panel modal, clear pass: fewer settings, people counted only after the segment is created, cost in credits */
+.ps{width:min(900px,calc(100vw - 32px))}
+.ps-body{grid-template-columns:minmax(0,1fr) 300px}
+.ps-pair{display:grid;grid-template-columns:auto 1fr;gap:16px 32px;align-items:start}
+@media (max-width:560px){.ps-pair{grid-template-columns:1fr}}
+.ps-text{width:100%;max-width:360px;height:36px;padding:0 16px;border:0;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1px var(--border);font:inherit;outline:0}
+.ps-text:focus{box-shadow:inset 0 0 0 1px var(--brand-strong),0 0 0 3px var(--brand-subtle-border)}
+.always{margin-top:16px;display:flex;align-items:flex-start;gap:8px;font-size:13px;line-height:18px;color:var(--muted-fg)}
+.always svg{width:14px;height:14px;flex:none;margin-top:2px;color:var(--success)}
+.made{margin-top:12px;padding:10px 14px;border-radius:12px;background:var(--brand-subtle);color:var(--brand-fg);font-size:13px;line-height:18px}
+.made[hidden]{display:none}
+.made b{font-weight:600}
+.sr-pick .m .wait{color:#7c5a00}
+/* people block: three states */
+.ppl>div:not(.sum-k){display:none}
+.ppl[data-state="none"] .ppl-none,.ppl[data-state="wait"] .ppl-wait,.ppl[data-state="done"] .ppl-done{display:block}
+.ppl-none,.ppl-wait{margin-top:10px}
+.ppl[data-state="none"] .ppl-none{display:flex;gap:10px;align-items:flex-start;padding:14px;border-radius:12px;background:var(--card);box-shadow:inset 0 0 0 1px #ecebe7;font-size:13px;line-height:18px;color:#525252}
+.ppl-none svg{width:18px;height:18px;flex:none;color:#8a8a8a}
+.ppl-wait .sk{height:36px;width:150px;border-radius:10px;margin-bottom:8px;background:linear-gradient(90deg,#eeece6 0%,#f9f8f5 50%,#eeece6 100%);background-size:200% 100%}
+@media (prefers-reduced-motion:no-preference){.ppl-wait .sk{animation:sk 1.2s linear infinite}}
+@keyframes sk{from{background-position:200% 0}to{background-position:-200% 0}}
+.ppl-wait span{font-size:13px;line-height:18px;color:#525252}
+.ppl .fit{margin-top:6px;font-size:13px;line-height:18px;color:#404040}
+.ppl .fit.low{color:#9a3412}
+.ps-cred{margin-top:24px;padding:16px;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 1px #ecebe7}
+.cred-note{margin-top:10px;font-size:13px;line-height:18px;color:var(--muted-fg)}
+.cred-note.low{color:#9a3412}
+.cred-note a{color:var(--foreground);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.ps-foot .ft-sum span{font-size:12px}
+
+/* =====================================================
+   Widget Setup look (widget-setup.html, V4/V5 "Study Settings-Menu"): blurred light backdrop,
+   18px title, flat sections split by #f5f5f5 lines with a 16px icon + 14px medium label,
+   pill inputs with #e5e5e5 borders, 12px cards (#fcfcfb + lime ring when selected),
+   a recessed #fafafa tray on the right, ink pill buttons with a round nub.
+   ===================================================== */
+.ps,.ps-toast{
+  --foreground:#0a0a0a; --ink-2:#404040; --muted-fg:#737373; --accent:#fafafa;
+  --hair:#f5f5f5; --hair-2:#e5e5e5; --subtle:#fcfcfb;
+  --lime:#d1f899; --lime-ink:#2a321e; --lime-ring:#a0d05f;
+  --shadow-xs:0 1px 1.5px rgb(23 23 23 / .05);
+  --soft:0 1px 1.5px rgb(23 23 23 / .05),0 3px 4px -4px rgb(23 23 23 / .1);
+  --ease:cubic-bezier(.32,.72,0,1); --ease-out:cubic-bezier(.16,1,.3,1);
+  font-size:14px;line-height:20px;-webkit-font-smoothing:antialiased;
+}
+.ps{width:min(1120px,calc(100vw - 40px));height:min(800px,calc(100dvh - 40px));border-radius:16px;box-shadow:0 0 0 1px var(--hair-2),0 1px 2px rgb(23 23 23 / .05),0 24px 64px -16px rgb(23 23 23 / .22);transform:translateY(18px) scale(.985);transition:opacity 300ms var(--ease-out),transform 600ms var(--ease-out)}
+.ps::backdrop{background:rgb(245 245 245 / 0);backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0);transition:background-color 300ms var(--ease-out),backdrop-filter 300ms var(--ease-out)}
+.ps.in::backdrop{background:rgb(245 245 245 / .6);backdrop-filter:blur(14px) saturate(1.1);-webkit-backdrop-filter:blur(14px) saturate(1.1)}
+
+/* header */
+.ps-head{align-items:center;gap:20px;padding:18px 18px 14px 24px;border-bottom:0;box-shadow:inset 0 -1px 0 var(--hair)}
+.ps-head .ic{display:none}
+.ps-head h2{font-family:var(--sans);font-size:18px;line-height:26px;font-weight:600;letter-spacing:-.01em}
+.ps-head p{margin-top:4px;color:var(--muted-fg)}
+.ps-x{width:32px;height:32px;border-radius:9999px;color:var(--foreground);transition:transform .5s var(--ease),background-color .3s var(--ease)}
+.ps-x:hover{background:var(--accent);transform:rotate(90deg)}
+.ps-x svg{width:16px;height:16px}
+
+/* body: settings on the left, recessed tray on the right */
+.ps-body{grid-template-columns:minmax(0,1fr) 360px}
+.ps-form{padding:4px 20px 24px 24px}
+.ps-aside{margin:4px 16px 16px 4px;padding:20px;border-left:0;border-radius:16px;background:var(--accent);box-shadow:inset 0 0 0 1px var(--hair),inset 0 2px 8px rgb(26 23 20 / .03)}
+
+/* tabs: full-width segmented pill with a white thumb */
+.ps-tabs{position:sticky;top:-4px;margin:0;padding:14px 0 10px;border-bottom:0;background:linear-gradient(var(--background) 82%,rgb(255 255 255 / 0));display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:0}
+.ps-tabs::before{content:"";position:absolute;inset:14px 0 10px;border-radius:9999px;background:var(--hair);z-index:-1}
+.ps-tabs{isolation:isolate}
+.ps-tabs button{height:34px;margin:3px;justify-content:center;border-radius:9999px;color:#616161;transition:background-color .3s var(--ease),color .3s var(--ease),box-shadow .3s var(--ease)}
+.ps-tabs button:hover{background:rgb(255 255 255 / .6);color:var(--foreground)}
+.ps-tabs button[aria-selected="true"]{background:var(--background);color:var(--foreground);box-shadow:0 0 0 1px var(--hair-2),var(--shadow-xs)}
+.ps-tabs .n{min-width:18px;height:18px;padding:0 5px;font-size:11px;background:var(--background);color:var(--ink-2);box-shadow:inset 0 0 0 1px var(--hair-2)}
+.ps-tabs [aria-selected="true"] .n{background:var(--lime);color:var(--lime-ink);box-shadow:none}
+
+/* flat sections: 16px icon + 14px medium label, split by a #f5f5f5 line */
+.ps-sec{padding:0 0 16px;border-bottom:0;box-shadow:inset 0 -1px 0 var(--hair)}
+.ps-sec:last-child{box-shadow:none}
+.ps-sec>h3{display:flex;align-items:center;gap:6px;padding:12px 0;font-family:var(--sans);font-size:14px;line-height:20px;font-weight:500;letter-spacing:0}
+.ps-sec>h3 .h-ico{width:16px;height:16px;flex:none;color:var(--foreground)}
+.ps-sec>h3 span{opacity:.9}
+.ps-field{margin-top:12px}
+.ps-sec>h3+.ps-field{margin-top:0}
+.ps-field>.lab{font-weight:500;margin-bottom:8px}
+.ps-field>.lab small{font-size:13px;color:var(--muted-fg)}
+
+/* chips: pills; selected = subtle fill + lime ring */
+.chip{height:32px;padding:0 12px;border-radius:9999px;background:var(--background);box-shadow:inset 0 0 0 1px var(--hair-2),var(--shadow-xs);color:var(--foreground);transition:background-color .3s var(--ease),box-shadow .3s var(--ease),transform .45s var(--ease)}
+@media (hover:hover) and (pointer:fine){.chip:hover{background:var(--accent)}}
+.chip[aria-pressed="true"]{background:var(--subtle);box-shadow:inset 0 0 0 1px var(--lime-ring);color:var(--lime-ink)}
+.chip-add{background:var(--background);color:var(--muted-fg)}
+.af-card .chip{height:28px}
+
+/* segmented (gender) */
+.ps-seg{padding:3px;background:var(--hair);gap:0}
+.ps-seg button{height:30px;padding:0 14px;color:#616161;transition:background-color .3s var(--ease),color .3s var(--ease),box-shadow .3s var(--ease)}
+.ps-seg button[aria-checked="true"]{background:var(--background);color:var(--foreground);box-shadow:0 0 0 1px var(--hair-2),var(--shadow-xs)}
+
+/* inputs: 36px pills, white, #e5e5e5 border, lime focus ring */
+.pin-in,.ps-text,.pin-sel{height:36px;border-radius:9999px;background:var(--background);box-shadow:inset 0 0 0 1px var(--hair-2),var(--shadow-xs);transition:box-shadow .35s var(--ease)}
+.pin-in{padding:0 6px 0 12px}
+.ps-text{padding:0 12px}
+.pin-in:hover,.ps-text:hover{box-shadow:inset 0 0 0 1px #d4d4d4,var(--shadow-xs)}
+.pin-in:focus-within,.ps-text:focus{box-shadow:inset 0 0 0 1px var(--lime-ring),0 0 0 3px rgb(209 248 153 / .6)}
+.ps-text::placeholder{color:var(--muted-fg)}
+.step{color:var(--ink-2)}
+.step:hover{background:var(--hair)}
+
+/* add a detail: soft pill button, popover card */
+.add-btn{height:32px;padding:0 14px 0 10px;border-radius:9999px;background:var(--background);box-shadow:inset 0 0 0 1px var(--hair-2),var(--shadow-xs);color:var(--foreground)}
+.add-btn:hover{background:var(--accent)}
+.pop{border-radius:12px;box-shadow:0 0 0 1px var(--hair-2),0 1px 2px rgb(23 23 23 / .05),0 18px 40px -16px rgb(23 23 23 / .2)}
+.pop .ps-srch{background:var(--background);box-shadow:inset 0 0 0 1px var(--hair-2)}
+.pop .ps-it{border-radius:8px}
+.pop .ps-it:hover,.pop .ps-it:focus-visible{background:var(--accent)}
+.af-card{padding:14px 12px 12px;border-radius:12px;background:var(--subtle);box-shadow:inset 0 0 0 1px var(--hair-2)}
+.af-card .af-rm:hover{background:var(--hair)}
+
+.always{margin-top:12px}
+.always svg,.ps-who li svg{color:#6fae2a}
+.made{border-radius:12px;background:var(--subtle);color:var(--lime-ink);box-shadow:inset 0 0 0 1px var(--lime-ring)}
+
+/* saved segments: 12px option cards with a 16px radio */
+.sl{margin-top:0}
+.sr{border-radius:12px;background:var(--background);box-shadow:inset 0 0 0 1px var(--hair-2);transition:background-color .3s var(--ease),box-shadow .3s var(--ease)}
+@media (hover:hover) and (pointer:fine){.sr:hover{background:var(--accent);box-shadow:inset 0 0 0 1px var(--hair-2)}}
+.sr.on{background:var(--subtle);box-shadow:inset 0 0 0 1px var(--lime-ring)}
+.sr-pick{grid-template-columns:16px minmax(0,1fr);padding:12px}
+.sr-pick .rd{width:16px;height:16px;margin-top:2px;box-shadow:inset 0 0 0 1px #d4d4d4;display:grid;place-items:center}
+.sr-pick .rd::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime-ink);transform:scale(0);transition:transform .45s var(--ease)}
+.sr.on .rd{box-shadow:inset 0 0 0 1px var(--lime-ink)}
+.sr.on .rd::after{transform:scale(1)}
+.sr-pick b{font-weight:500}
+.sr-pick .s{color:var(--muted-fg)}
+.sr-dup{border-radius:9999px;background:var(--background);box-shadow:inset 0 0 0 1px var(--hair-2),var(--shadow-xs);color:var(--foreground)}
+.sr-dup:hover{background:var(--accent)}
+
+/* tray contents: white 12px cards, quiet labels */
+.sum-k{font-size:14px;line-height:20px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--foreground);opacity:.9}
+.sum-n{font-family:var(--sans);font-size:32px;line-height:40px;letter-spacing:-.025em}
+.ppl[data-state="none"] .ppl-none,.ps-cred{border-radius:12px;background:var(--background);box-shadow:inset 0 0 0 1px var(--hair-2),var(--shadow-xs)}
+.ps-cred{margin-top:20px;padding:14px 16px}
+.ps-cred .sum-k{font-size:13px;color:var(--muted-fg);opacity:1}
+.sum-line span:first-child{color:var(--muted-fg)}
+.sum-line.tot{border-top-color:var(--hair);font-size:15px}
+.ps-who{margin-top:20px}
+.ps-who li{color:var(--ink-2)}
+.ppl-wait .sk{background:linear-gradient(90deg,#ededed 0%,#f5f5f5 50%,#ededed 100%);background-size:200% 100%}
+
+/* footer + buttons: ink pill with a round nub (hover lime), soft secondary */
+.ps-foot{padding:12px 16px 12px 24px;border-top:0;box-shadow:inset 0 1px 0 var(--hair)}
+.ps-foot .nbtn{height:36px;padding:0 14px;border-radius:9999px;font-size:14px;transition:transform .45s var(--ease),background-color .3s var(--ease),color .3s var(--ease)}
+.ps-foot .nbtn-ghost{background:var(--background);color:var(--foreground);box-shadow:inset 0 0 0 1px var(--hair-2),var(--shadow-xs)}
+.ps-foot .nbtn-ghost:hover{background:var(--accent)}
+.ps-foot .nbtn-solid{padding:0 14px;gap:10px;background:var(--foreground);color:#fff;box-shadow:var(--shadow-xs)}
+.ps-foot .nbtn-solid:hover{background:var(--lime);color:var(--lime-ink)}
+.ps-foot .nbtn-solid .arr{width:24px;height:24px;margin:0 -8px 0 0;border-radius:9999px;background:rgb(255 255 255 / .14);transition:transform .5s var(--ease),background-color .3s var(--ease)}
+.ps-foot .nbtn-solid:hover .arr{background:rgb(42 50 30 / .1);transform:translate(2px,-1px) scale(1.06)}
+.ps-foot .nbtn-solid .arr svg{width:14px;height:14px}
+.ps-foot .nbtn:active{transform:scale(.98)}
+.ps-toast{border-radius:9999px;padding:6px 16px 6px 6px;gap:10px;background:var(--foreground)}
+.ps-toast .lu{width:28px;height:28px;padding:7px;border-radius:9999px;background:var(--lime);color:var(--lime-ink)}
+
+@media (max-width:760px){
+  .ps-body{display:block}
+  .ps-form{padding:4px 16px 8px}
+  .ps-aside{margin:4px 16px 16px;border-top:0}
+  .ps-head{padding:16px 12px 12px 16px}
+  .ps-foot{padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+}
+
+
+/* Audience: opens straight on the new-segment form; a link swaps in the saved list (and back). */
+.ps-aud{padding-top:4px}
+.aud-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.aud-head h3{display:flex;align-items:center;gap:6px;padding:12px 0;font-size:14px;line-height:20px;font-weight:500}
+.aud-head h3 .h-ico{width:16px;height:16px;flex:none}
+.aud-head h3 span{opacity:.9}
+.aud-link{height:30px;display:inline-flex;align-items:center;gap:6px;padding:0 10px;margin-right:-10px;border-radius:9999px;font-size:13px;font-weight:500;color:var(--foreground);transition:background-color .3s var(--ease)}
+.aud-link:hover{background:var(--accent)}
+.aud-link:focus-visible{outline:0;box-shadow:0 0 0 2px var(--background),0 0 0 4px var(--lime-ring)}
+.aud-link svg{width:14px;height:14px;flex:none;color:var(--ink-2)}
+.aud-link .n{min-width:18px;height:18px;padding:0 5px;border-radius:9999px;display:inline-grid;place-items:center;font-size:11px;background:var(--lime);color:var(--lime-ink)}
+.aud-link[hidden]{display:none}
+.ps-panel{margin-top:0;padding:0;background:none;box-shadow:none;border-radius:0}
+.ps-panel::before{display:none}
+.ps-panel .ps-grp>h3{display:none}
+.ps-panel .ps-grp>.ps-field:first-of-type{margin-top:0}
+.ps-panel .chip[aria-pressed="true"]{background:var(--subtle)}
+.ps-panel .sr.on{background:var(--subtle)}
+.ps-panel .ps-seg{background:var(--hair)}
+.ps-panel .sl{margin-top:0}
+
+/* Create segment lives in the form, next to its name; the footer only ever starts recruiting */
+.mk-row{display:flex;gap:8px;align-items:center;max-width:520px}
+.mk-row .ps-text{flex:1;min-width:0;max-width:none}
+.mk{height:36px;flex:none;display:inline-flex;align-items:center;gap:6px;padding:0 14px 0 10px;border-radius:9999px;background:var(--background);box-shadow:inset 0 0 0 1px var(--hair-2),var(--shadow-xs);font-weight:500;color:var(--foreground);transition:background-color .3s var(--ease),transform .45s var(--ease)}
+.mk:hover{background:var(--accent)}
+.mk:active{transform:scale(.98)}
+.mk:focus-visible{outline:0;box-shadow:inset 0 0 0 1px var(--lime-ring),0 0 0 3px rgb(209 248 153 / .6)}
+.mk svg{width:16px;height:16px}
+.ft-hint{font-size:13px;line-height:18px;color:var(--muted-fg)}
+@media (max-width:560px){.mk-row{flex-wrap:wrap}.mk-row .ps-text{flex-basis:100%}}
+@media (max-width:760px){.ft-hint{display:none}}
+
+</style>
+</head>
+<body>
+<iframe class="behind" src="interviews-list.html" title="Interviews list" aria-hidden="true" tabindex="-1"></iframe>
+<button type="button" class="reopen" id="reopen" hidden>Find people<span class="nub" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3335 7.99967H12.6668M8.00016 12.6663L12.6668 7.99967L8.00016 3.33301"/></svg></span></button>
+
+<dialog class="ps" id="ps" aria-labelledby="ps-title" aria-describedby="ps-desc">
+  <form class="ps-shell" method="dialog" id="ps-form">
+    <header class="ps-head">
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 7C13.5 9.20914 11.7091 11 9.5 11C7.29086 11 5.5 9.20914 5.5 7C5.5 4.79086 7.29086 3 9.5 3C11.7091 3 13.5 4.79086 13.5 7Z"/><path d="M5.08069 15.2964C3.86241 16.0335 0.668175 17.5386 2.61368 19.422C3.56404 20.342 4.62251 21 5.95325 21H13.5468C14.8775 21 15.936 20.342 16.8863 19.422C18.8318 17.5386 15.6376 16.0335 14.4193 15.2964C11.5625 13.5679 7.93752 13.5679 5.08069 15.2964Z"/><path d="M17 5L22 5"/><path d="M17 8L22 8"/><path d="M19 11L22 11"/></svg></span>
+      <div>
+        <h2 id="ps-title">Find people for your interview</h2>
+        <p id="ps-desc">Choose who to talk to. We find them in a panel of 300,000+ verified people.</p>
+      </div>
+      <button type="button" class="ps-x" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </header>
+
+    <div class="ps-body">
+      <div class="ps-form">
+        <section class="ps-sec ps-aud" aria-labelledby="s-aud">
+          <div class="aud-head">
+            <h3 id="s-aud"><svg class="h-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/><path d="M15 11a4 4 0 0 0 0-8"/><path d="M2 20c0-3.3 3.1-6 7-6s7 2.7 7 6"/><path d="M18 14c2.4.5 4 2.9 4 6"/></svg><span id="aud-title">Who you want to talk to</span></h3>
+            <button type="button" class="aud-link" id="t-saved" aria-controls="tab-saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></svg>Use a saved segment <span class="n" id="seg-n">4</span></button>
+            <button type="button" class="aud-link" id="t-new" aria-controls="tab-new" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Create a new one instead</button>
+          </div>
+
+        <!-- New segment: only who they are. Nothing is counted yet. -->
+        <div class="ps-tab ps-panel" id="tab-new" role="region" aria-labelledby="t-new">
+          <section class="ps-grp" aria-labelledby="s-who">
+            <h3 id="s-who"><svg class="h-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/><path d="M15 11a4 4 0 0 0 0-8"/><path d="M2 20c0-3.3 3.1-6 7-6s7 2.7 7 6"/><path d="M18 14c2.4.5 4 2.9 4 6"/></svg><span>Who you want to talk to</span></h3>
+
+            <div class="ps-field">
+              <div class="lab"><span>Where they live</span></div>
+              <div class="ps-row" id="cty">
+                <button type="button" class="chip" aria-pressed="true" data-v="US"><svg class="tick" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg>United States</button>
+                <button type="button" class="chip" aria-pressed="false" data-v="UK"><svg class="tick" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg>United Kingdom</button>
+                <button type="button" class="chip" aria-pressed="false" data-v="CA"><svg class="tick" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg>Canada</button>
+                <button type="button" class="chip" aria-pressed="false" data-v="AU"><svg class="tick" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg>Australia</button>
+                <label class="chip chip-add"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 3.5v9M3.5 8h9"/></svg>More
+                  <select id="cty-more" aria-label="Add a country"><option value="">Add a country</option><option>Germany</option><option>France</option><option>Spain</option><option>Italy</option><option>Netherlands</option><option>Poland</option><option>Portugal</option><option>South Africa</option><option>Mexico</option><option>Ireland</option></select>
+                </label>
+              </div>
+            </div>
+
+            <div class="ps-field ps-pair">
+              <div>
+                <div class="lab"><label for="age-lo">Age</label></div>
+                <div class="ps-row">
+                  <span class="pin-in"><input id="age-lo" type="number" inputmode="numeric" min="18" max="100" value="18" aria-label="Youngest age"></span>
+                  <span class="dash">to</span>
+                  <span class="pin-in"><input id="age-hi" type="number" inputmode="numeric" min="18" max="100" value="65" aria-label="Oldest age"></span>
+                </div>
+              </div>
+              <div>
+                <div class="lab"><span id="g-lab">Gender</span></div>
+                <div class="ps-seg" role="radiogroup" aria-labelledby="g-lab" id="gender">
+                  <button type="button" role="radio" aria-checked="true" data-v="any">Any</button>
+                  <button type="button" role="radio" aria-checked="false" data-v="women">Women</button>
+                  <button type="button" role="radio" aria-checked="false" data-v="men">Men</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="ps-field">
+              <div class="lab"><span>More about them</span><small>Optional</small></div>
+              <div class="af" id="af"></div>
+              <div class="add-wrap">
+                <button type="button" class="add-btn" id="add-btn" aria-haspopup="true" aria-expanded="false" aria-controls="pop"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 3.5v9M3.5 8h9"/></svg>Add a detail</button>
+                <div class="pop" id="pop">
+                  <label class="ps-srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="pop-q" type="search" placeholder="Job, industry, apps…" aria-label="Search details"></label>
+                  <div class="ps-list" id="pop-list"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ps-field">
+              <div class="lab"><label for="seg-name">Segment name</label></div>
+              <div class="mk-row">
+                <input class="ps-text" id="seg-name" type="text" maxlength="40" autocomplete="off" placeholder="e.g. US product managers">
+                <button type="button" class="mk" id="mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Create segment</button>
+              </div>
+            </div>
+            <p class="always"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Everyone we invite speaks English, has a microphone and is open to interviews.</p>
+          </section>
+        </div>
+
+        <!-- Saved segments: pick one as it is -->
+        <div class="ps-tab ps-panel" id="tab-saved" role="region" aria-labelledby="t-saved" hidden>
+          <section class="ps-grp" aria-labelledby="s-seg">
+            <h3 id="s-seg"><svg class="h-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></svg><span>Your segments</span></h3>
+            <p class="made" id="made" role="status" hidden></p>
+            <div class="sl" id="segs" role="radiogroup" aria-labelledby="s-seg"></div>
+          </section>
+        </div>
+        </section>
+
+        <section class="ps-sec" aria-labelledby="s-how">
+          <h3 id="s-how"><svg class="h-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.6 7.7L3 21l1.3-4.4A9 9 0 1 1 21 12Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg><span>How many interviews</span></h3>
+          <div class="ps-field">
+            <div class="ps-row">
+              <span class="pin-in"><button type="button" class="step" data-step="-5" aria-label="5 fewer"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3.5 8h9"/></svg></button><input id="n" type="number" inputmode="numeric" min="1" max="500" value="20" aria-label="Interviews"><button type="button" class="step" data-step="5" aria-label="5 more"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 3.5v9M3.5 8h9"/></svg></button></span>
+              <span class="ps-row" id="n-q"><button type="button" class="chip" aria-pressed="false" data-n="10">10</button><button type="button" class="chip" aria-pressed="true" data-n="20">20</button><button type="button" class="chip" aria-pressed="false" data-n="50">50</button></span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="ps-aside" aria-label="Summary">
+        <!-- people: never counted live; only after the segment exists -->
+        <div class="ppl" id="ppl" data-state="none" aria-live="polite">
+          <div class="sum-k">People in this segment</div>
+          <div class="ppl-none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg><span>We count them after you create the segment. It takes about a minute.</span></div>
+          <div class="ppl-wait"><div class="sk" aria-hidden="true"></div><span>Counting people who match…</span></div>
+          <div class="ppl-done"><div class="sum-n"><span id="cnt">0</span><small>people</small></div><p class="fit" id="fit"></p></div>
+        </div>
+
+        <div class="ps-cred" id="cred">
+          <div class="sum-k">Credits</div>
+          <div class="sum-line" style="margin-top:12px"><span>Per interview</span><span id="c-per">5 credits</span></div>
+          <div class="sum-line"><span>Interviews</span><span id="c-l1">× 20</span></div>
+          <div class="sum-line tot"><span>Credits needed</span><span id="c-need">100 credits</span></div>
+          <p class="cred-note" id="c-note">140 credits left after this.</p>
+        </div>
+
+        <div class="ps-who">
+          <div class="sum-k">You'll talk to</div>
+          <ul id="who"></ul>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="ps-foot">
+      <div class="ft-sum"><b id="ft-need">100 credits</b><span id="ft-ppl">Not counted yet</span></div>
+      <span class="ft-hint" id="ft-hint" aria-live="polite"></span>
+      <span class="sp"></span>
+      <button type="button" class="nbtn nbtn-ghost" data-close>Cancel</button>
+      <button type="submit" class="nbtn nbtn-solid" id="go">Start recruiting<span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3335 7.99967H12.6668M8.00016 12.6663L12.6668 7.99967L8.00016 3.33301"/></svg></span></button>
+    </footer>
+  </form>
+</dialog>
+<div class="ps-toast" id="toast" role="status" aria-live="polite"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z"/><path d="M8 12.5L10.5 15L16 9"/></svg><span id="toastText"></span></div>
+
+<script>
+/* Panel modal. Two tabs that never mix: build a New segment, or pick a Saved one.
+   People are NOT counted while building: the segment is saved first (a Prolific filter set), then counted
+   (Prolific /eligibility-count), which takes time. Cost is shown in credits.
+   Mock values to confirm with the team: 5 credits per 15-min interview, a 240-credit balance, the counts. */
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const dlg = $("#ps"); if (!dlg) return;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const PER = 5, BALANCE = 240, POOL = 300000;
+  const fmt = n => n.toLocaleString("en-US");
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const tick = `<svg class="tick" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg>`;
+  const SHARE = { US: .38, UK: .33, CA: .05, AU: .03, Germany: .03, France: .02, Spain: .02, Italy: .02, Netherlands: .02, Poland: .02, Portugal: .02, "South Africa": .02, Mexico: .02, Ireland: .01 };
+  const NAMES = { US: "United States", UK: "United Kingdom", CA: "Canada", AU: "Australia" };
+  const FILTERS = [
+    { id: "job-position", g: "Work", t: "Job level", c: [["Executive or owner", .05], ["Director", .06], ["Manager", .18], ["Team member", .4]] },
+    { id: "industry", g: "Work", t: "Industry", c: [["Tech", .12], ["Finance", .08], ["Healthcare", .1], ["Retail", .09], ["Education", .09]] },
+    { id: "company-size", g: "Work", t: "Company size", c: [["1–9", .18], ["10–49", .17], ["50–249", .18], ["250–999", .15], ["1000+", .32]] },
+    { id: "employment-status", g: "Work", t: "Employment", c: [["Full-time", .45], ["Part-time", .17], ["Self-employed", .08]] },
+    { id: "ai-chatbots", g: "Tech", t: "AI chatbots they use", c: [["ChatGPT", .7], ["Claude", .2], ["Gemini", .35], ["Copilot", .25]] },
+    { id: "phone-operating-system", g: "Tech", t: "Phone", c: [["iPhone", .45], ["Android", .53]] },
+    { id: "online-shopping-frequency", g: "Life", t: "Shops online", c: [["Weekly", .3], ["Monthly", .4], ["Rarely", .25]] },
+    { id: "highest-education-level-completed", g: "Life", t: "Education", c: [["High school", .3], ["Undergraduate degree", .42], ["Graduate degree", .18]] },
+  ];
+  const F = Object.fromEntries(FILTERS.map(f => [f.id, f]));
+  const added = new Map();
+
+  /* ---------- saved segments ---------- */
+  const KEY = "frank-segments-v13b";
+  const SEED = [
+    { id: "s1", name: "US product managers", checked: "Counted 2 days ago", count: 1840, a: { cty: ["US"], lo: 25, hi: 55, g: "any", f: { "job-position": ["Manager", "Director"], "industry": ["Tech"] } } },
+    { id: "s2", name: "UK online shoppers", checked: "Counted Nov 28", count: 7320, a: { cty: ["UK"], lo: 25, hi: 45, g: "any", f: { "online-shopping-frequency": ["Weekly", "Monthly"] } } },
+    { id: "s3", name: "Small business owners", checked: "Counted Nov 14", count: 2110, a: { cty: ["US", "UK", "CA"], lo: 25, hi: 65, g: "any", f: { "job-position": ["Executive or owner"], "company-size": ["1–9", "10–49"] } } },
+    { id: "s4", name: "AI chatbot users", checked: "Counted Oct 30", count: 11480, a: { cty: ["US"], lo: 18, hi: 45, g: "any", f: { "ai-chatbots": ["ChatGPT", "Claude"] } } },
+  ];
+  let segs; try { segs = JSON.parse(localStorage.getItem(KEY)) || SEED; } catch (_) { segs = SEED; }
+  const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(segs)); } catch (_) {} };
+  let tab = "new", picked = null, timer;
+
+  /* ---------- the builder ---------- */
+  function audience() {
+    const f = {}; added.forEach((s, id) => { if (s.size) f[id] = [...s]; });
+    const lo = Math.max(18, Math.min(100, +$("#age-lo").value || 18)), hi = Math.max(lo, Math.min(100, +$("#age-hi").value || 100));
+    return { cty: $$("#cty .chip[data-v][aria-pressed=true]").map(b => b.dataset.v), lo, hi, g: $("#gender [aria-checked=true]").dataset.v, f };
+  }
+  function whoList(a) {
+    const w = [a.cty.length ? "Living in " + a.cty.map(c => NAMES[c] || c).join(", ") : "Living anywhere", a.lo <= 18 && a.hi >= 100 ? "Any age" : `Aged ${a.lo} to ${a.hi}`, { any: "Any gender", women: "Women", men: "Men" }[a.g]];
+    Object.entries(a.f).forEach(([id, v]) => w.push(F[id].t + ": " + v.join(", ")));
+    return w;
+  }
+  function short(a) { return whoList(a).join(" · "); }
+  function countOf(a) {   // stand-in for Prolific's eligibility count
+    let s = a.cty.length ? a.cty.reduce((t, c) => t + (SHARE[c] || .01), 0) : 1;
+    s *= Math.max(.02, (Math.min(a.hi, 75) - a.lo + 1) / 58); if (a.g === "women") s *= .52; if (a.g === "men") s *= .47;
+    Object.entries(a.f).forEach(([id, v]) => { s *= Math.min(1, F[id].c.filter(c => v.includes(c[0])).reduce((t, c) => t + c[1], 0)); });
+    s *= .82 * .8 * .46 * .88; const r = POOL * s; return r < 5 ? 0 : r < 100 ? Math.round(r) : Math.round(r / 10) * 10;
+  }
+
+  function chipToggle(b) { b.addEventListener("click", () => { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"); update(); }); }
+  $$("#cty .chip[data-v]").forEach(chipToggle);
+  function countryChip(v) {
+    let b = $$("#cty .chip[data-v]").find(x => x.dataset.v === v); if (b) return b;
+    b = $("#cty .chip[data-v]").cloneNode(true); b.dataset.v = v; b.lastChild.textContent = v; chipToggle(b);
+    $("#cty .chip-add").before(b); [...$("#cty-more").options].find(o => o.value === v)?.remove(); return b;
+  }
+  $("#cty-more").addEventListener("change", e => { if (!e.target.value) return; countryChip(e.target.value).setAttribute("aria-pressed", "true"); e.target.value = ""; update(); });
+  $$("#gender [role=radio]").forEach(b => b.addEventListener("click", () => { $$("#gender [role=radio]").forEach(x => x.setAttribute("aria-checked", x === b)); update(); }));
+  $("#age-lo").addEventListener("input", update); $("#age-hi").addEventListener("input", update);
+
+  /* add a detail */
+  const pop = $("#pop"), addBtn = $("#add-btn");
+  function renderPop() {
+    const q = $("#pop-q").value.trim().toLowerCase(); let h = "", g = "";
+    FILTERS.filter(f => !added.has(f.id) && (!q || (f.t + " " + f.c.map(c => c[0]).join(" ")).toLowerCase().includes(q))).forEach(f => { if (f.g !== g) { g = f.g; h += `<div class="grp">${g}</div>`; } h += `<button type="button" class="ps-it" data-id="${f.id}">${f.t}<small>${f.c.length} options</small></button>`; });
+    $("#pop-list").innerHTML = h || `<div class="none">Nothing found. The full product has hundreds more.</div>`;
+    $$("#pop-list .ps-it").forEach(b => b.addEventListener("click", () => { addFilter(b.dataset.id); closePop(); }));
+  }
+  function closePop() { pop.classList.remove("open"); addBtn.setAttribute("aria-expanded", "false"); $("#pop-q").value = ""; }
+  addBtn.addEventListener("click", () => { if (pop.classList.contains("open")) return closePop(); renderPop(); pop.classList.add("open"); addBtn.setAttribute("aria-expanded", "true"); setTimeout(() => $("#pop-q").focus(), 30); });
+  $("#pop-q").addEventListener("input", renderPop);
+  dlg.addEventListener("pointerdown", e => { if (pop.classList.contains("open") && !e.target.closest(".add-wrap")) closePop(); });
+  function addFilter(id, picks = [], quiet = false) {
+    const f = F[id]; added.set(id, new Set(picks));
+    const card = document.createElement("div"); card.className = "af-card";
+    card.innerHTML = `<div class="af-h">${f.t}<span class="ps-q">Pick one or more</span><button type="button" class="af-rm" aria-label="Remove ${f.t}"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 4L4 12M4 4l8 8"/></svg></button></div><div class="ps-row">${f.c.map(c => `<button type="button" class="chip" aria-pressed="${picks.includes(c[0])}" data-l="${esc(c[0])}">${tick}${esc(c[0])}</button>`).join("")}</div>`;
+    $$(".chip", card).forEach(b => b.addEventListener("click", () => { const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", on); const s = added.get(id); on ? s.add(b.dataset.l) : s.delete(b.dataset.l); update(); }));
+    $(".af-rm", card).addEventListener("click", () => { added.delete(id); card.remove(); addBtn.focus(); update(); });
+    $("#af").append(card);
+    if (quiet) return;
+    if (!reduce) card.animate([{ opacity: 0, transform: "translateY(-4px)" }, { opacity: 1, transform: "none" }], { duration: 200, easing: "cubic-bezier(.23,1,.32,1)" });
+    $(".chip", card).focus(); update();
+  }
+  function resetBuilder() {
+    $$("#cty .chip[data-v]").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === "US"));
+    $("#age-lo").value = 18; $("#age-hi").value = 65;
+    $$("#gender [role=radio]").forEach(b => b.setAttribute("aria-checked", b.dataset.v === "any"));
+    added.clear(); $("#af").innerHTML = ""; $("#seg-name").value = "";
+  }
+
+  /* ---------- tabs ---------- */
+  function setTab(t, focus) {
+    tab = t;
+    [["new", "#t-new", "#tab-new"], ["saved", "#t-saved", "#tab-saved"]].forEach(([k, b, p]) => { $(b).hidden = k === t; $(p).hidden = k !== t; });
+    if (t === "new") $("#made").hidden = true;
+    $("#aud-title").textContent = t === "new" ? "Who you want to talk to" : "Your saved segments";
+    if (focus) $(t === "new" ? "#t-saved" : "#t-new").focus({ preventScroll: true });
+    $(".ps-form").scrollTop = 0; update();
+  }
+  $("#t-new").addEventListener("click", () => setTab("new", true));
+  $("#t-saved").addEventListener("click", () => setTab("saved", true));
+
+  function renderSegs() {
+    $("#seg-n").textContent = segs.length;
+    $("#segs").innerHTML = segs.map(g => `<div class="sr${picked === g.id ? " on" : ""}" data-id="${g.id}"><button type="button" class="sr-pick" role="radio" aria-checked="${picked === g.id}"><span class="rd" aria-hidden="true"></span><b>${esc(g.name)}</b><span class="s">${esc(short(g.a))}</span><span class="m">${g.count == null ? `<span class="wait">Counting people…</span>` : `${fmt(g.count)} people · ${g.checked}`}</span></button></div>`).join("");
+    $$("#segs .sr-pick").forEach(b => b.addEventListener("click", () => { picked = b.parentNode.dataset.id; renderSegs(); update(); }));
+  }
+
+  /* ---------- summary: people, credits, who ---------- */
+  function update() {
+    const n = Math.max(1, Math.min(500, Math.round(+$("#n").value || 1)));
+    $$("#n-q .chip").forEach(b => b.setAttribute("aria-pressed", +b.dataset.n === n));
+    const seg = tab === "saved" ? segs.find(x => x.id === picked) : null;
+    const a = tab === "new" ? audience() : seg?.a;
+
+    // people
+    const ppl = $("#ppl"), fit = $("#fit");
+    let people = null;
+    if (tab === "new" || !seg) { ppl.dataset.state = "none"; $(".ppl-none span").textContent = tab === "new" ? "We count them after you create the segment. It takes about a minute." : "Pick a segment to see how many people are in it."; }
+    else if (seg.count == null) ppl.dataset.state = "wait";
+    else {
+      ppl.dataset.state = "done"; people = seg.count; $("#cnt").textContent = people ? fmt(people) : "Fewer than 5";
+      fit.className = "fit" + (people < n ? " low" : "");
+      fit.textContent = people < n ? `Not enough for ${n} interviews. Make a wider segment.` : people < n * 20 ? `${seg.checked}. A small group, so interviews may take longer.` : `${seg.checked}. Plenty for ${n} interviews.`;
+    }
+    $("#ft-ppl").textContent = people == null ? (seg && seg.count == null ? "Counting people…" : "Not counted yet") : fmt(people) + " people";
+
+    // credits
+    const need = n * PER, left = BALANCE - need;
+    $("#c-per").textContent = PER + " credits"; $("#c-l1").textContent = "× " + n;
+    $("#c-need").textContent = $("#ft-need").textContent = fmt(need) + " credits";
+    const note = $("#c-note");
+    note.className = "cred-note" + (left < 0 ? " low" : "");
+    note.innerHTML = left < 0 ? `You have ${fmt(BALANCE)} credits, so you need ${fmt(-left)} more. <a href="#credits">Add credits</a>` : `You have ${fmt(BALANCE)} credits, so ${fmt(left)} are left after this. Participant pay for a 15-min interview is included.`;
+
+    // who
+    $("#who").innerHTML = a ? [...whoList(a), "Speak English, have a microphone, open to interviews"].map(t => `<li>${tick.replace('class="tick" ', "")}<span>${esc(t)}</span></li>`).join("") : `<li style="color:var(--muted-fg)">No segment picked yet</li>`;
+
+    // main button
+    const go = $("#go");
+    go.disabled = tab === "new" || !seg || people == null || people < n || left < 0;
+    $("#ft-hint").textContent = tab === "new" ? "Create a segment first, then start recruiting."
+      : !seg ? "Pick a segment to start recruiting."
+      : people == null ? "Counting people. You can start when it's done."
+      : people < n ? "Not enough people for this many interviews."
+      : left < 0 ? "Add credits to start recruiting." : "";
+  }
+  $$(".step", dlg).forEach(b => b.addEventListener("click", () => { const i = $("#n"); i.value = Math.max(1, Math.min(500, (+i.value || 0) + +b.dataset.step)); update(); }));
+  $("#n").addEventListener("input", update);
+  $$("#n-q .chip").forEach(b => b.addEventListener("click", () => { $("#n").value = b.dataset.n; update(); }));
+
+  /* ---------- create the segment, then count it ---------- */
+  function countLater(seg) {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      seg.count = countOf(seg.a); seg.checked = "Counted just now"; keep(); renderSegs(); update();
+      if (!reduce && dlg.open) $("#ppl").animate([{ opacity: .3 }, { opacity: 1 }], { duration: 300 });
+    }, reduce ? 800 : 4000);   // the real count takes about a minute
+  }
+  function createSegment() {
+    const a = audience();
+    const name = $("#seg-name").value.trim() || (a.cty.length === 1 ? (NAMES[a.cty[0]] || a.cty[0]) + " segment" : "New segment");
+    const seg = { id: "s" + Date.now(), name, checked: "", count: null, a };
+    segs.unshift(seg); keep(); picked = seg.id; renderSegs(); resetBuilder();
+    setTab("saved");
+    const m = $("#made"); m.innerHTML = `<b>${esc(name)}</b> is saved. We're counting the people in it now; you can wait here or come back later.`; m.hidden = false;
+    countLater(seg);
+  }
+  $("#mk").addEventListener("click", createSegment);
+  $("#seg-name").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); createSegment(); } });
+  $("#ps-form").addEventListener("submit", e => {
+    e.preventDefault();
+    if (tab === "new" || $("#go").disabled) return;
+    const seg = segs.find(x => x.id === picked); if (!seg) return;
+    const n = Math.round(+$("#n").value);
+    segs = [seg, ...segs.filter(x => x !== seg)]; keep();
+    close();
+    setTimeout(() => { const t = $("#toast"); $("#toastText").textContent = `Recruiting ${n} people from “${seg.name}”. ${fmt(n * PER)} credits reserved.`; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 3400); }, 250);
+  });
+
+  /* ---------- open / close ---------- */
+  let opener = null;
+  function open(o) {
+    if (dlg.open) return; opener = o || document.activeElement;
+    segs.filter(s => s.count == null).forEach(countLater);
+    picked = null; renderSegs(); setTab("new");
+    dlg.showModal(); document.documentElement.style.overflow = "hidden";
+    requestAnimationFrame(() => requestAnimationFrame(() => dlg.classList.add("in")));
+  }
+  function close() {
+    if (!dlg.open) return; dlg.classList.remove("in"); closePop();
+    setTimeout(() => { dlg.close(); document.documentElement.style.overflow = "";  opener?.focus?.(); }, reduce ? 150 : innerWidth <= 760 ? 340 : 200);
+  }
+  dlg.addEventListener("cancel", e => { e.preventDefault(); pop.classList.contains("open") ? closePop() : close(); });
+  dlg.addEventListener("click", e => { if (e.target === dlg) close(); });
+  $$("[data-close]", dlg).forEach(b => b.addEventListener("click", close));
+  $$('a[href="#find-people"]').forEach(a => a.addEventListener("click", e => { e.preventDefault(); history.replaceState(null, "", "#find-people"); open(a); }));
+  setTimeout(() => open(), 300);
+  dlg.addEventListener("close", () => { const r = document.getElementById("reopen"); r.hidden = false; r.focus(); });
+  document.getElementById("reopen").addEventListener("click", e => { e.preventDefault(); e.currentTarget.hidden = true; open(e.currentTarget); });
+})();
+</script>
+
+</body>
+</html>
