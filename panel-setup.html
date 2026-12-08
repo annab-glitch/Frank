@@ -585,6 +585,14 @@ button{font-family:inherit}
 .ps-form:has(#sec-how[hidden]) .ps-aud{box-shadow:none}
 #sec-how>h3{padding:20px 0 12px}
 #sec-how .ps-field{margin-top:0}
+
+/* Interviews stepper: even 4px inset on both ends, 28px round steps, number centred between them */
+.pin-in:has(.step){padding:0 3px;gap:4px}
+.pin-in .step{width:28px;height:28px;flex:none;border-radius:9999px;display:grid;place-items:center;color:var(--ink-2);background:transparent;transition:background-color .15s ease,color .15s ease}
+.pin-in .step:hover{background:var(--hair);color:var(--foreground)}
+.pin-in .step:focus-visible{outline:0;box-shadow:0 0 0 2px var(--ring)}
+.pin-in .step svg{width:14px;height:14px}
+.pin-in:has(.step) input{width:40px;text-align:center;padding:0}
 </style>
 </head>
 <body>
