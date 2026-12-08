@@ -684,6 +684,9 @@ button{font-family:inherit}
 /* summary 60px wider (340 -> 400px); the modal grows by the same so the form keeps its width */
 .ps{width:min(1060px,calc(100vw - 40px))}
 .ps-body{grid-template-columns:minmax(0,1fr) 420px}
+/* more room between the form and the summary: 24px -> 48px */
+.ps-form{padding-right:44px}
+@media (max-width:760px){.ps-form{padding-right:16px}}
 </style>
 </head>
 <body>
