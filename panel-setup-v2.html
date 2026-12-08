@@ -666,6 +666,13 @@ button{font-family:inherit}
 /* v2: counted automatically; interviews + credits on the description view; one CTA */
 .ps-form:has(#tab-new:not([hidden])) .ps-aud{box-shadow:inset 0 -1px 0 var(--hair)}
 #cty[hidden]{display:none !important}
+
+/* every title gets a 16px line icon, like "How many interviews" */
+.t-row{display:flex !important;align-items:center;justify-content:flex-start !important;gap:6px}
+.t-ico{width:16px;height:16px;flex:none;color:var(--foreground)}
+.ps-cred .t-row .t-ico{color:var(--muted-fg)}
+.ps-field>.lab.t-row,.ps-pair>div>.lab.t-row{align-items:center;gap:6px;justify-content:flex-start}
+.ps-field>.lab.t-row label,.ps-field>.lab.t-row span{opacity:.9}
 </style>
 </head>
 <body>
@@ -703,13 +710,12 @@ button{font-family:inherit}
             <h3 id="s-who"><svg class="h-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/><path d="M15 11a4 4 0 0 0 0-8"/><path d="M2 20c0-3.3 3.1-6 7-6s7 2.7 7 6"/><path d="M18 14c2.4.5 4 2.9 4 6"/></svg><span>Who you want to talk to</span></h3>
 
             <div class="ps-field">
-              <div class="lab"><label for="aud-desc">Who do you want to recruit?</label></div>
-              <textarea class="ps-area" id="aud-desc" rows="3" maxlength="500" aria-describedby="aud-help" placeholder="e.g. Parents of young kids who buy groceries online at least once a week"></textarea>
-              <p class="always" id="aud-help"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Everyone we invite speaks English, has a microphone and is open to interviews.</p>
+              <div class="lab t-row"><svg class="t-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="M13.5 6.5l4 4"/></svg><label for="aud-desc">Who do you want to recruit?</label></div>
+              <textarea class="ps-area" id="aud-desc" rows="3" maxlength="500" placeholder="e.g. Parents of young kids who buy groceries online at least once a week"></textarea>
             </div>
 
             <div class="ps-field">
-              <div class="lab"><span id="cs-lab">Where they live</span></div>
+              <div class="lab t-row"><svg class="t-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg><span id="cs-lab">Where they live</span></div>
               <div class="cs" id="cs">
                 <button type="button" class="cs-trig" id="cs-trig" aria-haspopup="listbox" aria-expanded="false" aria-controls="cs-menu" aria-labelledby="cs-lab cs-val"><svg class="cs-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg><span class="cs-val" id="cs-val">United States</span><svg class="cs-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
                 <div class="cs-menu" id="cs-menu" hidden>
@@ -761,14 +767,14 @@ button{font-family:inherit}
       <aside class="ps-aside" aria-label="Summary">
         <!-- people: never counted live; only after the segment exists -->
         <div class="ppl" id="ppl" data-state="none" aria-live="polite">
-          <div class="sum-k">People in this segment</div>
+          <div class="sum-k t-row"><svg class="t-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/><path d="M15 11a4 4 0 0 0 0-8"/><path d="M2 20c0-3.3 3.1-6 7-6s7 2.7 7 6"/><path d="M18 14c2.4.5 4 2.9 4 6"/></svg><span>People in this segment</span></div>
           <div class="ppl-none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg><span>We count them after you create the segment. It takes about a minute.</span></div>
           <div class="ppl-wait"><div class="sk" aria-hidden="true"></div><span>Counting people who match…</span></div>
           <div class="ppl-done"><div class="sum-n"><span id="cnt">0</span><small>people</small></div><p class="fit" id="fit"></p></div>
         </div>
 
         <div class="ps-cred" id="cred">
-          <div class="sum-k">Credits</div>
+          <div class="sum-k t-row"><svg class="t-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v5c0 1.7 2.7 3 6 3s6-1.3 6-3V7"/><path d="M9 15v3c0 1.7 2.7 3 6 3s6-1.3 6-3v-5c0-1.6-2.4-2.9-5.5-3"/></svg><span>Credits</span></div>
           <div class="sum-line" style="margin-top:12px"><span>Per interview</span><span id="c-per">5 credits</span></div>
           <div class="sum-line"><span>Interviews</span><span id="c-l1">× 20</span></div>
           <div class="sum-line tot"><span>Credits needed</span><span id="c-need">100 credits</span></div>
@@ -776,7 +782,7 @@ button{font-family:inherit}
         </div>
 
         <div class="ps-who">
-          <div class="sum-k">You'll talk to</div>
+          <div class="sum-k t-row"><svg class="t-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17"/><path d="M12 6h8M12 12h8M12 18h8"/></svg><span>You'll talk to</span></div>
           <p class="who-desc" id="who-desc" hidden></p>
           <ul id="who"></ul>
         </div>
