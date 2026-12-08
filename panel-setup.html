@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Frank · Panel Setup</title>
 <!-- Panel setup modal: "Recruit from a panel" › "Find people" in v13 opens this page.
-     Recruits from Prolific's panel. v13 sits behind it (loaded as is, not changed), with "Recruit from a panel" open,
-     so the modal reads as opened from there. Closing leaves you on v13; its "Find people" opens the modal again. -->
+     Recruits from Prolific's panel. The study's interviews list sits behind it (loaded as is, not changed).
+     Closing shows a "Find people" button that opens the modal again. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -636,7 +636,8 @@ button{font-family:inherit}
 </style>
 </head>
 <body>
-<iframe class="behind" id="behind" src="v13.html" title="Your interview is live" aria-hidden="true" tabindex="-1"></iframe>
+<iframe class="behind" id="behind" src="interviews-list.html" title="Interviews list" aria-hidden="true" tabindex="-1"></iframe>
+<button type="button" class="reopen" id="reopen" hidden>Find people<span class="nub" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3335 7.99967H12.6668M8.00016 12.6663L12.6668 7.99967L8.00016 3.33301"/></svg></span></button>
 
 <dialog class="ps" id="ps" aria-labelledby="ps-title" aria-describedby="ps-desc">
   <form class="ps-shell" method="dialog" id="ps-form">
@@ -1073,22 +1074,10 @@ button{font-family:inherit}
   $$("[data-close]", dlg).forEach(b => b.addEventListener("click", close));
   $$('a[href="#find-people"]').forEach(a => a.addEventListener("click", e => { e.preventDefault(); history.replaceState(null, "", "#find-people"); open(a); }));
   setTimeout(() => open(), 300);
-  /* v13 behind the modal: open "Recruit from a panel", and make its "Find people" reopen the modal here */
-  const behind = document.getElementById("behind");
-  function wireBehind() {
-    let d; try { d = behind.contentDocument; } catch (_) { return; }
-    if (!d) return;
-    const h = d.getElementById("h-panel");
-    if (h && h.getAttribute("aria-expanded") !== "true") h.click();
-    d.querySelectorAll('a[href="panel-setup.html"]').forEach(a => a.addEventListener("click", e => { e.preventDefault(); reopen(a); }));
-  }
-  behind.addEventListener("load", wireBehind);
-  if (behind.contentDocument?.readyState === "complete") wireBehind();
-  function reopen(from) { behind.setAttribute("aria-hidden", "true"); behind.tabIndex = -1; open(from); }
-  dlg.addEventListener("close", () => {
-    behind.removeAttribute("aria-hidden"); behind.removeAttribute("tabindex");
-    try { behind.contentWindow.focus(); behind.contentDocument.querySelector('a[href="panel-setup.html"]')?.focus(); } catch (_) {}
-  });
+  /* closing shows a "Find people" button that opens the modal again */
+  const behind = document.getElementById("behind"), reopenBtn = document.getElementById("reopen");
+  dlg.addEventListener("close", () => { behind.removeAttribute("aria-hidden"); reopenBtn.hidden = false; reopenBtn.focus(); });
+  reopenBtn.addEventListener("click", e => { e.preventDefault(); reopenBtn.hidden = true; behind.setAttribute("aria-hidden", "true"); open(reopenBtn); });
 })();
 </script>
 
