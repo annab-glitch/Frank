@@ -218,6 +218,10 @@ button{font-family:inherit}
 .sum-line span:first-child{color:#525252}
 .sum-line.tot{margin-top:12px;padding-top:12px;border-top:1px solid #f1f0ec;font-weight:600;font-size:16px;line-height:24px}
 .sum-line.tot span:first-child{color:var(--foreground)}
+.ps-who{margin-top:24px}
+.ps-who ul{margin-top:10px;list-style:none;display:grid;gap:8px}
+.ps-who li{display:flex;gap:8px;color:#404040}
+.ps-who li svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--success)}
 .by{margin-top:24px;display:flex;align-items:center;gap:8px;font-size:12px;line-height:16px;color:var(--muted-fg)}
 .by svg{width:14px;height:14px;flex:none}
 
@@ -371,7 +375,7 @@ button{font-family:inherit}
 .af-card .af-rm:hover{background:var(--hair)}
 
 .always{margin-top:12px}
-.always svg{color:#6fae2a}
+.always svg,.ps-who li svg{color:#6fae2a}
 .made{border-radius:12px;background:var(--subtle);color:var(--lime-ink);box-shadow:inset 0 0 0 1px var(--lime-ring)}
 
 /* saved segments: 12px option cards with a 16px radio */
@@ -397,6 +401,8 @@ button{font-family:inherit}
 .ps-cred .sum-k{font-size:13px;color:var(--muted-fg);opacity:1}
 .sum-line span:first-child{color:var(--muted-fg)}
 .sum-line.tot{border-top-color:var(--hair);font-size:15px}
+.ps-who{margin-top:20px}
+.ps-who li{color:var(--ink-2)}
 .ppl-wait .sk{background:linear-gradient(90deg,#ededed 0%,#f5f5f5 50%,#ededed 100%);background-size:200% 100%}
 
 /* footer + buttons: ink pill with a round nub (hover lime), soft secondary */
@@ -461,6 +467,10 @@ button{font-family:inherit}
 .ps-area::placeholder{color:var(--muted-fg)}
 .ps-area:hover{box-shadow:inset 0 0 0 1px #d4d4d4,var(--shadow-xs)}
 .ps-area:focus{box-shadow:inset 0 0 0 1px var(--lime-ring),0 0 0 3px rgb(209 248 153 / .6)}
+.who-desc{margin-top:10px;color:var(--ink-2);font-size:13px;line-height:18px;overflow-wrap:anywhere}
+.who-desc[hidden]{display:none}
+.ps-who .who-desc{margin-top:0}
+.ps-who .who-desc[hidden]+ul{margin-top:0}
 
 /* =====================================================
    Text inputs from the 01 Frank Design System (frank-design-system/components/Input, Textarea, Label):
@@ -794,6 +804,10 @@ button{font-family:inherit}
           <p class="cred-note" id="c-note">140 credits left after this.</p>
         </div>
 
+        <div class="ps-who">
+          <p class="who-desc" id="who-desc" hidden></p>
+          <ul id="who"></ul>
+        </div>
       </aside>
     </div>
 
@@ -1051,6 +1065,8 @@ button{font-family:inherit}
     note.innerHTML = left < 0 ? `You have ${fmt(BALANCE)} credits, so you need ${fmt(-left)} more. <a href="#credits">Add credits</a>` : `You have ${fmt(BALANCE)} credits, so ${fmt(left)} are left after this. Participant pay for a 15-min interview is included.`;
 
     // who
+    $("#who-desc").textContent = a?.desc ? "“" + a.desc + "”" : ""; $("#who-desc").hidden = !a?.desc;
+    $("#who").innerHTML = a ? [...whoList(a), "Speak English, have a microphone, open to interviews"].map(t => `<li>${tick.replace('class="tick" ', "")}<span>${esc(t)}</span></li>`).join("") : `<li style="color:var(--muted-fg)">No segment picked yet</li>`;
 
     // main button
     const go = $("#go");
