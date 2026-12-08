@@ -689,6 +689,10 @@ button{font-family:inherit}
 @media (max-width:760px){.ps-form{padding-right:16px}}
 /* summary sits 16px below the header line (was 4px) */
 .ps-aside{margin-top:16px}
+/* vertical divider between the form and the summary, centred in the 48px gap */
+.ps-form{padding-right:24px;border-right:1px solid var(--hair)}
+.ps-aside{margin-left:20px}
+@media (max-width:760px){.ps-form{border-right:0}.ps-aside{margin-left:16px}}
 </style>
 </head>
 <body>
@@ -786,7 +790,7 @@ button{font-family:inherit}
           <div class="sum-k t-row"><svg class="t-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/><path d="M15 11a4 4 0 0 0 0-8"/><path d="M2 20c0-3.3 3.1-6 7-6s7 2.7 7 6"/><path d="M18 14c2.4.5 4 2.9 4 6"/></svg><span>People in this segment</span></div>
           <div class="ppl-none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg><span>We count them after you create the segment. It takes about a minute.</span></div>
           <div class="ppl-wait"><div class="sk" aria-hidden="true"></div><span>Counting people who match…</span></div>
-          <div class="ppl-done"><div class="sum-n"><span id="cnt">0</span><small>people</small></div><p class="fit" id="fit"></p></div>
+          <div class="ppl-done"><div class="sum-n"><span id="cnt">0</span><small>people</small></div></div>
         </div>
 
         <div class="ps-cred" id="cred">
@@ -1031,7 +1035,7 @@ button{font-family:inherit}
     const a = tab === "new" ? audience() : seg?.a;
 
     // people
-    const ppl = $("#ppl"), fit = $("#fit");
+    const ppl = $("#ppl");
     let people = null;
     let checked = seg?.checked;
     if (tab === "new") {
@@ -1047,8 +1051,6 @@ button{font-family:inherit}
     else if (tab !== "new" && seg.count == null) ppl.dataset.state = "wait";
     else {
       ppl.dataset.state = "done"; people = tab === "new" ? live.count : seg.count; $("#cnt").textContent = people ? fmt(people) : "Fewer than 5";
-      fit.className = "fit" + (people < n ? " low" : "");
-      fit.textContent = people < n ? `Not enough for ${n} interviews. Make a wider segment.` : people < n * 20 ? `${checked}. A small group, so interviews may take longer.` : `${checked}. Plenty for ${n} interviews.`;
     }
     $("#ft-ppl").textContent = people == null ? "Counting people…" : fmt(people) + " people";
 
