@@ -460,6 +460,14 @@ button{font-family:inherit}
 @media (max-width:560px){.mk-row{flex-wrap:wrap}.mk-row .ps-text{flex-basis:100%}}
 @media (max-width:760px){.ft-hint{display:none}}
 
+
+/* free-text description of who to recruit */
+.ps-area{display:block;width:100%;min-height:96px;padding:10px 12px;border:0;border-radius:12px;background:var(--background);box-shadow:inset 0 0 0 1px var(--hair-2),var(--shadow-xs);font:inherit;line-height:21px;color:var(--foreground);resize:vertical;field-sizing:content;outline:0;transition:box-shadow .35s var(--ease)}
+.ps-area::placeholder{color:var(--muted-fg)}
+.ps-area:hover{box-shadow:inset 0 0 0 1px #d4d4d4,var(--shadow-xs)}
+.ps-area:focus{box-shadow:inset 0 0 0 1px var(--lime-ring),0 0 0 3px rgb(209 248 153 / .6)}
+.who-desc{margin-top:10px;color:var(--ink-2);font-size:13px;line-height:18px;overflow-wrap:anywhere}
+.who-desc[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -490,6 +498,11 @@ button{font-family:inherit}
         <div class="ps-tab ps-panel" id="tab-new" role="region" aria-labelledby="t-new">
           <section class="ps-grp" aria-labelledby="s-who">
             <h3 id="s-who"><svg class="h-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/><path d="M15 11a4 4 0 0 0 0-8"/><path d="M2 20c0-3.3 3.1-6 7-6s7 2.7 7 6"/><path d="M18 14c2.4.5 4 2.9 4 6"/></svg><span>Who you want to talk to</span></h3>
+
+            <div class="ps-field">
+              <div class="lab"><label for="aud-desc">Who do you want to recruit?</label></div>
+              <textarea class="ps-area" id="aud-desc" rows="3" maxlength="500" placeholder="Describe the people you want to interview"></textarea>
+            </div>
 
             <div class="ps-field">
               <div class="lab"><span>Where they live</span></div>
@@ -586,6 +599,7 @@ button{font-family:inherit}
 
         <div class="ps-who">
           <div class="sum-k">You'll talk to</div>
+          <p class="who-desc" id="who-desc" hidden></p>
           <ul id="who"></ul>
         </div>
       </aside>
@@ -646,7 +660,7 @@ button{font-family:inherit}
   function audience() {
     const f = {}; added.forEach((s, id) => { if (s.size) f[id] = [...s]; });
     const lo = Math.max(18, Math.min(100, +$("#age-lo").value || 18)), hi = Math.max(lo, Math.min(100, +$("#age-hi").value || 100));
-    return { cty: $$("#cty .chip[data-v][aria-pressed=true]").map(b => b.dataset.v), lo, hi, g: $("#gender [aria-checked=true]").dataset.v, f };
+    return { desc: $("#aud-desc").value.trim(), cty: $$("#cty .chip[data-v][aria-pressed=true]").map(b => b.dataset.v), lo, hi, g: $("#gender [aria-checked=true]").dataset.v, f };
   }
   function whoList(a) {
     const w = [a.cty.length ? "Living in " + a.cty.map(c => NAMES[c] || c).join(", ") : "Living anywhere", a.lo <= 18 && a.hi >= 100 ? "Any age" : `Aged ${a.lo} to ${a.hi}`, { any: "Any gender", women: "Women", men: "Men" }[a.g]];
@@ -697,7 +711,7 @@ button{font-family:inherit}
   }
   function resetBuilder() {
     $$("#cty .chip[data-v]").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === "US"));
-    $("#age-lo").value = 18; $("#age-hi").value = 65;
+    $("#age-lo").value = 18; $("#age-hi").value = 65; $("#aud-desc").value = "";
     $$("#gender [role=radio]").forEach(b => b.setAttribute("aria-checked", b.dataset.v === "any"));
     added.clear(); $("#af").innerHTML = ""; $("#seg-name").value = "";
   }
@@ -748,6 +762,7 @@ button{font-family:inherit}
     note.innerHTML = left < 0 ? `You have ${fmt(BALANCE)} credits, so you need ${fmt(-left)} more. <a href="#credits">Add credits</a>` : `You have ${fmt(BALANCE)} credits, so ${fmt(left)} are left after this. Participant pay for a 15-min interview is included.`;
 
     // who
+    $("#who-desc").textContent = a?.desc ? "“" + a.desc + "”" : ""; $("#who-desc").hidden = !a?.desc;
     $("#who").innerHTML = a ? [...whoList(a), "Speak English, have a microphone, open to interviews"].map(t => `<li>${tick.replace('class="tick" ', "")}<span>${esc(t)}</span></li>`).join("") : `<li style="color:var(--muted-fg)">No segment picked yet</li>`;
 
     // main button
@@ -761,6 +776,7 @@ button{font-family:inherit}
   }
   $$(".step", dlg).forEach(b => b.addEventListener("click", () => { const i = $("#n"); i.value = Math.max(1, Math.min(500, (+i.value || 0) + +b.dataset.step)); update(); }));
   $("#n").addEventListener("input", update);
+  $("#aud-desc").addEventListener("input", update);
   $$("#n-q .chip").forEach(b => b.addEventListener("click", () => { $("#n").value = b.dataset.n; update(); }));
 
   /* ---------- create the segment, then count it ---------- */
