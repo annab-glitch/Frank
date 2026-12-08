@@ -714,6 +714,12 @@ button{font-family:inherit}
 .ps-who li{font-size:14px;line-height:20px;color:var(--ink-2)}
 .who-desc{margin-top:8px}
 @media (max-width:760px){.ps-aside{margin:0 16px 16px}}
+
+/* Summary as one box: the tray holds people, credits and who, split by thin lines (no cards inside) */
+.ps-aside{gap:0;padding:20px;border:1px solid var(--hair-2);box-shadow:none}
+.ps-aside>.ppl,.ps-aside>.ps-cred,.ps-aside>.ps-who{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.ps-aside>.ps-cred,.ps-aside>.ps-who{position:relative;margin-top:20px !important;padding-top:21px}
+.ps-aside>.ps-cred::before,.ps-aside>.ps-who::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--hair-2)}
 </style>
 </head>
 <body>
