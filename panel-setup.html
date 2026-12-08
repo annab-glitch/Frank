@@ -1073,7 +1073,7 @@ button{font-family:inherit}
   dlg.addEventListener("click", e => { if (e.target === dlg) close(); });
   $$("[data-close]", dlg).forEach(b => b.addEventListener("click", close));
   $$('a[href="#find-people"]').forEach(a => a.addEventListener("click", e => { e.preventDefault(); history.replaceState(null, "", "#find-people"); open(a); }));
-  setTimeout(() => open(), 300);
+  setTimeout(() => open(), 1000);   // let the interviews list show first, so the jump from v13 reads as "you are now on the list"
   /* closing shows a "Find people" button that opens the modal again */
   const behind = document.getElementById("behind"), reopenBtn = document.getElementById("reopen");
   dlg.addEventListener("close", () => { behind.removeAttribute("aria-hidden"); reopenBtn.hidden = false; reopenBtn.focus(); });
