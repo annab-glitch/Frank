@@ -570,6 +570,21 @@ button{font-family:inherit}
 @media (prefers-reduced-motion:no-preference){.sv-bar::after{animation:sv-bar 1.4s cubic-bezier(.65,0,.35,1) infinite}}
 @keyframes sv-bar{from{left:-35%}to{left:100%}}
 @media (max-width:560px){.sv-h{flex-wrap:wrap}.sv-h .sv-dup{width:auto;margin-left:auto}}
+#sec-how[hidden],#cred[hidden]{display:none}
+
+/* Spacing pass: 24px between fields, 8px label-to-control, 4px grid */
+.ps-aud .aud-head h3{padding:16px 0 12px}
+.ps-field{margin-top:24px}
+.ps-field.sf{margin-top:0}
+.ps-field>.lab{margin-bottom:8px}
+#tab-new,#tab-saved{margin-top:24px}
+#tab-new .ps-grp>.ps-field:first-of-type,#tab-new .ps-grp>h3+.ps-field{margin-top:0}
+.ps-pair{gap:24px 40px}
+.always{margin-top:16px}
+.ps-aud{padding-bottom:24px}
+.ps-form:has(#sec-how[hidden]) .ps-aud{box-shadow:none}
+#sec-how>h3{padding:20px 0 12px}
+#sec-how .ps-field{margin-top:0}
 </style>
 </head>
 <body>
@@ -665,7 +680,7 @@ button{font-family:inherit}
         </div>
         </section>
 
-        <section class="ps-sec" aria-labelledby="s-how">
+        <section class="ps-sec" id="sec-how" aria-labelledby="s-how" hidden>
           <h3 id="s-how"><svg class="h-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.6 7.7L3 21l1.3-4.4A9 9 0 1 1 21 12Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg><span>How many interviews</span></h3>
           <div class="ps-field">
             <div class="ps-row">
@@ -793,6 +808,7 @@ button{font-family:inherit}
   function setTab(t, focus) {
     tab = t;
     [["new", "#tab-new"], ["saved", "#tab-saved"]].forEach(([k, p]) => { $(p).hidden = k !== t; });
+    $("#sec-how").hidden = $("#cred").hidden = t === "new";   // how many interviews: only once a segment is picked, not while creating one
     if (t === "new") $("#made").hidden = true;
     renderSF();
     $(".ps-form").scrollTop = 0; update();
