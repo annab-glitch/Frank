@@ -599,6 +599,23 @@ button{font-family:inherit}
 .ps-body{grid-template-columns:minmax(0,1fr) 360px}
 .sf-wrap{max-width:none}
 .mk-row{max-width:none}
+
+/* Gender: radio buttons on pills (separate pills like the country chips, each with a 16px radio) */
+#gender.ps-seg{display:flex;flex-wrap:wrap;gap:8px;padding:0;background:none;border-radius:0}
+#gender.ps-seg button{height:36px;display:inline-flex;align-items:center;gap:8px;padding:0 14px 0 10px;border-radius:9999px;border:1px solid var(--input);background:var(--background);box-shadow:var(--ds-shadow-xs);color:var(--foreground);font:400 14px/20px var(--sans);transition:background-color .2s ease,border-color .2s ease,box-shadow .2s ease}
+#gender.ps-seg button::before{content:"";width:16px;height:16px;flex:none;border-radius:9999px;box-shadow:inset 0 0 0 1px #d4d4d4;background:radial-gradient(circle,var(--lime-ink) 0 3.5px,transparent 4px) center/0 0 no-repeat,var(--background);transition:background-size .25s var(--ease),box-shadow .2s ease}
+#gender.ps-seg button:hover{background:var(--accent)}
+#gender.ps-seg button[aria-checked="true"]{background:var(--subtle);border-color:var(--lime-ring);box-shadow:none;color:var(--lime-ink)}
+#gender.ps-seg button[aria-checked="true"]::before{box-shadow:inset 0 0 0 1px var(--lime-ink);background-size:100% 100%,auto}
+#gender.ps-seg button:focus-visible{outline:0;box-shadow:0 0 0 3px var(--input-ring)}
+/* Age and Gender side by side when there is room, Gender drops below Age when not; its pills stay in one row */
+.ps-pair{display:flex;flex-wrap:wrap;gap:24px 40px}
+#gender.ps-seg{flex-wrap:nowrap}
+/* Gender pills = country pills: 32px, 12px sides, 6px gap, medium text, inset 1px edge; 14px radio */
+#gender.ps-seg button{height:32px;gap:6px;padding:0 12px;border:0;font-weight:500;box-shadow:inset 0 0 0 1px var(--hair-2),var(--shadow-xs)}
+#gender.ps-seg button[aria-checked="true"]{box-shadow:inset 0 0 0 1px var(--lime-ring)}
+#gender.ps-seg button::before{width:14px;height:14px}
+#gender.ps-seg button:focus-visible{box-shadow:inset 0 0 0 1px var(--ring),0 0 0 3px var(--input-ring)}
 </style>
 </head>
 <body>
