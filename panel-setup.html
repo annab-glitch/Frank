@@ -593,6 +593,12 @@ button{font-family:inherit}
 .pin-in .step:focus-visible{outline:0;box-shadow:0 0 0 2px var(--ring)}
 .pin-in .step svg{width:14px;height:14px}
 .pin-in:has(.step) input{width:40px;text-align:center;padding:0}
+
+/* Narrower modal: the settings column is ~600px (like Widget Setup), the summary tray stays 360px */
+.ps{width:min(1000px,calc(100vw - 40px))}
+.ps-body{grid-template-columns:minmax(0,1fr) 360px}
+.sf-wrap{max-width:none}
+.mk-row{max-width:none}
 </style>
 </head>
 <body>
