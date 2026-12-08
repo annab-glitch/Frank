@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Frank · Panel Setup</title>
 <!-- Panel setup modal: "Recruit from a panel" › "Find people" in v13 opens this page.
-     Recruits from Prolific's panel. The study's interviews list sits behind it (loaded as is, not changed). -->
+     Recruits from Prolific's panel. v13 sits behind it (loaded as is, not changed), with "Recruit from a panel" open,
+     so the modal reads as opened from there. Closing leaves you on v13; its "Find people" opens the modal again. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -632,15 +633,10 @@ button{font-family:inherit}
 /* 4. naming + creating: divider above; Create segment stays the white outlined pill */
 .ps-save{margin-top:28px;padding-top:24px;border-top:1px solid var(--hair)}
 
-/* auto-fill note under the description */
-.aud-auto{display:flex;align-items:flex-start;gap:8px;margin-top:8px;padding:8px 12px;border-radius:var(--radius-md);background:var(--subtle);border:1px solid var(--lime-ring);color:var(--lime-ink);font-size:13px;line-height:18px}
-.aud-auto svg{width:14px;height:14px;flex:none;margin-top:2px}
-.aud-auto[hidden]{display:none}
 </style>
 </head>
 <body>
-<iframe class="behind" src="interviews-list.html" title="Interviews list" aria-hidden="true" tabindex="-1"></iframe>
-<button type="button" class="reopen" id="reopen" hidden>Find people<span class="nub" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3335 7.99967H12.6668M8.00016 12.6663L12.6668 7.99967L8.00016 3.33301"/></svg></span></button>
+<iframe class="behind" id="behind" src="v13.html" title="Your interview is live" aria-hidden="true" tabindex="-1"></iframe>
 
 <dialog class="ps" id="ps" aria-labelledby="ps-title" aria-describedby="ps-desc">
   <form class="ps-shell" method="dialog" id="ps-form">
@@ -676,7 +672,6 @@ button{font-family:inherit}
               <div class="lab"><label for="aud-desc">Who do you want to recruit?</label></div>
               <textarea class="ps-area" id="aud-desc" rows="3" maxlength="500" aria-describedby="aud-help" placeholder="e.g. Parents of young kids who buy groceries online at least once a week"></textarea>
               <p class="always" id="aud-help"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Everyone we invite speaks English, has a microphone and is open to interviews.</p>
-              <p class="aud-auto" id="aud-auto" role="status" aria-live="polite" hidden></p>
             </div>
 
             <div class="ps-field">
@@ -853,7 +848,7 @@ button{font-family:inherit}
     $$("#cty .chip[data-v]").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === "US"));
     $("#age-lo").value = 18; $("#age-hi").value = 65; $("#aud-desc").value = "";
     $$("#gender [role=radio]").forEach(b => b.setAttribute("aria-checked", b.dataset.v === "any"));
-    added.clear(); $("#seg-name").value = ""; $("#aud-auto").hidden = true;
+    added.clear(); $("#seg-name").value = "";
   }
 
   /* ---------- tabs ---------- */
@@ -1023,14 +1018,10 @@ button{font-family:inherit}
     }
     if (p.age) { $("#age-lo").value = p.age[0]; $("#age-hi").value = p.age[1]; done.push(["age", ".ps-pair > div:first-child .ps-row"]); }
     if (p.g) { $$("#gender [role=radio]").forEach(b => b.setAttribute("aria-checked", b.dataset.v === p.g)); done.push(["gender", "#gender"]); }
-    const note = $("#aud-auto");
     if (done.length) {
-      const names = done.map(d => d[0]);
-      note.innerHTML = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3M8 11v3M2 8h3M11 8h3M4 4l1.5 1.5M10.5 10.5L12 12M12 4l-1.5 1.5M5.5 10.5L4 12"/></svg><span>Filled in from your description: ${names.length > 1 ? names.slice(0, -1).join(", ") + " and " + names.at(-1) : names[0]}. Change anything below.</span>`;
-      note.hidden = false;
       if (!reduce) done.forEach(([, sel]) => $(sel)?.animate([{ boxShadow: "0 0 0 4px rgb(209 248 153 / .9)", borderRadius: "9999px" }, { boxShadow: "0 0 0 0 rgb(209 248 153 / 0)", borderRadius: "9999px" }], { duration: 900, easing: "ease-out" }));
       update();
-    } else note.hidden = true;
+    }
   }
   $("#aud-desc").addEventListener("input", () => { clearTimeout(autoT); autoT = setTimeout(autoFill, 600); });
   $$("#n-q .chip").forEach(b => b.addEventListener("click", () => { $("#n").value = b.dataset.n; update(); }));
@@ -1082,8 +1073,22 @@ button{font-family:inherit}
   $$("[data-close]", dlg).forEach(b => b.addEventListener("click", close));
   $$('a[href="#find-people"]').forEach(a => a.addEventListener("click", e => { e.preventDefault(); history.replaceState(null, "", "#find-people"); open(a); }));
   setTimeout(() => open(), 300);
-  dlg.addEventListener("close", () => { const r = document.getElementById("reopen"); r.hidden = false; r.focus(); });
-  document.getElementById("reopen").addEventListener("click", e => { e.preventDefault(); e.currentTarget.hidden = true; open(e.currentTarget); });
+  /* v13 behind the modal: open "Recruit from a panel", and make its "Find people" reopen the modal here */
+  const behind = document.getElementById("behind");
+  function wireBehind() {
+    let d; try { d = behind.contentDocument; } catch (_) { return; }
+    if (!d) return;
+    const h = d.getElementById("h-panel");
+    if (h && h.getAttribute("aria-expanded") !== "true") h.click();
+    d.querySelectorAll('a[href="panel-setup.html"]').forEach(a => a.addEventListener("click", e => { e.preventDefault(); reopen(a); }));
+  }
+  behind.addEventListener("load", wireBehind);
+  if (behind.contentDocument?.readyState === "complete") wireBehind();
+  function reopen(from) { behind.setAttribute("aria-hidden", "true"); behind.tabIndex = -1; open(from); }
+  dlg.addEventListener("close", () => {
+    behind.removeAttribute("aria-hidden"); behind.removeAttribute("tabindex");
+    try { behind.contentWindow.focus(); behind.contentDocument.querySelector('a[href="panel-setup.html"]')?.focus(); } catch (_) {}
+  });
 })();
 </script>
 
