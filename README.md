@@ -10,6 +10,7 @@ Live previews (GitHub Pages):
 | **v12** | v9 with plain notes: no ruled lines, rounded corners | [annab-glitch.github.io/Frank/v12.html](https://annab-glitch.github.io/Frank/v12.html) |
 | **v13** | v12 with the minimal film on the right (Frank Motion minimal) | [annab-glitch.github.io/Frank/v13.html](https://annab-glitch.github.io/Frank/v13.html) |
 | **Panel Audience modal** | v13 with the panel setup modal open (Recruit from a panel › Find people) | [annab-glitch.github.io/Frank/panel-audience-modal.html](https://annab-glitch.github.io/Frank/panel-audience-modal.html) |
+| **Widget Setup** | The "Install Frank on your site" modal: domain protection, widget format, appearance and privacy settings, live preview, install code and the Activate widget toggle | [annab-glitch.github.io/Frank/widget-setup.html](https://annab-glitch.github.io/Frank/widget-setup.html) |
 
 The main link, [annab-glitch.github.io/Frank](https://annab-glitch.github.io/Frank/), opens v9.
 
