@@ -662,6 +662,10 @@ button{font-family:inherit}
 .cs-opt[aria-selected="true"] .cs-box{background:var(--foreground);border-color:var(--foreground);color:#fff}
 .cs-none{margin:0;padding:10px 8px;font-size:13px;line-height:18px;color:var(--muted-foreground)}
 @media (max-width:767px){.cs-trig,.cs-search input{font-size:16px}}
+
+/* v2: counted automatically; interviews + credits on the description view; one CTA */
+.ps-form:has(#tab-new:not([hidden])) .ps-aud{box-shadow:inset 0 -1px 0 var(--hair)}
+#cty[hidden]{display:none !important}
 </style>
 </head>
 <body>
@@ -902,14 +906,14 @@ button{font-family:inherit}
     $$("#cty .chip[data-v]").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === "US"));
     $("#age-lo").value = 18; $("#age-hi").value = 100; $("#aud-desc").value = "";
     $$("#gender [role=radio]").forEach(b => b.setAttribute("aria-checked", b.dataset.v === "any"));
-    added.clear(); $("#seg-name").value = ""; renderCS();
+    added.clear(); $("#seg-name").value = ""; renderCS(); live.key = null;
   }
 
   /* ---------- tabs ---------- */
   function setTab(t, focus) {
     tab = t;
     [["new", "#tab-new"], ["saved", "#tab-saved"]].forEach(([k, p]) => { $(p).hidden = k !== t; });
-    $("#sec-how").hidden = $("#cred").hidden = t === "new";   // how many interviews: only once a segment is picked, not while creating one
+    $("#sec-how").hidden = $("#cred").hidden = false;   // v2: interviews and credits sit on the description view
     if (t === "new") $("#made").hidden = true;
     renderSF();
     $(".ps-form").scrollTop = 0; update();
@@ -956,6 +960,7 @@ button{font-family:inherit}
 
   /* The chosen saved segment, shown read-only: one card, its status inside it (no separate notice). */
   let justMade = null, editing = null;
+  const live = { key: null, count: null, t: null };   // the automatic count for the description view
   const IC_SPIN = '<span class="sv-spin" aria-hidden="true"></span>';
   const IC_OK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';
   const IC_EDIT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>';
@@ -999,14 +1004,24 @@ button{font-family:inherit}
     // people
     const ppl = $("#ppl"), fit = $("#fit");
     let people = null;
-    if (tab === "new" || !seg) { ppl.dataset.state = "none"; $(".ppl-none span").textContent = tab === "new" ? "We count them after you click Find people. It takes about a minute." : "Pick a segment to see how many people are in it."; }
-    else if (seg.count == null) ppl.dataset.state = "wait";
-    else {
-      ppl.dataset.state = "done"; people = seg.count; $("#cnt").textContent = people ? fmt(people) : "Fewer than 5";
-      fit.className = "fit" + (people < n ? " low" : "");
-      fit.textContent = people < n ? `Not enough for ${n} interviews. Make a wider segment.` : people < n * 20 ? `${seg.checked}. A small group, so interviews may take longer.` : `${seg.checked}. Plenty for ${n} interviews.`;
+    let checked = seg?.checked;
+    if (tab === "new") {
+      // count automatically a moment after the audience stops changing (stand-in for Prolific's eligibility count)
+      const key = JSON.stringify([a.cty, a.desc]);
+      if (key !== live.key) {
+        live.key = key; live.count = null; clearTimeout(live.t);
+        live.t = setTimeout(() => { live.count = countOf(a); update(); if (!reduce && dlg.open) $("#ppl").animate([{ opacity: .3 }, { opacity: 1 }], { duration: 300 }); }, reduce ? 400 : 1400);
+      }
+      checked = "Counted just now";
     }
-    $("#ft-ppl").textContent = people == null ? (seg && seg.count == null ? "Counting people…" : "Not counted yet") : fmt(people) + " people";
+    if (tab === "new" ? live.count == null : !seg) { ppl.dataset.state = tab === "new" ? "wait" : "none"; if (tab !== "new") $(".ppl-none span").textContent = "Pick a segment to see how many people are in it."; }
+    else if (tab !== "new" && seg.count == null) ppl.dataset.state = "wait";
+    else {
+      ppl.dataset.state = "done"; people = tab === "new" ? live.count : seg.count; $("#cnt").textContent = people ? fmt(people) : "Fewer than 5";
+      fit.className = "fit" + (people < n ? " low" : "");
+      fit.textContent = people < n ? `Not enough for ${n} interviews. Make a wider segment.` : people < n * 20 ? `${checked}. A small group, so interviews may take longer.` : `${checked}. Plenty for ${n} interviews.`;
+    }
+    $("#ft-ppl").textContent = people == null ? "Counting people…" : fmt(people) + " people";
 
     // credits
     const need = n * PER, left = BALANCE - need;
@@ -1022,11 +1037,10 @@ button{font-family:inherit}
 
     // main button
     const go = $("#go");
-    go.firstChild.textContent = tab === "new" ? "Find people" : "Start recruiting";
-    go.disabled = tab === "new" ? false : !seg || people == null || people < n || left < 0;
-    $("#ft-hint").textContent = tab === "new" ? ""
-      : !seg ? "Pick a segment to start recruiting."
-      : people == null ? "Counting people. You can start when it's done."
+    go.firstChild.textContent = "Start recruiting";
+    go.disabled = (tab !== "new" && !seg) || people == null || people < n || left < 0;
+    $("#ft-hint").textContent = tab !== "new" && !seg ? "Pick a segment to start recruiting."
+      : people == null ? "Counting people who match…"
       : people < n ? "Not enough people for this many interviews."
       : left < 0 ? "Add credits to start recruiting." : "";
   }
@@ -1103,8 +1117,15 @@ button{font-family:inherit}
   }
   $("#ps-form").addEventListener("submit", e => {
     e.preventDefault();
-    if (tab === "new") return createSegment();
     if ($("#go").disabled) return;
+    if (tab === "new") {
+      const a = audience(), n = Math.round(+$("#n").value);
+      const words = a.desc ? a.desc.split(/\s+/).slice(0, 5).join(" ").replace(/[.,;:]$/, "") : "";
+      const name = (words || (a.cty.length === 1 ? (NAMES[a.cty[0]] || a.cty[0]) + " audience" : "your audience")).slice(0, 40);
+      close();
+      setTimeout(() => { const t = $("#toast"); $("#toastText").textContent = `Recruiting ${n} people from “${name}”. ${fmt(n * PER)} credits reserved.`; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 3400); }, 250);
+      return;
+    }
     const seg = segs.find(x => x.id === picked); if (!seg) return;
     const n = Math.round(+$("#n").value);
     segs = [seg, ...segs.filter(x => x !== seg)]; keep();
