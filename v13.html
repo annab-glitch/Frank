@@ -925,6 +925,34 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
 .hint.warn{color:#9a3412}
 .hint b{font-weight:500;color:#404040}
 
+/* saved segments: a row of cards, newest first; "New audience" is the blank start */
+.segs{margin:14px -24px 0;padding:2px 24px 6px;display:grid;grid-auto-flow:column;grid-auto-columns:212px;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 24px;scrollbar-width:thin}
+.segs .sg{scroll-snap-align:start}
+.sg-new{grid-auto-columns:auto}
+@media (max-width:760px){.segs{margin:14px -16px 0;padding:2px 16px 6px;scroll-padding:0 16px;grid-auto-columns:196px}}
+.sg{position:relative;display:flex;flex-direction:column;gap:4px;min-height:108px;padding:14px 14px 12px;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 1px #ecebe7;text-align:left;transition:box-shadow .15s ease,background-color .15s ease,transform 140ms var(--ease-out)}
+.sg:active{transform:scale(.98)}
+@media (hover:hover) and (pointer:fine){.sg:hover{box-shadow:inset 0 0 0 1px #d6d4cc}}
+.sg[aria-checked="true"]{background:var(--brand-subtle);box-shadow:inset 0 0 0 1.5px var(--brand-strong)}
+.sg b{font-weight:600;padding-right:22px}
+.sg .s{font-size:13px;line-height:18px;color:#525252;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sg .m{margin-top:auto;padding-top:6px;font-size:12px;line-height:16px;color:var(--muted-fg)}
+.sg .ok{position:absolute;top:12px;right:12px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:#fff;opacity:0;transform:scale(.8);transition:opacity .15s ease,transform 180ms var(--ease-out)}
+.sg .ok svg{width:11px;height:11px}
+.sg[aria-checked="true"] .ok{opacity:1;transform:none}
+.sg-new{background:transparent;box-shadow:inset 0 0 0 1px var(--border);border:0}
+.sg-new .plus{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#f3f2ee;color:#404040;margin-bottom:4px}
+.sg-new .plus svg{width:16px;height:16px}
+.sg .ed{display:none;margin-left:6px;padding:1px 6px;border-radius:999px;background:#fff3c4;color:#7c5a00;font-size:11px;font-weight:500;vertical-align:1px}
+.sg.edited .ed{display:inline-block}
+.chip-lock{cursor:default;background:#f6f5f2;box-shadow:none;color:#404040}
+.chip-lock:active{transform:none}
+.save{margin-top:20px;padding-top:12px;border-top:1px solid #ebe9e3}
+.save .sw-row{margin:0 -12px}
+.save-name{display:flex;width:100%;margin-top:6px;padding-right:14px}
+.save-name input{width:100%;font-weight:400}
+.save-name[hidden]{display:none}
+
 /* summary */
 .sum-k{font-size:12px;line-height:16px;font-weight:500;color:var(--muted-fg);letter-spacing:.02em;text-transform:uppercase}
 .sum-n{margin-top:6px;font-family:"Figtree",var(--sans);font-weight:600;font-size:36px;line-height:40px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
@@ -1097,6 +1125,12 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
     <div class="ps-body">
       <div class="ps-form">
 
+        <section class="ps-sec" aria-labelledby="s-seg">
+          <h3 id="s-seg">Your segments</h3>
+          <p>Start from an audience you've used before, or build a new one.</p>
+          <div class="segs" id="segs" role="radiogroup" aria-labelledby="s-seg"></div>
+        </section>
+
         <section class="ps-sec" aria-labelledby="s-who">
           <h3 id="s-who">Who you want to talk to</h3>
           <p>Leave a field on “Any” to keep it open.</p>
@@ -1134,8 +1168,8 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
           </div>
 
           <div class="ps-field">
-            <div class="lab"><label for="lang">First language</label><small>The interview is in English</small></div>
-            <select class="pin-sel" id="lang"><option value="any" data-share="1">Any language</option><option value="en" data-share=".82" selected>English</option><option value="es" data-share=".04">Spanish</option><option value="fr" data-share=".02">French</option><option value="de" data-share=".02">German</option><option value="pt" data-share=".03">Portuguese</option></select>
+            <div class="lab"><span>Language</span><small>Set by your interview</small></div>
+            <span class="chip chip-lock" id="lang" data-share=".82"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></svg>Fluent in English</span>
           </div>
         </section>
 
@@ -1164,6 +1198,7 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
 
         <section class="ps-sec" aria-labelledby="s-how">
           <h3 id="s-how">How many, and what you pay</h3>
+          <p>Your interview takes about <b id="mins-t">15 min</b> in English. That sets the hourly rate.</p>
           <div class="ps-field">
             <div class="lab"><label for="n">Interviews</label></div>
             <div class="ps-row">
@@ -1171,10 +1206,7 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
               <span class="ps-row" id="n-q"><button type="button" class="chip" aria-pressed="false" data-n="10">10</button><button type="button" class="chip" aria-pressed="true" data-n="20">20</button><button type="button" class="chip" aria-pressed="false" data-n="50">50</button><button type="button" class="chip" aria-pressed="false" data-n="100">100</button></span>
             </div>
           </div>
-          <div class="ps-field">
-            <div class="lab"><label for="mins">Interview length</label><small>From your interview guide</small></div>
-            <span class="pin-in"><button type="button" class="step" data-step="mins:-5" aria-label="5 minutes less"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3.5 8h9"/></svg></button><input id="mins" type="number" inputmode="numeric" min="1" max="120" value="15"><span class="unit">min</span><button type="button" class="step" data-step="mins:5" aria-label="5 minutes more"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 3.5v9M3.5 8h9"/></svg></button></span>
-          </div>
+          
           <div class="ps-field">
             <div class="lab"><label for="pay">Pay per person</label><small id="rate">$12.00 an hour</small></div>
             <div class="ps-row">
@@ -1206,6 +1238,11 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
         <div class="who">
           <div class="sum-k">You'll talk to</div>
           <ul id="who"></ul>
+        </div>
+
+        <div class="save" id="save">
+          <label class="sw-row"><span class="t"><b id="save-t">Save as a segment</b><span id="save-d">Reuse this audience in your next interviews</span></span><input type="checkbox" id="save-on"><span class="sw" aria-hidden="true"></span></label>
+          <label class="pin-in save-name" id="save-name" hidden><input id="save-nm" type="text" placeholder="Name it, e.g. US product managers" aria-label="Segment name" maxlength="40"></label>
         </div>
 
         <p class="by"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10Z"/><path d="M9 12l2 2 4-4"/></svg>Participants come from Prolific, verified by ID. You only see an anonymous ID.</p>
@@ -1453,7 +1490,7 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const dlg = $("#ps"); if (!dlg) return;
-  const POOL = 300000, FEE = 0.428, MIN_H = 8;
+  const POOL = 300000, FEE = 0.428, MIN_H = 8, MINS = 15;   // length and language come from the interview itself
   const money = v => "$" + v.toFixed(2);
   const fmt = n => n.toLocaleString("en-US");
 
@@ -1496,12 +1533,16 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
 
   /* ---------- controls ---------- */
   $$("#cty .chip[data-v]").forEach(b => b.addEventListener("click", () => { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"); update(); }));
-  $("#cty-more").addEventListener("change", e => {
-    const o = e.target.selectedOptions[0]; if (!o.value) return;
-    const tpl = $("#cty .chip[data-v]");
-    const b = tpl.cloneNode(true); b.dataset.v = o.value; b.dataset.share = o.dataset.share; b.lastChild.textContent = o.value; b.setAttribute("aria-pressed", "true");
+  function countryChip(name) {
+    let b = $$("#cty .chip[data-v]").find(x => x.dataset.v === name); if (b) return b;
+    const o = [...$("#cty-more").options].find(x => x.value === name); if (!o) return null;
+    b = $("#cty .chip[data-v]").cloneNode(true); b.dataset.v = name; b.dataset.share = o.dataset.share; b.lastChild.textContent = name;
     b.addEventListener("click", () => { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"); update(); });
-    e.target.closest(".chip-add").before(b); o.remove(); e.target.value = ""; update();
+    $("#cty .chip-add").before(b); o.remove(); return b;
+  }
+  $("#cty-more").addEventListener("change", e => {
+    const v = e.target.value; if (!v) return;
+    countryChip(v).setAttribute("aria-pressed", "true"); e.target.value = ""; update();
   });
   function radio(group, cb) {
     $$('[role="radio"]', group).forEach(b => b.addEventListener("click", () => {
@@ -1509,19 +1550,16 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
     }));
   }
   radio($("#gender"));
-  radio($("#rates"), b => { $("#pay").value = (b.dataset.h * num("mins") / 60).toFixed(2); });
+  radio($("#rates"), b => { $("#pay").value = (b.dataset.h * MINS / 60).toFixed(2); });
   $$("#n-q .chip").forEach(b => b.addEventListener("click", () => { $("#n").value = b.dataset.n; update(); }));
   $$("[data-step]", dlg).forEach(b => b.addEventListener("click", () => {
     const [id, d] = b.dataset.step.split(":"), el = $("#" + id);
     el.value = Math.max(+el.min || 1, Math.min(+el.max || 9999, (+el.value || 0) + +d));
-    if (id === "mins") syncPayToRate();
     update();
   }));
-  $("#mins").addEventListener("input", () => { syncPayToRate(); update(); });
   $("#pay").addEventListener("input", () => { $$("#rates [role=radio]").forEach(x => x.setAttribute("aria-checked", "false")); update(); });
-  $$("#ps input:not(#pay):not(#mins):not(#pop-q), #ps select:not(#cty-more)").forEach(el => el.addEventListener("input", update));
+  $$("#ps input:not(#pay):not(#pop-q):not(#save-on):not(#save-nm)").forEach(el => el.addEventListener("input", update));
   function num(id) { return Math.max(0, parseFloat($("#" + id).value) || 0); }
-  function syncPayToRate() { const r = $("#rates [aria-checked=true]"); if (r) $("#pay").value = (r.dataset.h * num("mins") / 60).toFixed(2); }
 
   /* ---------- add a filter ---------- */
   const pop = $("#pop"), addBtn = $("#add-btn");
@@ -1538,19 +1576,74 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
   addBtn.addEventListener("click", () => pop.classList.contains("open") ? closePop() : openPop());
   $("#pop-q").addEventListener("input", renderPop);
   dlg.addEventListener("pointerdown", e => { if (pop.classList.contains("open") && !e.target.closest(".add-wrap")) closePop(); });
-  function addFilter(id) {
-    const f = FILTERS.find(x => x.id === id); added.set(id, new Set());
+  function addFilter(id, picks = [], quiet = false) {
+    const f = FILTERS.find(x => x.id === id); added.set(id, new Set(picks));
     const card = document.createElement("div"); card.className = "af-card"; card.dataset.id = id;
-    card.innerHTML = `<div class="af-h">${f.t}<span class="q">Pick one or more</span><button type="button" class="af-rm" aria-label="Remove ${f.t}"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 4L4 12M4 4l8 8"/></svg></button></div><div class="ps-row">${f.c.map(c => `<button type="button" class="chip" aria-pressed="false" data-l="${c[0]}"><svg class="tick" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg>${c[0]}</button>`).join("")}</div>`;
+    card.innerHTML = `<div class="af-h">${f.t}<span class="q">Pick one or more</span><button type="button" class="af-rm" aria-label="Remove ${f.t}"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 4L4 12M4 4l8 8"/></svg></button></div><div class="ps-row">${f.c.map(c => `<button type="button" class="chip" aria-pressed="${picks.includes(c[0])}" data-l="${c[0]}"><svg class="tick" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg>${c[0]}</button>`).join("")}</div>`;
     $$(".chip", card).forEach(b => b.addEventListener("click", () => {
       const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", on);
       const s = added.get(id); on ? s.add(b.dataset.l) : s.delete(b.dataset.l); update();
     }));
     $(".af-rm", card).addEventListener("click", () => { added.delete(id); card.remove(); addBtn.focus(); update(); });
     $("#af").append(card);
+    if (quiet) return;
     if (!reduce) card.animate([{ opacity: 0, transform: "translateY(-4px)" }, { opacity: 1, transform: "none" }], { duration: 200, easing: "cubic-bezier(.23,1,.32,1)" });
     $(".chip", card).focus(); update();
   }
+
+  /* ---------- saved segments (Prolific filter sets): history, newest first ---------- */
+  const SEG_KEY = "frank-segments-v1";
+  const SEED = [
+    { id: "s1", name: "US product managers", used: "Used 2 days ago", runs: 3, a: { cty: ["US"], lo: 25, hi: 55, g: "any", f: { "job-position": ["Manager", "Director or VP"], "industry": ["Tech and software"] }, mic: true, int: true, rel: true } },
+    { id: "s2", name: "UK online shoppers", used: "Used Nov 28", runs: 2, a: { cty: ["UK"], lo: 25, hi: 45, g: "balanced", f: { "online-shopping-frequency": ["Weekly", "Monthly"] }, mic: true, int: true, rel: true } },
+    { id: "s3", name: "Small business owners", used: "Used Nov 14", runs: 1, a: { cty: ["US", "UK", "CA"], lo: 25, hi: 65, g: "any", f: { "job-position": ["C-level or owner"], "company-size": ["1–9", "10–49"] }, mic: true, int: true, rel: true } },
+    { id: "s4", name: "AI chatbot users", used: "Used Oct 30", runs: 1, a: { cty: ["US"], lo: 18, hi: 45, g: "any", f: { "ai-chatbots": ["ChatGPT", "Claude"] }, mic: true, int: true, rel: false } },
+  ];
+  let segs; try { segs = JSON.parse(localStorage.getItem(SEG_KEY)) || SEED; } catch (_) { segs = SEED; }
+  const keep = () => { try { localStorage.setItem(SEG_KEY, JSON.stringify(segs)); } catch (_) {} };
+  let picked = null;   // id of the applied segment, or null for a new audience
+  const NAMES = { US: "United States", UK: "United Kingdom", CA: "Canada", AU: "Australia" };
+  function audience() {
+    const f = {}; added.forEach((set, id) => { if (set.size) f[id] = [...set]; });
+    return { cty: $$("#cty .chip[data-v][aria-pressed=true]").map(b => b.dataset.v), lo: Math.round(num("age-lo")), hi: Math.round(num("age-hi")), g: $("#gender [aria-checked=true]").dataset.v, f, mic: $("#f-mic").checked, int: $("#f-int").checked, rel: $("#f-rel").checked };
+  }
+  const same = (x, y) => JSON.stringify({ ...x, cty: [...x.cty].sort() }) === JSON.stringify({ ...y, cty: [...y.cty].sort() });
+  function summary(a) {
+    const bits = [a.cty.map(c => NAMES[c] ? c : c).join(", ") || "Anywhere", `${a.lo}–${a.hi}`];
+    Object.entries(a.f).forEach(([, v]) => bits.push(v.join(", ")));
+    return bits.join(" · ");
+  }
+  function applyAudience(a) {
+    $$("#cty .chip[data-v]").forEach(b => b.setAttribute("aria-pressed", "false"));
+    a.cty.forEach(c => { const b = countryChip(c); b && b.setAttribute("aria-pressed", "true"); });
+    $("#age-lo").value = a.lo; $("#age-hi").value = a.hi;
+    $$("#gender [role=radio]").forEach(b => b.setAttribute("aria-checked", b.dataset.v === a.g));
+    added.clear(); $("#af").innerHTML = "";
+    Object.entries(a.f).forEach(([id, v]) => addFilter(id, v, true));
+    $("#f-mic").checked = a.mic; $("#f-int").checked = a.int; $("#f-rel").checked = a.rel;
+  }
+  const BLANK = { cty: ["US"], lo: 18, hi: 65, g: "any", f: {}, mic: true, int: true, rel: true };
+  function renderSegs() {
+    const ok = `<span class="ok" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></span>`;
+    $("#segs").innerHTML = `<button type="button" class="sg sg-new" role="radio" aria-checked="${picked === null}" data-id="">${ok}<span class="plus"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 3.5v9M3.5 8h9"/></svg></span><b>New audience</b><span class="s">Start from scratch</span></button>` +
+      segs.map(g => `<button type="button" class="sg" role="radio" aria-checked="${picked === g.id}" data-id="${g.id}">${ok}<b>${g.name}<span class="ed">Edited</span></b><span class="s">${summary(g.a)}</span><span class="m">${g.used} · ${g.runs} interview${g.runs > 1 ? "s" : ""}</span></button>`).join("");
+    $$("#segs .sg").forEach(b => b.addEventListener("click", () => {
+      picked = b.dataset.id || null;
+      applyAudience(picked ? segs.find(g => g.id === picked).a : BLANK);
+      $$("#segs .sg").forEach(x => x.setAttribute("aria-checked", x === b));
+      update();
+    }));
+  }
+  function syncSeg() {
+    const g = picked && segs.find(x => x.id === picked), card = g && $(`#segs .sg[data-id="${picked}"]`);
+    const edited = !!g && !same(audience(), g.a);
+    $$("#segs .sg").forEach(x => x.classList.toggle("edited", x === card && edited));
+    $("#save").hidden = !!g && !edited;
+    $("#save-t").textContent = edited ? "Save as a new segment" : "Save as a segment";
+    $("#save-d").textContent = edited ? `“${g.name}” stays as it was` : "Reuse this audience in your next interviews";
+  }
+  $("#save-on").addEventListener("change", e => { $("#save-name").hidden = !e.target.checked; if (e.target.checked) $("#save-nm").focus(); });
+  renderSegs();
 
   /* ---------- live summary ---------- */
   let shown = 0, raf;
@@ -1576,8 +1669,7 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
     if (g === "women") share *= .52; if (g === "men") share *= .47;
     who.push({ any: "Any gender", women: "Women", men: "Men", balanced: "Half women, half men" }[g]);
     // language
-    const lo2 = $("#lang").selectedOptions[0]; share *= +lo2.dataset.share;
-    if (lo2.value !== "any") who.push(lo2.textContent + " as first language");
+    share *= +$("#lang").dataset.share; who.push("Fluent in English");
     // added filters
     added.forEach((set, id) => {
       if (!set.size) return; const f = FILTERS.find(x => x.id === id);
@@ -1601,7 +1693,7 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
     $("#ft-cnt").textContent = (count ? fmt(count) : "Under 5") + " people match";
 
     // pay
-    const mins = Math.max(1, num("mins")), pay = num("pay"), perH = pay / mins * 60;
+    const mins = MINS, pay = num("pay"), perH = pay / mins * 60;
     $("#rate").textContent = money(perH) + " an hour";
     const hint = $("#pay-hint");
     if (perH < MIN_H) { hint.className = "hint warn"; hint.innerHTML = `Below the panel minimum of $8 an hour. Pay at least <b>${money(MIN_H * mins / 60)}</b> for ${mins} min.`; }
@@ -1611,13 +1703,22 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
     $("#c-fee").textContent = money(fee); $("#c-tot").textContent = $("#ft-tot").textContent = money(rw + fee);
     $("#who").innerHTML = who.map(t => `<li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg><span>${t}</span></li>`).join("");
     $("#go").disabled = perH < MIN_H || count < n;
+    syncSeg();
   }
 
   $("#ps-form").addEventListener("submit", e => {
     e.preventDefault();
-    const n = Math.round(num("n"));
+    const n = Math.round(num("n")), a = audience();
+    const g = picked && segs.find(x => x.id === picked);
+    let saved = "";
+    if ($("#save-on").checked && !$("#save").hidden) {
+      const name = $("#save-nm").value.trim() || "My segment " + (segs.length + 1);
+      segs.unshift({ id: "s" + Date.now(), name, used: "Used today", runs: 1, a }); saved = ` Saved “${name}”.`;
+    } else if (g) { g.used = "Used today"; g.runs++; segs = [g, ...segs.filter(x => x !== g)]; }
+    keep(); picked = null; $("#save-on").checked = false; $("#save-name").hidden = true; $("#save-nm").value = "";
+    renderSegs(); applyAudience(BLANK);
     close();
-    setTimeout(() => { const t = $("#toast"); $("#toastText").textContent = `Recruiting ${n} people. We'll email you as interviews come in.`; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 3200); }, 250);
+    setTimeout(() => { const t = $("#toast"); $("#toastText").textContent = `Recruiting ${n} people. We'll email you as interviews come in.${saved}`; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 3200); }, 250);
   });
   update();
 })();
