@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interviews List</title>
+<style>/* shadcn/studio — generated from tokens.json */
+:root, [data-theme="light"] {
+  --background: oklch(1 0 0); /* Page background; the ground every other surface sits on. */
+  --foreground: oklch(0.145 0 0); /* Default text and icons on `background`. */
+  --card: oklch(1 0 0); /* Card surface (Card, Alert). */
+  --card-foreground: oklch(0.145 0 0); /* Text on `card`. */
+  --popover: oklch(1 0 0); /* Floating surfaces: Select content, popovers, menus. */
+  --popover-foreground: oklch(0.145 0 0); /* Text on `popover`. */
+  --primary: oklch(0.205 0 0); /* Primary actions: default Button, default Badge, checked Checkbox/Switch, Slider range, Progress fill. */
+  --primary-foreground: oklch(0.985 0 0); /* Text and icons on `primary`. */
+  --primary-hover: var(--brand); /* Hover fill of the default (primary) Button, in both themes; follows `brand`. Text on it is `primary-hover-foreground`. */
+  --primary-hover-foreground: var(--brand-foreground); /* Text and icons on `primary-hover`; follows `brand-foreground` (11.2:1). */
+  --brand: var(--custom-lime-200); /* The brand colour (custom lime 200): brand fills, highlights, selected or featured surfaces, and the primary Button hover. For other shades, reference `custom-lime-*` directly. Text on it is `brand-foreground`. */
+  --brand-foreground: var(--custom-lime-950); /* Text and icons on `brand`: 11.2:1. Never put white text on `brand` (1.1:1). */
+  --brand-border: var(--brand); /* Brand-coloured borders and outlines; follows `brand`. A soft accent: 1.2:1 on white `background` (decorative only). On the dark `background` it reads strongly (about 16.6:1). Where a border must be seen in light mode (a selected card or input), point this at `{custom-lime-600}` (3.4:1 on white). */
+  --brand-strong: var(--custom-lime-400); /* Background only: the stronger brand fill (custom lime 400) for emphasis, active or pressed brand states and featured surfaces. Not a text colour. Put text and icons on it in `brand-strong-foreground` (7.4:1). */
+  --brand-strong-foreground: var(--custom-lime-950); /* Text and icons on `brand-strong`: 7.4:1. Never white (1.8:1). */
+  --brand-background: var(--custom-cream-50); /* Brand background surface: warm cream (#fffdf3) for brand sections and panels. Fill only; text on it uses `foreground`. In dark mode it follows `background`. */
+  --secondary: oklch(0.97 0 0); /* Secondary Button and Badge fill. */
+  --secondary-foreground: oklch(0.205 0 0); /* Text on `secondary`. */
+  --muted: oklch(0.97 0 0); /* Quiet fills: Kbd, Tabs list, Skeleton, Avatar fallback, Progress track. */
+  --muted-foreground: oklch(0.556 0 0); /* Secondary text: descriptions, placeholders, helper copy on `background`, `card` and `muted`. Reads 4.7:1 on `background`/`card` in light; on `muted` (Kbd) the source pair is 4.3:1 in light, just under 4.5:1. Kept exact. */
+  --accent: oklch(0.97 0 0); /* Hover and selected fills: ghost/outline Button hover, Select item focus, Toggle on. */
+  --accent-foreground: oklch(0.205 0 0); /* Text on `accent`. */
+  --destructive: oklch(0.577 0.245 27.325); /* Errors and destructive actions: destructive Button/Badge (white text), destructive Alert text, aria-invalid rings. Light: white on it 4.8:1. Dark: components paint it at 60% over the ground (`dark:bg-destructive/60`) so white text stays legible; solid dark `destructive` with white is only 2.9:1, avoid. */
+  --border: oklch(0.922 0 0); /* Default hairline for cards, separators and dividers (applied to every element by the base layer). */
+  --input: oklch(0.922 0 0); /* Borders of form controls: Input, Textarea, Select trigger, unchecked Switch track. */
+  --ring: oklch(0.708 0 0); /* Focus ring; used at 50% (`ring-ring/50`, 3px) on focus-visible. */
+  --chart-1: oklch(0.646 0.222 41.116); /* Chart series 1. */
+  --chart-2: oklch(0.6 0.118 184.704); /* Chart series 2. */
+  --chart-3: oklch(0.398 0.07 227.392); /* Chart series 3. */
+  --chart-4: oklch(0.828 0.189 84.429); /* Chart series 4. */
+  --chart-5: oklch(0.769 0.188 70.08); /* Chart series 5. */
+  --sidebar: var(--custom-greige-50); /* Sidebar background (Figma `sidebar` / `sidebar-dark`). */
+  --sidebar-foreground: var(--neutral-700); /* Text and icons on `sidebar` and `sidebar-accent`: 9.8:1 light, 17.2:1 dark. */
+  --sidebar-primary: var(--olive-700); /* Active/primary item in the sidebar: olive in light, near-white in dark. */
+  --sidebar-primary-foreground: oklch(0.985 0 0); /* Text on `sidebar-primary`. Light is still the old near-white (9.0:1 on olive-700), waiting for Figma `Custom Colors/Moss/25`; dark is `neutral-900` (17.2:1). */
+  --sidebar-accent: var(--custom-greige-200); /* Sidebar item hover/selected fill. */
+  --sidebar-accent-foreground: var(--neutral-900); /* Text on `sidebar-accent`: 14.7:1 light, 14.5:1 dark. */
+  --sidebar-border: var(--custom-greige-200); /* Sidebar dividers. Light `custom-greige-200` is a soft 1.15:1 hairline on `sidebar` (decorative only). Dark keeps the shadcn value until a Figma `sidebar-border-dark` is given. */
+  --sidebar-ring: oklch(0.708 0 0); /* Focus ring inside the sidebar. */
+  --shadow-color: #000000; /* Ink of every shadow token (mixed at `shadow-opacity`). */
+  --custom-cream-50: #fffdf3; /* Custom Colors / Cream 50 (Figma). Warm brand cream. Black text on it 20.9:1. Reference from semantic tokens (`{custom-cream-50}`). */
+  --custom-cream-100: #faf5df; /* Custom Colors / Cream 100 (Figma). Reference from semantic tokens (`{custom-cream-100}`). */
+  --custom-cream-200: #f3ebcb; /* Custom Colors / Cream 200 (Figma). Reference from semantic tokens (`{custom-cream-200}`). */
+  --custom-greige-25: #fcfcfb; /* Custom Colors / Greige 25 (Figma). White text on it 1.0:1, black 20.5:1. Reference from semantic tokens (`{custom-greige-25}`). */
+  --custom-greige-50: #f9f8f6; /* Custom Colors / Greige 50 (Figma). White text on it 1.1:1, black 19.8:1. Reference from semantic tokens (`{custom-greige-50}`). */
+  --custom-greige-100: #f3f1ef; /* Custom Colors / Greige 100 (Figma). White text on it 1.1:1, black 18.6:1. Reference from semantic tokens (`{custom-greige-100}`). */
+  --custom-greige-200: #ebe8e3; /* Custom Colors / Greige 200 (Figma). White text on it 1.2:1, black 17.2:1. Reference from semantic tokens (`{custom-greige-200}`). */
+  --custom-greige-300: #e7e4de; /* Custom Colors / Greige 300 (Figma). White text on it 1.3:1, black 16.5:1. Reference from semantic tokens (`{custom-greige-300}`). */
+  --custom-greige-400: #cec9c1; /* Custom Colors / Greige 400 (Figma). White text on it 1.6:1, black 12.7:1. Reference from semantic tokens (`{custom-greige-400}`). */
+  --custom-greige-500: #a59f98; /* Custom Colors / Greige 500 (Figma). White text on it 2.6:1, black 8.0:1. Reference from semantic tokens (`{custom-greige-500}`). */
+  --custom-greige-600: #7d766e; /* Custom Colors / Greige 600 (Figma). White text on it 4.5:1, black 4.7:1. Reference from semantic tokens (`{custom-greige-600}`). */
+  --custom-greige-700: #5c554d; /* Custom Colors / Greige 700 (Figma). White text on it 7.3:1, black 2.9:1. Reference from semantic tokens (`{custom-greige-700}`). */
+  --custom-greige-800: #433d37; /* Custom Colors / Greige 800 (Figma). White text on it 10.7:1, black 2.0:1. Reference from semantic tokens (`{custom-greige-800}`). */
+  --custom-greige-900: #1a1714; /* Custom Colors / Greige 900 (Figma). White text on it 17.8:1, black 1.2:1. Reference from semantic tokens (`{custom-greige-900}`). */
+  --custom-greige-950: #181410; /* Custom Colors / Greige 950 (Figma). White text on it 18.3:1, black 1.1:1. Reference from semantic tokens (`{custom-greige-950}`). */
+  --custom-lime-25: #fafff3; /* Custom Colors / Lime 25 (Figma). White text on it 1.0:1, black 20.7:1. Reference from semantic tokens (`{custom-lime-25}`). */
+  --custom-lime-50: #f4fde6; /* Custom Colors / Lime 50 (Figma). White text on it 1.0:1, black 20.0:1. Reference from semantic tokens (`{custom-lime-50}`). */
+  --custom-lime-100: #e7f9cc; /* Custom Colors / Lime 100 (Figma). White text on it 1.1:1, black 18.8:1. Reference from semantic tokens (`{custom-lime-100}`). */
+  --custom-lime-200: #d1f899; /* Custom Colors / Lime 200 (Figma). White text on it 1.2:1, black 17.6:1. Reference from semantic tokens (`{custom-lime-200}`). */
+  --custom-lime-300: #bde682; /* Custom Colors / Lime 300 (Figma). White text on it 1.4:1, black 14.8:1. Reference from semantic tokens (`{custom-lime-300}`). */
+  --custom-lime-400: #a0d05f; /* Custom Colors / Lime 400 (Figma). White text on it 1.8:1, black 11.7:1. Reference from semantic tokens (`{custom-lime-400}`). */
+  --custom-lime-500: #86b648; /* Custom Colors / Lime 500 (Figma). White text on it 2.4:1, black 8.8:1. Reference from semantic tokens (`{custom-lime-500}`). */
+  --custom-lime-600: #6e9738; /* Custom Colors / Lime 600 (Figma). White text on it 3.4:1, black 6.1:1. Reference from semantic tokens (`{custom-lime-600}`). */
+  --custom-lime-700: #58782c; /* Custom Colors / Lime 700 (Figma). White text on it 5.1:1, black 4.1:1. Reference from semantic tokens (`{custom-lime-700}`). */
+  --custom-lime-800: #455b24; /* Custom Colors / Lime 800 (Figma). White text on it 7.6:1, black 2.8:1. Reference from semantic tokens (`{custom-lime-800}`). */
+  --custom-lime-900: #364420; /* Custom Colors / Lime 900 (Figma). White text on it 10.5:1, black 2.0:1. Reference from semantic tokens (`{custom-lime-900}`). */
+  --custom-lime-950: #2a321e; /* Custom Colors / Lime 950 (Figma). White text on it 13.3:1, black 1.6:1. Reference from semantic tokens (`{custom-lime-950}`). */
+  --custom-blue-25: #fcfdfe; /* Custom Colors / Cobalt 25 (Figma colors/cobalt/25). White text on it 1.0:1, black 20.6:1. Reference from semantic tokens (`{custom-blue-25}`). */
+  --custom-blue-50: #f7f9fd; /* Custom Colors / Cobalt 50 (Figma colors/cobalt/50). White text on it 1.1:1, black 19.9:1. Reference from semantic tokens (`{custom-blue-50}`). */
+  --custom-blue-100: #ecf1fc; /* Custom Colors / Cobalt 100 (Figma colors/cobalt/100). White text on it 1.1:1, black 18.6:1. Reference from semantic tokens (`{custom-blue-100}`). */
+  --custom-blue-200: #dde7fd; /* Custom Colors / Cobalt 200 (Figma colors/cobalt/200). White text on it 1.2:1, black 16.9:1. Reference from semantic tokens (`{custom-blue-200}`). */
+  --custom-blue-300: #c3d6fd; /* Custom Colors / Cobalt 300 (Figma colors/cobalt/300). White text on it 1.5:1, black 14.4:1. Reference from semantic tokens (`{custom-blue-300}`). */
+  --custom-blue-400: #9fbdfd; /* Custom Colors / Cobalt 400 (Figma colors/cobalt/400). White text on it 1.9:1, black 11.2:1. Reference from semantic tokens (`{custom-blue-400}`). */
+  --custom-blue-500: #79a1fc; /* Custom Colors / Cobalt 500 (Figma colors/cobalt/500). White text on it 2.5:1, black 8.3:1. Reference from semantic tokens (`{custom-blue-500}`). */
+  --custom-blue-600: #4e7ff9; /* Custom Colors / Cobalt 600 (Figma colors/cobalt/600). White text on it 3.7:1, black 5.7:1. Reference from semantic tokens (`{custom-blue-600}`). */
+  --custom-blue-700: #2a5be9; /* Custom Colors / Cobalt 700 (Figma colors/cobalt/700). White text on it 5.6:1, black 3.8:1. Reference from semantic tokens (`{custom-blue-700}`). */
+  --custom-blue-800: #153dc7; /* Custom Colors / Cobalt 800 (Figma colors/cobalt/800). White text on it 8.3:1, black 2.5:1. Reference from semantic tokens (`{custom-blue-800}`). */
+  --custom-blue-900: #14338e; /* Custom Colors / Cobalt 900 (Figma colors/cobalt/900). White text on it 11.1:1, black 1.9:1. Reference from semantic tokens (`{custom-blue-900}`). */
+  --custom-blue-950: #142a62; /* Custom Colors / Cobalt 950 (Figma colors/cobalt/950). White text on it 13.7:1, black 1.5:1. Reference from semantic tokens (`{custom-blue-950}`). */
+  --custom-violet-25: #fdfcfe; /* Custom Colors / Violet 25 (Figma colors/violet/25). White text on it 1.0:1, #0a0a0a text 19.4:1. Reference from semantic tokens (`{custom-violet-25}`). */
+  --custom-violet-50: #faf8fd; /* Custom Colors / Violet 50 (Figma colors/violet/50). White text on it 1.1:1, #0a0a0a text 18.8:1. Reference from semantic tokens (`{custom-violet-50}`). */
+  --custom-violet-100: #f3eefc; /* Custom Colors / Violet 100 (Figma colors/violet/100). White text on it 1.1:1, #0a0a0a text 17.4:1. Reference from semantic tokens (`{custom-violet-100}`). */
+  --custom-violet-200: #ece1fd; /* Custom Colors / Violet 200 (Figma colors/violet/200). White text on it 1.3:1, #0a0a0a text 15.8:1. Reference from semantic tokens (`{custom-violet-200}`). */
+  --custom-violet-300: #decbfd; /* Custom Colors / Violet 300 (Figma colors/violet/300). White text on it 1.5:1, #0a0a0a text 13.3:1. Reference from semantic tokens (`{custom-violet-300}`). */
+  --custom-violet-400: #d1b2ff; /* Custom Colors / Violet 400 (Figma colors/violet/400). Base shade. White text on it 1.8:1, #0a0a0a text 10.9:1. Reference from semantic tokens (`{custom-violet-400}`). */
+  --custom-violet-500: #ba86fc; /* Custom Colors / Violet 500 (Figma colors/violet/500). White text on it 2.7:1, #0a0a0a text 7.5:1. Reference from semantic tokens (`{custom-violet-500}`). */
+  --custom-violet-600: #a555f9; /* Custom Colors / Violet 600 (Figma colors/violet/600). White text on it 4.0:1, #0a0a0a text 5.0:1. Reference from semantic tokens (`{custom-violet-600}`). */
+  --custom-violet-700: #8931da; /* Custom Colors / Violet 700 (Figma colors/violet/700). White text on it 6.0:1, #0a0a0a text 3.3:1. Reference from semantic tokens (`{custom-violet-700}`). */
+  --custom-violet-800: #66319c; /* Custom Colors / Violet 800 (Figma colors/violet/800). White text on it 8.5:1, #0a0a0a text 2.3:1. Reference from semantic tokens (`{custom-violet-800}`). */
+  --custom-violet-900: #4b2a71; /* Custom Colors / Violet 900 (Figma colors/violet/900). White text on it 11.2:1, #0a0a0a text 1.8:1. Reference from semantic tokens (`{custom-violet-900}`). */
+  --custom-violet-950: #37234f; /* Custom Colors / Violet 950 (Figma colors/violet/950). White text on it 13.9:1, #0a0a0a text 1.4:1. Reference from semantic tokens (`{custom-violet-950}`). */
+  --red-50: oklch(0.971 0.013 17.38); /* Tailwind primitive: red 50. Reference it from a semantic token (`{red-50}`) rather than using it directly in components. */
+  --red-100: oklch(0.936 0.032 17.717); /* Tailwind primitive: red 100. Reference it from a semantic token (`{red-100}`) rather than using it directly in components. */
+  --red-200: oklch(0.885 0.062 18.334); /* Tailwind primitive: red 200. Reference it from a semantic token (`{red-200}`) rather than using it directly in components. */
+  --red-300: oklch(0.808 0.114 19.571); /* Tailwind primitive: red 300. Reference it from a semantic token (`{red-300}`) rather than using it directly in components. */
+  --red-400: oklch(0.704 0.191 22.216); /* Tailwind primitive: red 400. Reference it from a semantic token (`{red-400}`) rather than using it directly in components. */
+  --red-500: oklch(0.637 0.237 25.331); /* Tailwind primitive: red 500. Reference it from a semantic token (`{red-500}`) rather than using it directly in components. */
+  --red-600: oklch(0.577 0.245 27.325); /* Tailwind primitive: red 600. Reference it from a semantic token (`{red-600}`) rather than using it directly in components. */
+  --red-700: oklch(0.505 0.213 27.518); /* Tailwind primitive: red 700. Reference it from a semantic token (`{red-700}`) rather than using it directly in components. */
+  --red-800: oklch(0.444 0.177 26.899); /* Tailwind primitive: red 800. Reference it from a semantic token (`{red-800}`) rather than using it directly in components. */
+  --red-900: oklch(0.396 0.141 25.723); /* Tailwind primitive: red 900. Reference it from a semantic token (`{red-900}`) rather than using it directly in components. */
+  --red-950: oklch(0.258 0.092 26.042); /* Tailwind primitive: red 950. Reference it from a semantic token (`{red-950}`) rather than using it directly in components. */
+  --orange-50: oklch(0.98 0.016 73.684); /* Tailwind primitive: orange 50. Reference it from a semantic token (`{orange-50}`) rather than using it directly in components. */
+  --orange-100: oklch(0.954 0.038 75.164); /* Tailwind primitive: orange 100. Reference it from a semantic token (`{orange-100}`) rather than using it directly in components. */
+  --orange-200: oklch(0.901 0.076 70.697); /* Tailwind primitive: orange 200. Reference it from a semantic token (`{orange-200}`) rather than using it directly in components. */
+  --orange-300: oklch(0.837 0.128 66.29); /* Tailwind primitive: orange 300. Reference it from a semantic token (`{orange-300}`) rather than using it directly in components. */
+  --orange-400: oklch(0.75 0.183 55.934); /* Tailwind primitive: orange 400. Reference it from a semantic token (`{orange-400}`) rather than using it directly in components. */
+  --orange-500: oklch(0.705 0.213 47.604); /* Tailwind primitive: orange 500. Reference it from a semantic token (`{orange-500}`) rather than using it directly in components. */
+  --orange-600: oklch(0.646 0.222 41.116); /* Tailwind primitive: orange 600. Reference it from a semantic token (`{orange-600}`) rather than using it directly in components. */
+  --orange-700: oklch(0.553 0.195 38.402); /* Tailwind primitive: orange 700. Reference it from a semantic token (`{orange-700}`) rather than using it directly in components. */
+  --orange-800: oklch(0.47 0.157 37.304); /* Tailwind primitive: orange 800. Reference it from a semantic token (`{orange-800}`) rather than using it directly in components. */
+  --orange-900: oklch(0.408 0.123 38.172); /* Tailwind primitive: orange 900. Reference it from a semantic token (`{orange-900}`) rather than using it directly in components. */
+  --orange-950: oklch(0.266 0.079 36.259); /* Tailwind primitive: orange 950. Reference it from a semantic token (`{orange-950}`) rather than using it directly in components. */
+  --amber-50: oklch(0.987 0.022 95.277); /* Tailwind primitive: amber 50. Reference it from a semantic token (`{amber-50}`) rather than using it directly in components. */
+  --amber-100: oklch(0.962 0.059 95.617); /* Tailwind primitive: amber 100. Reference it from a semantic token (`{amber-100}`) rather than using it directly in components. */
+  --amber-200: oklch(0.924 0.12 95.746); /* Tailwind primitive: amber 200. Reference it from a semantic token (`{amber-200}`) rather than using it directly in components. */
+  --amber-300: oklch(0.879 0.169 91.605); /* Tailwind primitive: amber 300. Reference it from a semantic token (`{amber-300}`) rather than using it directly in components. */
+  --amber-400: oklch(0.828 0.189 84.429); /* Tailwind primitive: amber 400. Reference it from a semantic token (`{amber-400}`) rather than using it directly in components. */
+  --amber-500: oklch(0.769 0.188 70.08); /* Tailwind primitive: amber 500. Reference it from a semantic token (`{amber-500}`) rather than using it directly in components. */
+  --amber-600: oklch(0.666 0.179 58.318); /* Tailwind primitive: amber 600. Reference it from a semantic token (`{amber-600}`) rather than using it directly in components. */
+  --amber-700: oklch(0.555 0.163 48.998); /* Tailwind primitive: amber 700. Reference it from a semantic token (`{amber-700}`) rather than using it directly in components. */
+  --amber-800: oklch(0.473 0.137 46.201); /* Tailwind primitive: amber 800. Reference it from a semantic token (`{amber-800}`) rather than using it directly in components. */
+  --amber-900: oklch(0.414 0.112 45.904); /* Tailwind primitive: amber 900. Reference it from a semantic token (`{amber-900}`) rather than using it directly in components. */
+  --amber-950: oklch(0.279 0.077 45.635); /* Tailwind primitive: amber 950. Reference it from a semantic token (`{amber-950}`) rather than using it directly in components. */
+  --yellow-50: oklch(0.987 0.026 102.212); /* Tailwind primitive: yellow 50. Reference it from a semantic token (`{yellow-50}`) rather than using it directly in components. */
+  --yellow-100: oklch(0.973 0.071 103.193); /* Tailwind primitive: yellow 100. Reference it from a semantic token (`{yellow-100}`) rather than using it directly in components. */
+  --yellow-200: oklch(0.945 0.129 101.54); /* Tailwind primitive: yellow 200. Reference it from a semantic token (`{yellow-200}`) rather than using it directly in components. */
+  --yellow-300: oklch(0.905 0.182 98.111); /* Tailwind primitive: yellow 300. Reference it from a semantic token (`{yellow-300}`) rather than using it directly in components. */
+  --yellow-400: oklch(0.852 0.199 91.936); /* Tailwind primitive: yellow 400. Reference it from a semantic token (`{yellow-400}`) rather than using it directly in components. */
+  --yellow-500: oklch(0.795 0.184 86.047); /* Tailwind primitive: yellow 500. Reference it from a semantic token (`{yellow-500}`) rather than using it directly in components. */
+  --yellow-600: oklch(0.681 0.162 75.834); /* Tailwind primitive: yellow 600. Reference it from a semantic token (`{yellow-600}`) rather than using it directly in components. */
+  --yellow-700: oklch(0.554 0.135 66.442); /* Tailwind primitive: yellow 700. Reference it from a semantic token (`{yellow-700}`) rather than using it directly in components. */
+  --yellow-800: oklch(0.476 0.114 61.907); /* Tailwind primitive: yellow 800. Reference it from a semantic token (`{yellow-800}`) rather than using it directly in components. */
+  --yellow-900: oklch(0.421 0.095 57.708); /* Tailwind primitive: yellow 900. Reference it from a semantic token (`{yellow-900}`) rather than using it directly in components. */
+  --yellow-950: oklch(0.286 0.066 53.813); /* Tailwind primitive: yellow 950. Reference it from a semantic token (`{yellow-950}`) rather than using it directly in components. */
+  --lime-50: oklch(0.986 0.031 120.757); /* Tailwind primitive: lime 50. Reference it from a semantic token (`{lime-50}`) rather than using it directly in components. */
+  --lime-100: oklch(0.967 0.067 122.328); /* Tailwind primitive: lime 100. Reference it from a semantic token (`{lime-100}`) rather than using it directly in components. */
+  --lime-200: oklch(0.938 0.127 124.321); /* Tailwind primitive: lime 200. Reference it from a semantic token (`{lime-200}`) rather than using it directly in components. */
+  --lime-300: oklch(0.897 0.196 126.665); /* Tailwind primitive: lime 300. Reference it from a semantic token (`{lime-300}`) rather than using it directly in components. */
+  --lime-400: oklch(0.841 0.238 128.85); /* Tailwind primitive: lime 400. Reference it from a semantic token (`{lime-400}`) rather than using it directly in components. */
+  --lime-500: oklch(0.768 0.233 130.85); /* Tailwind primitive: lime 500. Reference it from a semantic token (`{lime-500}`) rather than using it directly in components. */
+  --lime-600: oklch(0.648 0.2 131.684); /* Tailwind primitive: lime 600. Reference it from a semantic token (`{lime-600}`) rather than using it directly in components. */
+  --lime-700: oklch(0.532 0.157 131.589); /* Tailwind primitive: lime 700. Reference it from a semantic token (`{lime-700}`) rather than using it directly in components. */
+  --lime-800: oklch(0.453 0.124 130.933); /* Tailwind primitive: lime 800. Reference it from a semantic token (`{lime-800}`) rather than using it directly in components. */
+  --lime-900: oklch(0.405 0.101 131.063); /* Tailwind primitive: lime 900. Reference it from a semantic token (`{lime-900}`) rather than using it directly in components. */
+  --lime-950: oklch(0.274 0.072 132.109); /* Tailwind primitive: lime 950. Reference it from a semantic token (`{lime-950}`) rather than using it directly in components. */
+  --green-50: oklch(0.982 0.018 155.826); /* Tailwind primitive: green 50. Reference it from a semantic token (`{green-50}`) rather than using it directly in components. */
+  --green-100: oklch(0.962 0.044 156.743); /* Tailwind primitive: green 100. Reference it from a semantic token (`{green-100}`) rather than using it directly in components. */
+  --green-200: oklch(0.925 0.084 155.995); /* Tailwind primitive: green 200. Reference it from a semantic token (`{green-200}`) rather than using it directly in components. */
+  --green-300: oklch(0.871 0.15 154.449); /* Tailwind primitive: green 300. Reference it from a semantic token (`{green-300}`) rather than using it directly in components. */
+  --green-400: oklch(0.792 0.209 151.711); /* Tailwind primitive: green 400. Reference it from a semantic token (`{green-400}`) rather than using it directly in components. */
+  --green-500: oklch(0.723 0.219 149.579); /* Tailwind primitive: green 500. Reference it from a semantic token (`{green-500}`) rather than using it directly in components. */
+  --green-600: oklch(0.627 0.194 149.214); /* Tailwind primitive: green 600. Reference it from a semantic token (`{green-600}`) rather than using it directly in components. */
+  --green-700: oklch(0.527 0.154 150.069); /* Tailwind primitive: green 700. Reference it from a semantic token (`{green-700}`) rather than using it directly in components. */
+  --green-800: oklch(0.448 0.119 151.328); /* Tailwind primitive: green 800. Reference it from a semantic token (`{green-800}`) rather than using it directly in components. */
+  --green-900: oklch(0.393 0.095 152.535); /* Tailwind primitive: green 900. Reference it from a semantic token (`{green-900}`) rather than using it directly in components. */
+  --green-950: oklch(0.266 0.065 152.934); /* Tailwind primitive: green 950. Reference it from a semantic token (`{green-950}`) rather than using it directly in components. */
+  --emerald-50: oklch(0.979 0.021 166.113); /* Tailwind primitive: emerald 50. Reference it from a semantic token (`{emerald-50}`) rather than using it directly in components. */
+  --emerald-100: oklch(0.95 0.052 163.051); /* Tailwind primitive: emerald 100. Reference it from a semantic token (`{emerald-100}`) rather than using it directly in components. */
+  --emerald-200: oklch(0.905 0.093 164.15); /* Tailwind primitive: emerald 200. Reference it from a semantic token (`{emerald-200}`) rather than using it directly in components. */
+  --emerald-300: oklch(0.845 0.143 164.978); /* Tailwind primitive: emerald 300. Reference it from a semantic token (`{emerald-300}`) rather than using it directly in components. */
+  --emerald-400: oklch(0.765 0.177 163.223); /* Tailwind primitive: emerald 400. Reference it from a semantic token (`{emerald-400}`) rather than using it directly in components. */
+  --emerald-500: oklch(0.696 0.17 162.48); /* Tailwind primitive: emerald 500. Reference it from a semantic token (`{emerald-500}`) rather than using it directly in components. */
+  --emerald-600: oklch(0.596 0.145 163.225); /* Tailwind primitive: emerald 600. Reference it from a semantic token (`{emerald-600}`) rather than using it directly in components. */
+  --emerald-700: oklch(0.508 0.118 165.612); /* Tailwind primitive: emerald 700. Reference it from a semantic token (`{emerald-700}`) rather than using it directly in components. */
+  --emerald-800: oklch(0.432 0.095 166.913); /* Tailwind primitive: emerald 800. Reference it from a semantic token (`{emerald-800}`) rather than using it directly in components. */
+  --emerald-900: oklch(0.378 0.077 168.94); /* Tailwind primitive: emerald 900. Reference it from a semantic token (`{emerald-900}`) rather than using it directly in components. */
+  --emerald-950: oklch(0.262 0.051 172.552); /* Tailwind primitive: emerald 950. Reference it from a semantic token (`{emerald-950}`) rather than using it directly in components. */
+  --teal-50: oklch(0.984 0.014 180.72); /* Tailwind primitive: teal 50. Reference it from a semantic token (`{teal-50}`) rather than using it directly in components. */
+  --teal-100: oklch(0.953 0.051 180.801); /* Tailwind primitive: teal 100. Reference it from a semantic token (`{teal-100}`) rather than using it directly in components. */
+  --teal-200: oklch(0.91 0.096 180.426); /* Tailwind primitive: teal 200. Reference it from a semantic token (`{teal-200}`) rather than using it directly in components. */
+  --teal-300: oklch(0.855 0.138 181.071); /* Tailwind primitive: teal 300. Reference it from a semantic token (`{teal-300}`) rather than using it directly in components. */
+  --teal-400: oklch(0.777 0.152 181.912); /* Tailwind primitive: teal 400. Reference it from a semantic token (`{teal-400}`) rather than using it directly in components. */
+  --teal-500: oklch(0.704 0.14 182.503); /* Tailwind primitive: teal 500. Reference it from a semantic token (`{teal-500}`) rather than using it directly in components. */
+  --teal-600: oklch(0.6 0.118 184.704); /* Tailwind primitive: teal 600. Reference it from a semantic token (`{teal-600}`) rather than using it directly in components. */
+  --teal-700: oklch(0.511 0.096 186.391); /* Tailwind primitive: teal 700. Reference it from a semantic token (`{teal-700}`) rather than using it directly in components. */
+  --teal-800: oklch(0.437 0.078 188.216); /* Tailwind primitive: teal 800. Reference it from a semantic token (`{teal-800}`) rather than using it directly in components. */
+  --teal-900: oklch(0.386 0.063 188.416); /* Tailwind primitive: teal 900. Reference it from a semantic token (`{teal-900}`) rather than using it directly in components. */
+  --teal-950: oklch(0.277 0.046 192.524); /* Tailwind primitive: teal 950. Reference it from a semantic token (`{teal-950}`) rather than using it directly in components. */
+  --cyan-50: oklch(0.984 0.019 200.873); /* Tailwind primitive: cyan 50. Reference it from a semantic token (`{cyan-50}`) rather than using it directly in components. */
+  --cyan-100: oklch(0.956 0.045 203.388); /* Tailwind primitive: cyan 100. Reference it from a semantic token (`{cyan-100}`) rather than using it directly in components. */
+  --cyan-200: oklch(0.917 0.08 205.041); /* Tailwind primitive: cyan 200. Reference it from a semantic token (`{cyan-200}`) rather than using it directly in components. */
+  --cyan-300: oklch(0.865 0.127 207.078); /* Tailwind primitive: cyan 300. Reference it from a semantic token (`{cyan-300}`) rather than using it directly in components. */
+  --cyan-400: oklch(0.789 0.154 211.53); /* Tailwind primitive: cyan 400. Reference it from a semantic token (`{cyan-400}`) rather than using it directly in components. */
+  --cyan-500: oklch(0.715 0.143 215.221); /* Tailwind primitive: cyan 500. Reference it from a semantic token (`{cyan-500}`) rather than using it directly in components. */
+  --cyan-600: oklch(0.609 0.126 221.723); /* Tailwind primitive: cyan 600. Reference it from a semantic token (`{cyan-600}`) rather than using it directly in components. */
+  --cyan-700: oklch(0.52 0.105 223.128); /* Tailwind primitive: cyan 700. Reference it from a semantic token (`{cyan-700}`) rather than using it directly in components. */
+  --cyan-800: oklch(0.45 0.085 224.283); /* Tailwind primitive: cyan 800. Reference it from a semantic token (`{cyan-800}`) rather than using it directly in components. */
+  --cyan-900: oklch(0.398 0.07 227.392); /* Tailwind primitive: cyan 900. Reference it from a semantic token (`{cyan-900}`) rather than using it directly in components. */
+  --cyan-950: oklch(0.302 0.056 229.695); /* Tailwind primitive: cyan 950. Reference it from a semantic token (`{cyan-950}`) rather than using it directly in components. */
+  --sky-50: oklch(0.977 0.013 236.62); /* Tailwind primitive: sky 50. Reference it from a semantic token (`{sky-50}`) rather than using it directly in components. */
+  --sky-100: oklch(0.951 0.026 236.824); /* Tailwind primitive: sky 100. Reference it from a semantic token (`{sky-100}`) rather than using it directly in components. */
+  --sky-200: oklch(0.901 0.058 230.902); /* Tailwind primitive: sky 200. Reference it from a semantic token (`{sky-200}`) rather than using it directly in components. */
+  --sky-300: oklch(0.828 0.111 230.318); /* Tailwind primitive: sky 300. Reference it from a semantic token (`{sky-300}`) rather than using it directly in components. */
+  --sky-400: oklch(0.746 0.16 232.661); /* Tailwind primitive: sky 400. Reference it from a semantic token (`{sky-400}`) rather than using it directly in components. */
+  --sky-500: oklch(0.685 0.169 237.323); /* Tailwind primitive: sky 500. Reference it from a semantic token (`{sky-500}`) rather than using it directly in components. */
+  --sky-600: oklch(0.588 0.158 241.966); /* Tailwind primitive: sky 600. Reference it from a semantic token (`{sky-600}`) rather than using it directly in components. */
+  --sky-700: oklch(0.5 0.134 242.749); /* Tailwind primitive: sky 700. Reference it from a semantic token (`{sky-700}`) rather than using it directly in components. */
+  --sky-800: oklch(0.443 0.11 240.79); /* Tailwind primitive: sky 800. Reference it from a semantic token (`{sky-800}`) rather than using it directly in components. */
+  --sky-900: oklch(0.391 0.09 240.876); /* Tailwind primitive: sky 900. Reference it from a semantic token (`{sky-900}`) rather than using it directly in components. */
+  --sky-950: oklch(0.293 0.066 243.157); /* Tailwind primitive: sky 950. Reference it from a semantic token (`{sky-950}`) rather than using it directly in components. */
+  --blue-50: oklch(0.97 0.014 254.604); /* Tailwind primitive: blue 50. Reference it from a semantic token (`{blue-50}`) rather than using it directly in components. */
+  --blue-100: oklch(0.932 0.032 255.585); /* Tailwind primitive: blue 100. Reference it from a semantic token (`{blue-100}`) rather than using it directly in components. */
+  --blue-200: oklch(0.882 0.059 254.128); /* Tailwind primitive: blue 200. Reference it from a semantic token (`{blue-200}`) rather than using it directly in components. */
+  --blue-300: oklch(0.809 0.105 251.813); /* Tailwind primitive: blue 300. Reference it from a semantic token (`{blue-300}`) rather than using it directly in components. */
+  --blue-400: oklch(0.707 0.165 254.624); /* Tailwind primitive: blue 400. Reference it from a semantic token (`{blue-400}`) rather than using it directly in components. */
+  --blue-500: oklch(0.623 0.214 259.815); /* Tailwind primitive: blue 500. Reference it from a semantic token (`{blue-500}`) rather than using it directly in components. */
+  --blue-600: oklch(0.546 0.245 262.881); /* Tailwind primitive: blue 600. Reference it from a semantic token (`{blue-600}`) rather than using it directly in components. */
+  --blue-700: oklch(0.488 0.243 264.376); /* Tailwind primitive: blue 700. Reference it from a semantic token (`{blue-700}`) rather than using it directly in components. */
+  --blue-800: oklch(0.424 0.199 265.638); /* Tailwind primitive: blue 800. Reference it from a semantic token (`{blue-800}`) rather than using it directly in components. */
+  --blue-900: oklch(0.379 0.146 265.522); /* Tailwind primitive: blue 900. Reference it from a semantic token (`{blue-900}`) rather than using it directly in components. */
+  --blue-950: oklch(0.282 0.091 267.935); /* Tailwind primitive: blue 950. Reference it from a semantic token (`{blue-950}`) rather than using it directly in components. */
+  --indigo-50: oklch(0.962 0.018 272.314); /* Tailwind primitive: indigo 50. Reference it from a semantic token (`{indigo-50}`) rather than using it directly in components. */
+  --indigo-100: oklch(0.93 0.034 272.788); /* Tailwind primitive: indigo 100. Reference it from a semantic token (`{indigo-100}`) rather than using it directly in components. */
+  --indigo-200: oklch(0.87 0.065 274.039); /* Tailwind primitive: indigo 200. Reference it from a semantic token (`{indigo-200}`) rather than using it directly in components. */
+  --indigo-300: oklch(0.785 0.115 274.713); /* Tailwind primitive: indigo 300. Reference it from a semantic token (`{indigo-300}`) rather than using it directly in components. */
+  --indigo-400: oklch(0.673 0.182 276.935); /* Tailwind primitive: indigo 400. Reference it from a semantic token (`{indigo-400}`) rather than using it directly in components. */
+  --indigo-500: oklch(0.585 0.233 277.117); /* Tailwind primitive: indigo 500. Reference it from a semantic token (`{indigo-500}`) rather than using it directly in components. */
+  --indigo-600: oklch(0.511 0.262 276.966); /* Tailwind primitive: indigo 600. Reference it from a semantic token (`{indigo-600}`) rather than using it directly in components. */
+  --indigo-700: oklch(0.457 0.24 277.023); /* Tailwind primitive: indigo 700. Reference it from a semantic token (`{indigo-700}`) rather than using it directly in components. */
+  --indigo-800: oklch(0.398 0.195 277.366); /* Tailwind primitive: indigo 800. Reference it from a semantic token (`{indigo-800}`) rather than using it directly in components. */
+  --indigo-900: oklch(0.359 0.144 278.697); /* Tailwind primitive: indigo 900. Reference it from a semantic token (`{indigo-900}`) rather than using it directly in components. */
+  --indigo-950: oklch(0.257 0.09 281.288); /* Tailwind primitive: indigo 950. Reference it from a semantic token (`{indigo-950}`) rather than using it directly in components. */
+  --violet-50: oklch(0.969 0.016 293.756); /* Tailwind primitive: violet 50. Reference it from a semantic token (`{violet-50}`) rather than using it directly in components. */
+  --violet-100: oklch(0.943 0.029 294.588); /* Tailwind primitive: violet 100. Reference it from a semantic token (`{violet-100}`) rather than using it directly in components. */
+  --violet-200: oklch(0.894 0.057 293.283); /* Tailwind primitive: violet 200. Reference it from a semantic token (`{violet-200}`) rather than using it directly in components. */
+  --violet-300: oklch(0.811 0.111 293.571); /* Tailwind primitive: violet 300. Reference it from a semantic token (`{violet-300}`) rather than using it directly in components. */
+  --violet-400: oklch(0.702 0.183 293.541); /* Tailwind primitive: violet 400. Reference it from a semantic token (`{violet-400}`) rather than using it directly in components. */
+  --violet-500: oklch(0.606 0.25 292.717); /* Tailwind primitive: violet 500. Reference it from a semantic token (`{violet-500}`) rather than using it directly in components. */
+  --violet-600: oklch(0.541 0.281 293.009); /* Tailwind primitive: violet 600. Reference it from a semantic token (`{violet-600}`) rather than using it directly in components. */
+  --violet-700: oklch(0.491 0.27 292.581); /* Tailwind primitive: violet 700. Reference it from a semantic token (`{violet-700}`) rather than using it directly in components. */
+  --violet-800: oklch(0.432 0.232 292.759); /* Tailwind primitive: violet 800. Reference it from a semantic token (`{violet-800}`) rather than using it directly in components. */
+  --violet-900: oklch(0.38 0.189 293.745); /* Tailwind primitive: violet 900. Reference it from a semantic token (`{violet-900}`) rather than using it directly in components. */
+  --violet-950: oklch(0.283 0.141 291.089); /* Tailwind primitive: violet 950. Reference it from a semantic token (`{violet-950}`) rather than using it directly in components. */
+  --purple-50: oklch(0.977 0.014 308.299); /* Tailwind primitive: purple 50. Reference it from a semantic token (`{purple-50}`) rather than using it directly in components. */
+  --purple-100: oklch(0.946 0.033 307.174); /* Tailwind primitive: purple 100. Reference it from a semantic token (`{purple-100}`) rather than using it directly in components. */
+  --purple-200: oklch(0.902 0.063 306.703); /* Tailwind primitive: purple 200. Reference it from a semantic token (`{purple-200}`) rather than using it directly in components. */
+  --purple-300: oklch(0.827 0.119 306.383); /* Tailwind primitive: purple 300. Reference it from a semantic token (`{purple-300}`) rather than using it directly in components. */
+  --purple-400: oklch(0.714 0.203 305.504); /* Tailwind primitive: purple 400. Reference it from a semantic token (`{purple-400}`) rather than using it directly in components. */
+  --purple-500: oklch(0.627 0.265 303.9); /* Tailwind primitive: purple 500. Reference it from a semantic token (`{purple-500}`) rather than using it directly in components. */
+  --purple-600: oklch(0.558 0.288 302.321); /* Tailwind primitive: purple 600. Reference it from a semantic token (`{purple-600}`) rather than using it directly in components. */
+  --purple-700: oklch(0.496 0.265 301.924); /* Tailwind primitive: purple 700. Reference it from a semantic token (`{purple-700}`) rather than using it directly in components. */
+  --purple-800: oklch(0.438 0.218 303.724); /* Tailwind primitive: purple 800. Reference it from a semantic token (`{purple-800}`) rather than using it directly in components. */
+  --purple-900: oklch(0.381 0.176 304.987); /* Tailwind primitive: purple 900. Reference it from a semantic token (`{purple-900}`) rather than using it directly in components. */
+  --purple-950: oklch(0.291 0.149 302.717); /* Tailwind primitive: purple 950. Reference it from a semantic token (`{purple-950}`) rather than using it directly in components. */
+  --fuchsia-50: oklch(0.977 0.017 320.058); /* Tailwind primitive: fuchsia 50. Reference it from a semantic token (`{fuchsia-50}`) rather than using it directly in components. */
+  --fuchsia-100: oklch(0.952 0.037 318.852); /* Tailwind primitive: fuchsia 100. Reference it from a semantic token (`{fuchsia-100}`) rather than using it directly in components. */
+  --fuchsia-200: oklch(0.903 0.076 319.62); /* Tailwind primitive: fuchsia 200. Reference it from a semantic token (`{fuchsia-200}`) rather than using it directly in components. */
+  --fuchsia-300: oklch(0.833 0.145 321.434); /* Tailwind primitive: fuchsia 300. Reference it from a semantic token (`{fuchsia-300}`) rather than using it directly in components. */
+  --fuchsia-400: oklch(0.74 0.238 322.16); /* Tailwind primitive: fuchsia 400. Reference it from a semantic token (`{fuchsia-400}`) rather than using it directly in components. */
+  --fuchsia-500: oklch(0.667 0.295 322.15); /* Tailwind primitive: fuchsia 500. Reference it from a semantic token (`{fuchsia-500}`) rather than using it directly in components. */
+  --fuchsia-600: oklch(0.591 0.293 322.896); /* Tailwind primitive: fuchsia 600. Reference it from a semantic token (`{fuchsia-600}`) rather than using it directly in components. */
+  --fuchsia-700: oklch(0.518 0.253 323.949); /* Tailwind primitive: fuchsia 700. Reference it from a semantic token (`{fuchsia-700}`) rather than using it directly in components. */
+  --fuchsia-800: oklch(0.452 0.211 324.591); /* Tailwind primitive: fuchsia 800. Reference it from a semantic token (`{fuchsia-800}`) rather than using it directly in components. */
+  --fuchsia-900: oklch(0.401 0.17 325.612); /* Tailwind primitive: fuchsia 900. Reference it from a semantic token (`{fuchsia-900}`) rather than using it directly in components. */
+  --fuchsia-950: oklch(0.293 0.136 325.661); /* Tailwind primitive: fuchsia 950. Reference it from a semantic token (`{fuchsia-950}`) rather than using it directly in components. */
+  --pink-50: oklch(0.971 0.014 343.198); /* Tailwind primitive: pink 50. Reference it from a semantic token (`{pink-50}`) rather than using it directly in components. */
+  --pink-100: oklch(0.948 0.028 342.258); /* Tailwind primitive: pink 100. Reference it from a semantic token (`{pink-100}`) rather than using it directly in components. */
+  --pink-200: oklch(0.899 0.061 343.231); /* Tailwind primitive: pink 200. Reference it from a semantic token (`{pink-200}`) rather than using it directly in components. */
+  --pink-300: oklch(0.823 0.12 346.018); /* Tailwind primitive: pink 300. Reference it from a semantic token (`{pink-300}`) rather than using it directly in components. */
+  --pink-400: oklch(0.718 0.202 349.761); /* Tailwind primitive: pink 400. Reference it from a semantic token (`{pink-400}`) rather than using it directly in components. */
+  --pink-500: oklch(0.656 0.241 354.308); /* Tailwind primitive: pink 500. Reference it from a semantic token (`{pink-500}`) rather than using it directly in components. */
+  --pink-600: oklch(0.592 0.249 0.584); /* Tailwind primitive: pink 600. Reference it from a semantic token (`{pink-600}`) rather than using it directly in components. */
+  --pink-700: oklch(0.525 0.223 3.958); /* Tailwind primitive: pink 700. Reference it from a semantic token (`{pink-700}`) rather than using it directly in components. */
+  --pink-800: oklch(0.459 0.187 3.815); /* Tailwind primitive: pink 800. Reference it from a semantic token (`{pink-800}`) rather than using it directly in components. */
+  --pink-900: oklch(0.408 0.153 2.432); /* Tailwind primitive: pink 900. Reference it from a semantic token (`{pink-900}`) rather than using it directly in components. */
+  --pink-950: oklch(0.284 0.109 3.907); /* Tailwind primitive: pink 950. Reference it from a semantic token (`{pink-950}`) rather than using it directly in components. */
+  --rose-50: oklch(0.969 0.015 12.422); /* Tailwind primitive: rose 50. Reference it from a semantic token (`{rose-50}`) rather than using it directly in components. */
+  --rose-100: oklch(0.941 0.03 12.58); /* Tailwind primitive: rose 100. Reference it from a semantic token (`{rose-100}`) rather than using it directly in components. */
+  --rose-200: oklch(0.892 0.058 10.001); /* Tailwind primitive: rose 200. Reference it from a semantic token (`{rose-200}`) rather than using it directly in components. */
+  --rose-300: oklch(0.81 0.117 11.638); /* Tailwind primitive: rose 300. Reference it from a semantic token (`{rose-300}`) rather than using it directly in components. */
+  --rose-400: oklch(0.712 0.194 13.428); /* Tailwind primitive: rose 400. Reference it from a semantic token (`{rose-400}`) rather than using it directly in components. */
+  --rose-500: oklch(0.645 0.246 16.439); /* Tailwind primitive: rose 500. Reference it from a semantic token (`{rose-500}`) rather than using it directly in components. */
+  --rose-600: oklch(0.586 0.253 17.585); /* Tailwind primitive: rose 600. Reference it from a semantic token (`{rose-600}`) rather than using it directly in components. */
+  --rose-700: oklch(0.514 0.222 16.935); /* Tailwind primitive: rose 700. Reference it from a semantic token (`{rose-700}`) rather than using it directly in components. */
+  --rose-800: oklch(0.455 0.188 13.697); /* Tailwind primitive: rose 800. Reference it from a semantic token (`{rose-800}`) rather than using it directly in components. */
+  --rose-900: oklch(0.41 0.159 10.272); /* Tailwind primitive: rose 900. Reference it from a semantic token (`{rose-900}`) rather than using it directly in components. */
+  --rose-950: oklch(0.271 0.105 12.094); /* Tailwind primitive: rose 950. Reference it from a semantic token (`{rose-950}`) rather than using it directly in components. */
+  --slate-50: oklch(0.984 0.003 247.858); /* Tailwind primitive: slate 50. Reference it from a semantic token (`{slate-50}`) rather than using it directly in components. */
+  --slate-100: oklch(0.968 0.007 247.896); /* Tailwind primitive: slate 100. Reference it from a semantic token (`{slate-100}`) rather than using it directly in components. */
+  --slate-200: oklch(0.929 0.013 255.508); /* Tailwind primitive: slate 200. Reference it from a semantic token (`{slate-200}`) rather than using it directly in components. */
+  --slate-300: oklch(0.869 0.022 252.894); /* Tailwind primitive: slate 300. Reference it from a semantic token (`{slate-300}`) rather than using it directly in components. */
+  --slate-400: oklch(0.704 0.04 256.788); /* Tailwind primitive: slate 400. Reference it from a semantic token (`{slate-400}`) rather than using it directly in components. */
+  --slate-500: oklch(0.554 0.046 257.417); /* Tailwind primitive: slate 500. Reference it from a semantic token (`{slate-500}`) rather than using it directly in components. */
+  --slate-600: oklch(0.446 0.043 257.281); /* Tailwind primitive: slate 600. Reference it from a semantic token (`{slate-600}`) rather than using it directly in components. */
+  --slate-700: oklch(0.372 0.044 257.287); /* Tailwind primitive: slate 700. Reference it from a semantic token (`{slate-700}`) rather than using it directly in components. */
+  --slate-800: oklch(0.279 0.041 260.031); /* Tailwind primitive: slate 800. Reference it from a semantic token (`{slate-800}`) rather than using it directly in components. */
+  --slate-900: oklch(0.208 0.042 265.755); /* Tailwind primitive: slate 900. Reference it from a semantic token (`{slate-900}`) rather than using it directly in components. */
+  --slate-950: oklch(0.129 0.042 264.695); /* Tailwind primitive: slate 950. Reference it from a semantic token (`{slate-950}`) rather than using it directly in components. */
+  --gray-50: oklch(0.985 0.002 247.839); /* Tailwind primitive: gray 50. Reference it from a semantic token (`{gray-50}`) rather than using it directly in components. */
+  --gray-100: oklch(0.967 0.003 264.542); /* Tailwind primitive: gray 100. Reference it from a semantic token (`{gray-100}`) rather than using it directly in components. */
+  --gray-200: oklch(0.928 0.006 264.531); /* Tailwind primitive: gray 200. Reference it from a semantic token (`{gray-200}`) rather than using it directly in components. */
+  --gray-300: oklch(0.872 0.01 258.338); /* Tailwind primitive: gray 300. Reference it from a semantic token (`{gray-300}`) rather than using it directly in components. */
+  --gray-400: oklch(0.707 0.022 261.325); /* Tailwind primitive: gray 400. Reference it from a semantic token (`{gray-400}`) rather than using it directly in components. */
+  --gray-500: oklch(0.551 0.027 264.364); /* Tailwind primitive: gray 500. Reference it from a semantic token (`{gray-500}`) rather than using it directly in components. */
+  --gray-600: oklch(0.446 0.03 256.802); /* Tailwind primitive: gray 600. Reference it from a semantic token (`{gray-600}`) rather than using it directly in components. */
+  --gray-700: oklch(0.373 0.034 259.733); /* Tailwind primitive: gray 700. Reference it from a semantic token (`{gray-700}`) rather than using it directly in components. */
+  --gray-800: oklch(0.278 0.033 256.848); /* Tailwind primitive: gray 800. Reference it from a semantic token (`{gray-800}`) rather than using it directly in components. */
+  --gray-900: oklch(0.21 0.034 264.665); /* Tailwind primitive: gray 900. Reference it from a semantic token (`{gray-900}`) rather than using it directly in components. */
+  --gray-950: oklch(0.13 0.028 261.692); /* Tailwind primitive: gray 950. Reference it from a semantic token (`{gray-950}`) rather than using it directly in components. */
+  --zinc-50: oklch(0.985 0 0); /* Tailwind primitive: zinc 50. Reference it from a semantic token (`{zinc-50}`) rather than using it directly in components. */
+  --zinc-100: oklch(0.967 0.001 286.375); /* Tailwind primitive: zinc 100. Reference it from a semantic token (`{zinc-100}`) rather than using it directly in components. */
+  --zinc-200: oklch(0.92 0.004 286.32); /* Tailwind primitive: zinc 200. Reference it from a semantic token (`{zinc-200}`) rather than using it directly in components. */
+  --zinc-300: oklch(0.871 0.006 286.286); /* Tailwind primitive: zinc 300. Reference it from a semantic token (`{zinc-300}`) rather than using it directly in components. */
+  --zinc-400: oklch(0.705 0.015 286.067); /* Tailwind primitive: zinc 400. Reference it from a semantic token (`{zinc-400}`) rather than using it directly in components. */
+  --zinc-500: oklch(0.552 0.016 285.938); /* Tailwind primitive: zinc 500. Reference it from a semantic token (`{zinc-500}`) rather than using it directly in components. */
+  --zinc-600: oklch(0.442 0.017 285.786); /* Tailwind primitive: zinc 600. Reference it from a semantic token (`{zinc-600}`) rather than using it directly in components. */
+  --zinc-700: oklch(0.37 0.013 285.805); /* Tailwind primitive: zinc 700. Reference it from a semantic token (`{zinc-700}`) rather than using it directly in components. */
+  --zinc-800: oklch(0.274 0.006 286.033); /* Tailwind primitive: zinc 800. Reference it from a semantic token (`{zinc-800}`) rather than using it directly in components. */
+  --zinc-900: oklch(0.21 0.006 285.885); /* Tailwind primitive: zinc 900. Reference it from a semantic token (`{zinc-900}`) rather than using it directly in components. */
+  --zinc-950: oklch(0.141 0.005 285.823); /* Tailwind primitive: zinc 950. Reference it from a semantic token (`{zinc-950}`) rather than using it directly in components. */
+  --neutral-50: oklch(0.985 0 0); /* Tailwind primitive: neutral 50. Reference it from a semantic token (`{neutral-50}`) rather than using it directly in components. */
+  --neutral-100: oklch(0.97 0 0); /* Tailwind primitive: neutral 100. Reference it from a semantic token (`{neutral-100}`) rather than using it directly in components. */
+  --neutral-200: oklch(0.922 0 0); /* Tailwind primitive: neutral 200. Reference it from a semantic token (`{neutral-200}`) rather than using it directly in components. */
+  --neutral-300: oklch(0.87 0 0); /* Tailwind primitive: neutral 300. Reference it from a semantic token (`{neutral-300}`) rather than using it directly in components. */
+  --neutral-400: oklch(0.708 0 0); /* Tailwind primitive: neutral 400. Reference it from a semantic token (`{neutral-400}`) rather than using it directly in components. */
+  --neutral-500: oklch(0.556 0 0); /* Tailwind primitive: neutral 500. Reference it from a semantic token (`{neutral-500}`) rather than using it directly in components. */
+  --neutral-600: oklch(0.439 0 0); /* Tailwind primitive: neutral 600. Reference it from a semantic token (`{neutral-600}`) rather than using it directly in components. */
+  --neutral-700: oklch(0.371 0 0); /* Tailwind primitive: neutral 700. Reference it from a semantic token (`{neutral-700}`) rather than using it directly in components. */
+  --neutral-800: oklch(0.269 0 0); /* Tailwind primitive: neutral 800. Reference it from a semantic token (`{neutral-800}`) rather than using it directly in components. */
+  --neutral-900: oklch(0.205 0 0); /* Tailwind primitive: neutral 900. Reference it from a semantic token (`{neutral-900}`) rather than using it directly in components. */
+  --neutral-950: oklch(0.145 0 0); /* Tailwind primitive: neutral 950. Reference it from a semantic token (`{neutral-950}`) rather than using it directly in components. */
+  --stone-50: oklch(0.985 0.001 106.423); /* Tailwind primitive: stone 50. Reference it from a semantic token (`{stone-50}`) rather than using it directly in components. */
+  --stone-100: oklch(0.97 0.001 106.424); /* Tailwind primitive: stone 100. Reference it from a semantic token (`{stone-100}`) rather than using it directly in components. */
+  --stone-200: oklch(0.923 0.003 48.717); /* Tailwind primitive: stone 200. Reference it from a semantic token (`{stone-200}`) rather than using it directly in components. */
+  --stone-300: oklch(0.869 0.005 56.366); /* Tailwind primitive: stone 300. Reference it from a semantic token (`{stone-300}`) rather than using it directly in components. */
+  --stone-400: oklch(0.709 0.01 56.259); /* Tailwind primitive: stone 400. Reference it from a semantic token (`{stone-400}`) rather than using it directly in components. */
+  --stone-500: oklch(0.553 0.013 58.071); /* Tailwind primitive: stone 500. Reference it from a semantic token (`{stone-500}`) rather than using it directly in components. */
+  --stone-600: oklch(0.444 0.011 73.639); /* Tailwind primitive: stone 600. Reference it from a semantic token (`{stone-600}`) rather than using it directly in components. */
+  --stone-700: oklch(0.374 0.01 67.558); /* Tailwind primitive: stone 700. Reference it from a semantic token (`{stone-700}`) rather than using it directly in components. */
+  --stone-800: oklch(0.268 0.007 34.298); /* Tailwind primitive: stone 800. Reference it from a semantic token (`{stone-800}`) rather than using it directly in components. */
+  --stone-900: oklch(0.216 0.006 56.043); /* Tailwind primitive: stone 900. Reference it from a semantic token (`{stone-900}`) rather than using it directly in components. */
+  --stone-950: oklch(0.147 0.004 49.25); /* Tailwind primitive: stone 950. Reference it from a semantic token (`{stone-950}`) rather than using it directly in components. */
+  --mauve-50: oklch(0.985 0 0); /* Tailwind primitive: mauve 50. Reference it from a semantic token (`{mauve-50}`) rather than using it directly in components. */
+  --mauve-100: oklch(0.96 0.003 325.6); /* Tailwind primitive: mauve 100. Reference it from a semantic token (`{mauve-100}`) rather than using it directly in components. */
+  --mauve-200: oklch(0.922 0.005 325.62); /* Tailwind primitive: mauve 200. Reference it from a semantic token (`{mauve-200}`) rather than using it directly in components. */
+  --mauve-300: oklch(0.865 0.012 325.68); /* Tailwind primitive: mauve 300. Reference it from a semantic token (`{mauve-300}`) rather than using it directly in components. */
+  --mauve-400: oklch(0.711 0.019 323.02); /* Tailwind primitive: mauve 400. Reference it from a semantic token (`{mauve-400}`) rather than using it directly in components. */
+  --mauve-500: oklch(0.542 0.034 322.5); /* Tailwind primitive: mauve 500. Reference it from a semantic token (`{mauve-500}`) rather than using it directly in components. */
+  --mauve-600: oklch(0.435 0.029 321.78); /* Tailwind primitive: mauve 600. Reference it from a semantic token (`{mauve-600}`) rather than using it directly in components. */
+  --mauve-700: oklch(0.364 0.029 323.89); /* Tailwind primitive: mauve 700. Reference it from a semantic token (`{mauve-700}`) rather than using it directly in components. */
+  --mauve-800: oklch(0.263 0.024 320.12); /* Tailwind primitive: mauve 800. Reference it from a semantic token (`{mauve-800}`) rather than using it directly in components. */
+  --mauve-900: oklch(0.212 0.019 322.12); /* Tailwind primitive: mauve 900. Reference it from a semantic token (`{mauve-900}`) rather than using it directly in components. */
+  --mauve-950: oklch(0.145 0.008 326); /* Tailwind primitive: mauve 950. Reference it from a semantic token (`{mauve-950}`) rather than using it directly in components. */
+  --olive-50: oklch(0.988 0.003 106.5); /* Tailwind primitive: olive 50. Reference it from a semantic token (`{olive-50}`) rather than using it directly in components. */
+  --olive-100: oklch(0.966 0.005 106.5); /* Tailwind primitive: olive 100. Reference it from a semantic token (`{olive-100}`) rather than using it directly in components. */
+  --olive-200: oklch(0.93 0.007 106.5); /* Tailwind primitive: olive 200. Reference it from a semantic token (`{olive-200}`) rather than using it directly in components. */
+  --olive-300: oklch(0.88 0.011 106.6); /* Tailwind primitive: olive 300. Reference it from a semantic token (`{olive-300}`) rather than using it directly in components. */
+  --olive-400: oklch(0.737 0.021 106.9); /* Tailwind primitive: olive 400. Reference it from a semantic token (`{olive-400}`) rather than using it directly in components. */
+  --olive-500: oklch(0.58 0.031 107.3); /* Tailwind primitive: olive 500. Reference it from a semantic token (`{olive-500}`) rather than using it directly in components. */
+  --olive-600: oklch(0.466 0.025 107.3); /* Tailwind primitive: olive 600. Reference it from a semantic token (`{olive-600}`) rather than using it directly in components. */
+  --olive-700: oklch(0.394 0.023 107.4); /* Tailwind primitive: olive 700. Reference it from a semantic token (`{olive-700}`) rather than using it directly in components. */
+  --olive-800: oklch(0.286 0.016 107.4); /* Tailwind primitive: olive 800. Reference it from a semantic token (`{olive-800}`) rather than using it directly in components. */
+  --olive-900: oklch(0.228 0.013 107.4); /* Tailwind primitive: olive 900. Reference it from a semantic token (`{olive-900}`) rather than using it directly in components. */
+  --olive-950: oklch(0.153 0.006 107.1); /* Tailwind primitive: olive 950. Reference it from a semantic token (`{olive-950}`) rather than using it directly in components. */
+  --mist-50: oklch(0.987 0.002 197.1); /* Tailwind primitive: mist 50. Reference it from a semantic token (`{mist-50}`) rather than using it directly in components. */
+  --mist-100: oklch(0.963 0.002 197.1); /* Tailwind primitive: mist 100. Reference it from a semantic token (`{mist-100}`) rather than using it directly in components. */
+  --mist-200: oklch(0.925 0.005 214.3); /* Tailwind primitive: mist 200. Reference it from a semantic token (`{mist-200}`) rather than using it directly in components. */
+  --mist-300: oklch(0.872 0.007 219.6); /* Tailwind primitive: mist 300. Reference it from a semantic token (`{mist-300}`) rather than using it directly in components. */
+  --mist-400: oklch(0.723 0.014 214.4); /* Tailwind primitive: mist 400. Reference it from a semantic token (`{mist-400}`) rather than using it directly in components. */
+  --mist-500: oklch(0.56 0.021 213.5); /* Tailwind primitive: mist 500. Reference it from a semantic token (`{mist-500}`) rather than using it directly in components. */
+  --mist-600: oklch(0.45 0.017 213.2); /* Tailwind primitive: mist 600. Reference it from a semantic token (`{mist-600}`) rather than using it directly in components. */
+  --mist-700: oklch(0.378 0.015 216); /* Tailwind primitive: mist 700. Reference it from a semantic token (`{mist-700}`) rather than using it directly in components. */
+  --mist-800: oklch(0.275 0.011 216.9); /* Tailwind primitive: mist 800. Reference it from a semantic token (`{mist-800}`) rather than using it directly in components. */
+  --mist-900: oklch(0.218 0.008 223.9); /* Tailwind primitive: mist 900. Reference it from a semantic token (`{mist-900}`) rather than using it directly in components. */
+  --mist-950: oklch(0.148 0.004 228.8); /* Tailwind primitive: mist 950. Reference it from a semantic token (`{mist-950}`) rather than using it directly in components. */
+  --taupe-50: oklch(0.986 0.002 67.8); /* Tailwind primitive: taupe 50. Reference it from a semantic token (`{taupe-50}`) rather than using it directly in components. */
+  --taupe-100: oklch(0.96 0.002 17.2); /* Tailwind primitive: taupe 100. Reference it from a semantic token (`{taupe-100}`) rather than using it directly in components. */
+  --taupe-200: oklch(0.922 0.005 34.3); /* Tailwind primitive: taupe 200. Reference it from a semantic token (`{taupe-200}`) rather than using it directly in components. */
+  --taupe-300: oklch(0.868 0.007 39.5); /* Tailwind primitive: taupe 300. Reference it from a semantic token (`{taupe-300}`) rather than using it directly in components. */
+  --taupe-400: oklch(0.714 0.014 41.2); /* Tailwind primitive: taupe 400. Reference it from a semantic token (`{taupe-400}`) rather than using it directly in components. */
+  --taupe-500: oklch(0.547 0.021 43.1); /* Tailwind primitive: taupe 500. Reference it from a semantic token (`{taupe-500}`) rather than using it directly in components. */
+  --taupe-600: oklch(0.438 0.017 39.3); /* Tailwind primitive: taupe 600. Reference it from a semantic token (`{taupe-600}`) rather than using it directly in components. */
+  --taupe-700: oklch(0.367 0.016 35.7); /* Tailwind primitive: taupe 700. Reference it from a semantic token (`{taupe-700}`) rather than using it directly in components. */
+  --taupe-800: oklch(0.268 0.011 36.5); /* Tailwind primitive: taupe 800. Reference it from a semantic token (`{taupe-800}`) rather than using it directly in components. */
+  --taupe-900: oklch(0.214 0.009 43.1); /* Tailwind primitive: taupe 900. Reference it from a semantic token (`{taupe-900}`) rather than using it directly in components. */
+  --taupe-950: oklch(0.147 0.004 49.3); /* Tailwind primitive: taupe 950. Reference it from a semantic token (`{taupe-950}`) rather than using it directly in components. */
+  --black: #000; /* Tailwind primitive: pure black. */
+  --white: #fff; /* Tailwind primitive: pure white. */
+  --shadow-2xs: 0 1px 3px 0px oklch(0.3 0.0891 19.6 / 0.04); /* Faintest lift. */
+  --shadow-xs: 0 1px 3px 0px oklch(0.3 0.0891 19.6 / 0.04); /* Outline Button, Input, Textarea, Select trigger, outline Toggle. */
+  --shadow-sm: 0 1px 3px 0px oklch(0.3 0.0891 19.6 / 0.08), 0 1px 2px -1px oklch(0.3 0.0891 19.6 / 0.08); /* Card. */
+  --shadow: 0 1px 3px 0px oklch(0.3 0.0891 19.6 / 0.08), 0 1px 2px -1px oklch(0.3 0.0891 19.6 / 0.08); /* Default shadow (same as shadow-sm). */
+  --shadow-md: 0 1px 3px 0px oklch(0.3 0.0891 19.6 / 0.08), 0 2px 4px -1px oklch(0.3 0.0891 19.6 / 0.08); /* Popovers and Select content. */
+  --shadow-lg: 0 1px 3px 0px oklch(0.3 0.0891 19.6 / 0.08), 0 4px 6px -1px oklch(0.3 0.0891 19.6 / 0.08); /* Dialogs and sheets. */
+  --shadow-xl: 0 1px 3px 0px oklch(0.3 0.0891 19.6 / 0.08), 0 8px 10px -1px oklch(0.3 0.0891 19.6 / 0.08); /* Large overlays. */
+  --shadow-2xl: 0 1px 3px 0px oklch(0.3 0.0891 19.6 / 0.20); /* Strongest single-layer lift. */
+}
+[data-theme="dark"] {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --primary-hover: var(--brand);
+  --primary-hover-foreground: var(--brand-foreground);
+  --brand: var(--custom-lime-200);
+  --brand-foreground: var(--custom-lime-950);
+  --brand-border: var(--brand);
+  --brand-strong: var(--custom-lime-400);
+  --brand-strong-foreground: var(--custom-lime-950);
+  --brand-background: var(--background);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: var(--neutral-900);
+  --sidebar-foreground: var(--neutral-50);
+  --sidebar-primary: var(--neutral-50);
+  --sidebar-primary-foreground: var(--neutral-900);
+  --sidebar-accent: var(--neutral-800);
+  --sidebar-accent-foreground: var(--neutral-50);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+  --shadow-color: #000000;
+}
+:root {
+  --spacing: 0.25rem; /* Base unit of the Tailwind spacing scale (4px). */
+  --radius: 0.625rem; /* Base radius (10px); `rounded-lg`. */
+  --radius-sm: 6px; /* `rounded-sm` = radius − 4px: Kbd, Select items. */
+  --radius-md: 8px; /* `rounded-md` = radius − 2px: Button, Input, Toggle, Select trigger. */
+  --radius-lg: 10px; /* `rounded-lg` = radius: Alert, Tabs list. */
+  --radius-xl: 14px; /* `rounded-xl` = radius + 4px: Card. */
+  --letter-spacing: 0em; /* Global tracking on body. */
+  --tracking-tighter: -0.05em; /* letter-spacing − 0.05em. */
+  --tracking-tight: -0.025em; /* letter-spacing − 0.025em: Alert title, headings. */
+  --tracking-normal: 0em; /* = letter-spacing. */
+  --tracking-wide: 0.025em; /* letter-spacing + 0.025em. */
+  --tracking-wider: 0.05em; /* letter-spacing + 0.05em. */
+  --tracking-widest: 0.1em; /* letter-spacing + 0.1em. */
+  --shadow-opacity: 0.08; /* Base alpha of `shadow-color`. */
+  --shadow-blur: 3px; /* Blur of the first shadow layer. */
+  --shadow-spread: 0px; /* Spread of the first layer (second layer = spread − 1px). */
+  --shadow-offset-x: 0; /* Horizontal offset. */
+  --shadow-offset-y: 1px; /* Vertical offset of the first layer. */
+  --header-height: 64px; /* Height of the site header. */
+  --header-z-index: 30; /* Stacking level of the sticky site header. */
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-kalam: "Kalam", cursive;
+  --text-body-lg: 400 18px/28px var(--font-sans); /* Tailwind `text-lg`: large lead copy. */
+  --text-body: 400 16px/24px var(--font-sans); /* Tailwind `text-base`: Input/Textarea text on mobile. */
+  --text-body-sm: 400 14px/20px var(--font-sans); /* Tailwind `text-sm`: the workhorse UI size: Card descriptions, Alert, Select items, form text from md up. */
+  --text-label: 500 14px/20px var(--font-sans); /* `text-sm font-medium`: Button, Label, Toggle, Tabs trigger. */
+  --text-title: 600 16px/16px var(--font-sans); /* `leading-none font-semibold`: Card title. */
+  --text-caption: 500 12px/16px var(--font-sans); /* `text-xs font-medium`: Badge, Kbd. */
+  --text-code: 400 14px/20px var(--font-mono); /* Code blocks and CLI snippets. */
+  --text-handwritten: 400 16px/24px var(--font-kalam); /* Handwritten tags on component category cards (e.g. "New"). Never for UI text. */
+}
+.body-lg {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-sm {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.title {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.caption {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.code {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.handwritten {
+  font-family: var(--font-kalam);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:var(--text-body-sm);font-family:var(--font-sans);background:var(--custom-greige-100);color:var(--foreground);padding:6px;-webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+.app{display:flex;gap:6px;height:calc(100vh - 12px);min-height:760px}
+.rail{width:40px;display:flex;justify-content:center;padding-top:8px}
+.logo{width:32px;height:32px;border-radius:8px;background:var(--custom-greige-700);color:var(--primary-foreground);font-weight:600;display:grid;place-items:center}
+.side{width:220px;background:var(--custom-greige-50);border-radius:14px;padding:12px 8px}
+.side .prod{font-weight:600;padding:8px;border-bottom:1px solid var(--border);margin-bottom:12px}
+.side a{display:block;padding:8px 12px;border-radius:8px}
+.side a.on{background:var(--card)}
+.main{flex:1;min-width:0;background:var(--card);border-radius:14px;display:flex;flex-direction:column;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;height:52px;border-bottom:1px solid var(--border);padding:0 24px;color:var(--muted-foreground);flex:none}
+.top b{color:var(--foreground);font-weight:400}
+.head{padding:20px 24px 0;flex:none}
+.title{display:flex;justify-content:space-between;align-items:center}
+h1{font:600 20px/28px var(--font-sans);letter-spacing:-.01em}
+.meta{display:flex;gap:16px;align-items:center;margin-top:4px;font-size:12px;color:var(--muted-foreground)}
+.meta i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--custom-lime-500);margin-right:6px}
+.meta b{color:var(--foreground);font-weight:500}
+.tabs{display:flex;gap:24px;border-bottom:1px solid var(--border);margin-top:16px}
+.tabs span{padding:10px 0;color:var(--muted-foreground)}
+.tabs .on{color:var(--foreground);font-weight:500;border-bottom:2px solid var(--foreground)}
+.btn{border:1px solid var(--border);background:var(--background);box-shadow:var(--shadow-xs);border-radius:999px;height:32px;padding:0 16px;font:500 14px/20px var(--font-sans);display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--foreground);white-space:nowrap}
+.btn:hover{background:var(--accent)}
+.btn.primary{background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)}
+.btn.primary:hover{background:var(--primary-hover);color:var(--primary-hover-foreground)}
+.btn.ghost{border-color:transparent;box-shadow:none;background:none}
+.spark{color:var(--custom-violet-700)}
+/* split */
+.split{flex:1;display:flex;min-height:0}
+.list{width:440px;flex:none;border-right:1px solid var(--border);display:flex;flex-direction:column;min-height:0}
+.tools{padding:16px 16px 12px;display:flex;flex-direction:column;gap:12px;border-bottom:1px solid var(--border)}
+.seg{display:flex;background:var(--muted);border-radius:999px;padding:3px}
+.seg button{flex:1;border:0;background:none;font:500 14px/20px var(--font-sans);height:30px;border-radius:999px;cursor:pointer;color:var(--muted-foreground);display:flex;gap:8px;align-items:center;justify-content:center}
+.seg button.on{background:var(--background);color:var(--foreground);box-shadow:var(--shadow-sm)}
+.count{font:500 12px/16px var(--font-sans);color:var(--muted-foreground)}
+.row2{display:flex;gap:8px}
+.input{flex:1;border:1px solid var(--input);box-shadow:var(--shadow-xs);border-radius:999px;height:32px;padding:0 16px;display:flex;align-items:center;color:var(--muted-foreground)}
+.items{overflow:auto;flex:1}
+.it{display:flex;gap:12px;padding:14px 16px;border-bottom:1px solid var(--border);cursor:pointer;position:relative}
+.it:hover{background:var(--custom-greige-25)}
+.it.on{background:var(--custom-greige-50)}
+.it.on::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:2px;border-radius:2px;background:var(--foreground)}
+.av{width:36px;height:36px;border-radius:50%;background:var(--muted);display:grid;place-items:center;font:500 12px var(--font-sans);flex:none}
+.av.p{background:var(--background);border:1.5px dashed var(--custom-greige-400)}
+.it .b{flex:1;min-width:0}
+.it .l1{display:flex;justify-content:space-between;gap:8px}
+.it .n{font-weight:500}
+.it .t{font-size:12px;color:var(--muted-foreground);white-space:nowrap}
+.it .s{color:var(--muted-foreground);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it .l3{display:flex;gap:6px;align-items:center;margin-top:8px;font-size:12px;color:var(--muted-foreground)}
+.dot{width:6px;height:6px;border-radius:50%;display:inline-block}
+.badge{display:inline-flex;align-items:center;gap:6px;font:500 12px/16px var(--font-sans);padding:2px 8px;border-radius:999px;border:1px solid var(--border);color:var(--foreground);white-space:nowrap}
+.badge.sec{background:var(--secondary);border-color:transparent}
+.sep{color:var(--border)}
+/* detail */
+.detail{flex:1;overflow:auto;padding:24px 32px 32px;min-width:0}
+.dh{display:flex;gap:14px;align-items:center}
+.dh .av{width:48px;height:48px;font-size:14px}
+.dh h2{font:600 18px/26px var(--font-sans)}
+.dh .sub{font-size:12px;color:var(--muted-foreground)}
+.dh .acts{margin-left:auto;display:flex;gap:8px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);margin-top:24px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.facts div{padding:14px 20px;border-left:1px solid var(--border)}
+.facts div:first-child{padding-left:0;border-left:0}
+.facts small{display:block;font:500 12px/16px var(--font-sans);color:var(--muted-foreground)}
+.facts strong{display:block;font:600 20px/28px var(--font-sans);margin-top:2px;font-variant-numeric:tabular-nums}
+.player{display:flex;align-items:center;gap:14px;margin-top:24px;padding:12px 16px 12px 12px;border-radius:999px;background:var(--muted)}
+.pb{width:36px;height:36px;border-radius:50%;border:0;background:var(--primary);color:var(--primary-foreground);cursor:pointer;flex:none}
+.wave{flex:1;display:flex;gap:2px;align-items:center;height:28px}
+.wave i{flex:1;border-radius:2px;background:var(--custom-greige-300)}
+.wave i.done{background:var(--foreground)}
+.player .tm{font:12px var(--font-mono);color:var(--muted-foreground)}
+h3{font:600 14px/20px var(--font-sans);margin-top:32px}
+.sum{margin-top:8px;line-height:22px;max-width:680px}
+.quotes{margin-top:12px;display:flex;flex-direction:column;gap:12px;max-width:680px}
+.q{display:flex;gap:12px}
+.q .ts{font:12px/22px var(--font-mono);color:var(--muted-foreground);flex:none;width:40px}
+.q p{line-height:22px;border-left:2px solid var(--custom-lime-300);padding-left:12px}
+.themes{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.note{margin-top:16px;padding:12px 14px;border-radius:10px;border:1px dashed var(--custom-greige-300);color:var(--muted-foreground);font-size:13px;max-width:680px}
+.note b{color:var(--foreground);font-weight:500}
+.body{flex:1;overflow:auto;padding:20px 24px 24px}
+.body .tools{display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:12px;padding:0;border:0}
+.body .seg{display:inline-flex}.body .seg button{flex:none;padding:0 14px}
+.body .row2 .input{width:240px;flex:none}
+.tbl{margin-top:16px;border:1px solid var(--border);border-radius:14px;overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font:500 12px/16px var(--font-sans);color:var(--muted-foreground);padding:10px 12px;border-bottom:1px solid var(--border);background:var(--custom-greige-25);white-space:nowrap}
+td{padding:12px;border-bottom:1px solid var(--border);vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:var(--custom-greige-25)}
+tr.sim td{background:var(--custom-greige-25)}
+.who{display:flex;gap:10px;align-items:center;white-space:nowrap}
+.who .av{width:32px;height:32px}
+.sub2{font-size:12px;color:var(--muted-foreground)}
+.summ{max-width:210px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted-foreground)}
+.pc{width:36px;padding:0}
+.play{width:28px;height:28px;border-radius:50%;border:0;background:var(--primary);color:var(--primary-foreground);font-size:10px;cursor:pointer;opacity:0;transition:opacity .15s}
+tr:hover .play{opacity:1}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.act{color:var(--foreground);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border);padding-bottom:16px;margin-bottom:20px}
+.kpis div{padding:0 24px;border-left:1px solid var(--border)}.kpis div:first-child{padding-left:0;border-left:0}
+.kpis small{display:block;font:500 12px/16px var(--font-sans);color:var(--muted-foreground)}
+.kpis strong{display:block;font:600 24px/32px var(--font-sans);margin-top:4px;font-variant-numeric:tabular-nums}
+.btn.icon{width:32px;padding:0;justify-content:center;font-size:16px}
+.more{position:relative}
+.menu{display:none;position:absolute;right:0;top:38px;min-width:180px;background:var(--popover);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-md,0 4px 12px rgba(0,0,0,.08));padding:4px;z-index:5}
+.more.open .menu{display:block}
+.menu a{display:block;padding:6px 8px;border-radius:var(--radius-sm);cursor:pointer}
+.menu a:hover{background:var(--accent)}
+.menu hr{border:0;border-top:1px solid var(--border);margin:4px -4px}
+.menu .danger{color:var(--destructive)}
+.tbar{display:flex;gap:8px;align-items:center;padding:12px;border-bottom:1px solid var(--border)}
+.srch{width:260px;height:32px;border:1px solid var(--input);border-radius:var(--radius-md);box-shadow:var(--shadow-xs);display:flex;align-items:center;padding:0 10px;color:var(--muted-foreground)}
+.tb{height:32px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--background);box-shadow:var(--shadow-xs);padding:0 12px;font:500 14px var(--font-sans);display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.tb.dashed{border-style:dashed;box-shadow:none}
+th{background:var(--background)!important;font:500 14px/20px var(--font-sans)!important;color:var(--foreground)!important}
+.cb{width:40px}.box{display:inline-block;width:16px;height:16px;border:1px solid var(--input);border-radius:4px;vertical-align:middle}
+.mo{width:40px;text-align:center;color:var(--muted-foreground)}
+.pager{display:flex;justify-content:flex-end;gap:4px;padding:10px 12px;border-top:1px solid var(--border)}
+.pg{min-width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;padding:0 10px;border-radius:var(--radius-md);font-weight:500;cursor:pointer}
+.pg.cur{border:1px solid var(--border);box-shadow:var(--shadow-xs)}
+.simintro{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px;padding:12px 12px 12px 16px;border:1px solid var(--border);border-radius:var(--radius-lg)}
+.simintro/* reference-style table */
+.ftabs{display:flex!important;background:none!important;padding:0!important;border-radius:0!important;gap:28px;border-bottom:1px solid var(--border);margin-bottom:16px}
+.ftabs button{flex:none!important;height:40px!important;border-radius:0!important;padding:0 2px!important;box-shadow:none!important;background:none!important;color:var(--muted-foreground);border-bottom:2px solid transparent!important;margin-bottom:-1px}
+.ftabs button.on{color:var(--foreground);border-bottom-color:var(--foreground)!important}
+.tbl thead th{background:var(--custom-greige-50)!important;border-bottom:0!important;padding:12px!important;font-weight:500!important}
+.tbl thead th:first-child{border-radius:10px 0 0 10px;padding-left:16px!important}
+.tbl thead th:last-child{border-radius:0 10px 10px 0}
+.tbl td{padding:16px 12px;border-bottom:1px solid var(--custom-greige-100)}
+.tbl td:first-child{padding-left:16px}
+.so{color:var(--custom-greige-400);font-size:11px;margin-left:4px}
+.box{cursor:pointer;background:var(--background)}
+tr.sel td{background:var(--custom-greige-50)!important}
+tr.sel .box,.box.on{background:var(--foreground);border-color:var(--foreground);position:relative}
+tr.sel .box::after,.box.on::after{content:"✓";color:#fff;font-size:11px;position:absolute;inset:0;display:grid;place-items:center}
+.badge.st{border:0;padding:2px 10px}
+.st.ok{background:var(--custom-lime-100);color:var(--custom-lime-900)}
+.st.dr{background:#fdecec;color:#b42318}
+.st .dot{display:none}
+.showing{color:var(--muted-foreground)}.showing b{color:var(--foreground);font-weight:500}
+.pager{align-items:center}
+.pg{border:1px solid var(--border)}.pg.cur{background:var(--foreground);color:var(--background);border-color:var(--foreground)}
+.bulk{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;background:var(--background);border:1px solid var(--border);border-radius:999px;padding:6px 6px 6px 18px;box-shadow:0 8px 24px rgba(0,0,0,.10)}
+.bulk/* ── minimal pass ── */
+body{background:#F7F6F3;color:#2F3437}
+.side{background:transparent}
+.main{border:1px solid #EAEAEA;box-shadow:none}
+h1{font-size:24px;line-height:32px;letter-spacing:-.02em}
+.btn,.tb{border-radius:6px!important;box-shadow:none!important;border-color:#EAEAEA!important;transition:background .15s,transform .1s}
+.btn:active,.tb:active{transform:scale(.98)}
+.btn.icon{width:32px}
+.srch{border-radius:6px;box-shadow:none;border-color:#EAEAEA;gap:8px;color:#787774}
+.tb.dashed{border-style:dashed!important;color:#787774}
+.kpis{border-bottom:0;padding:8px 0 28px;margin-bottom:8px}
+.kpis div{border-left-color:#EAEAEA}
+.kpis small{font:500 11px/16px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:#787774}
+.kpis strong{font-size:28px;line-height:36px;letter-spacing:-.02em;margin-top:6px;color:#111}
+.ftabs{gap:24px;border-bottom-color:#EAEAEA}
+.ftabs button{height:36px!important;font-size:13px!important}
+.ftabs .count{font:12px var(--font-mono);color:#A3A29E}
+.tbl thead th{background:transparent!important;border-bottom:1px solid #EAEAEA!important;border-radius:0!important;font:500 11px/16px var(--font-mono)!important;letter-spacing:.06em;text-transform:uppercase;color:#787774!important;padding:10px 12px!important}
+.tbl thead th:first-child{padding-left:0!important}
+.tbl td{border-bottom:1px solid #F0EFEC;padding:14px 12px}
+.tbl td:first-child{padding-left:0}
+tr.sim td{background:transparent}
+tbody tr{transition:background .15s}
+tbody tr:hover td{background:#FBFBFA}
+.so{display:inline-flex;vertical-align:-2px;opacity:.5}
+.summ{color:#787774;max-width:190px}
+.num{color:#2F3437}
+.sub2{color:#9B9A97}
+.av{background:#F1F0EC;color:#2F3437;font-size:11px}
+.av.p{border-color:#C9C7C1}
+.badge.st{font:500 10.5px/16px var(--font-sans);letter-spacing:.05em;text-transform:uppercase;padding:2px 9px 2px 8px;gap:6px;border-radius:999px}
+.badge.st i{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.7}
+.st.ok{background:#EDF3EC;color:#346538}
+.st.dr{background:#FDEBEC;color:#9F2F2D}
+.badge.sec{background:#F1F0EC;border:0}
+.mo{color:#A3A29E}.mo svg{vertical-align:middle;cursor:pointer}
+.play{display:inline-grid;place-items:center;background:#111}
+.pg{border-color:#EAEAEA;border-radius:6px;font-weight:500;color:#2F3437}
+.pg.cur{background:#111;border-color:#111;color:#fff}
+.showing{font-size:13px}
+.box{border-color:#D6D4CE;border-radius:4px}
+.menu{border-color:#EAEAEA;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.04)}
+.bulk{border-radius:10px;border-color:#EAEAEA;box-shadow:0 4px 20px rgba(0,0,0,.05);padding:6px 6px 6px 16px}
+.bulk .x{display:grid;place-items:center}
+.simintro{background:#FBFBFA!important;border:1px solid #EAEAEA!important;border-radius:8px}
+@keyframes rin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#rows tr{animation:rin .5s cubic-bezier(.16,1,.3,1) both}
+#rows tr:nth-child(2){animation-delay:40ms}#rows tr:nth-child(3){animation-delay:80ms}#rows tr:nth-child(4){animation-delay:120ms}#rows tr:nth-child(5){animation-delay:160ms}#rows tr:nth-child(6){animation-delay:200ms}#rows tr:nth-child(7){animation-delay:240ms}
+@media (prefers-reduced-motion:reduce){#rows tr{animation:none}}
+/* follow Figma table */
+.tseg{display:inline-flex;height:32px;padding:2px;gap:2px;background:var(--muted);border-radius:8px}
+.tseg button{border:0;background:none;border-radius:6px;padding:0 10px;font:500 13px/20px var(--font-sans);color:var(--muted-foreground);display:flex;align-items:center;gap:6px;cursor:pointer}
+.tseg button.on{background:var(--background);color:var(--foreground);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.tseg .count{font:12px var(--font-sans);color:#A3A29E}
+.tbl thead th{font:500 14px/20px var(--font-sans)!important;letter-spacing:0;text-transform:none;color:var(--foreground)!important}
+.so{opacity:.6}
+.badge.st{font:500 12px/16px var(--font-sans);letter-spacing:0;text-transform:none;background:var(--background)!important;color:var(--foreground)!important;border:1px solid var(--border)!important;padding:2px 8px}
+.badge.st i{opacity:1;width:6px;height:6px}
+.st.ok i{background:var(--custom-lime-500)}
+.st.dr{color:var(--muted-foreground)!important}.st.dr i{background:#f2a7a7}
+.pg{border-color:transparent}
+.pg.cur{background:var(--background);color:var(--foreground);border-color:var(--border)}
+.kpis{border-bottom:1px solid #EAEAEA;margin-bottom:20px}
+.kpis small{font:400 13px/20px var(--font-sans)!important;letter-spacing:0!important;text-transform:none!important}
+.kpis{border-bottom:0!important}.kpis div{border-left:0!important;padding-left:0!important}
+.kpis{display:flex!important;gap:56px;padding:4px 0 20px!important;margin-bottom:4px!important}.kpis strong{margin-top:2px!important}
+.tbar{border-top:0!important;border-bottom:1px solid #EAEAEA!important;padding:0 0 16px!important;margin-bottom:0!important;justify-content:space-between}
+.tright{display:flex;gap:8px;align-items:center}
+.tright .srch{width:220px}
+.tb.ic{width:32px;padding:0;justify-content:center}
+/* polish */
+.tbl table{table-layout:auto}
+.tbl td.sm{width:100%;max-width:0}
+.summ{max-width:none!important;width:100%}
+.who .av{position:relative}
+.who .play{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;opacity:0}
+tr:hover .who .play{opacity:1}
+tr:hover .who .ini{opacity:0}
+.act{color:var(--muted-foreground)!important;text-decoration:none!important}
+.act:hover{color:var(--foreground)!important}
+.meta{gap:8px!important}
+.kpis strong{font-size:24px!important;line-height:32px!important}
+.kpis{gap:48px!important}
+.pg.dis{color:#B5B3AE;cursor:default}
+.tbl td,.tbl th{white-space:nowrap}
+.tbl td:last-child,.tbl th:last-child{padding-right:0;text-align:right}
+th .so{vertical-align:-1px}
+.badge.st{min-width:0}
+.btn,.tb,.srch,.tseg,.tseg button,.pg,.bulk{border-radius:999px!important}
+.btn,.tb{padding:0 16px}.btn.icon,.tb.ic{padding:0}
+.srch{padding:0 14px}
+/* play button */
+.who .av{overflow:visible}
+.who .play{display:grid;place-items:center;background:var(--custom-lime-200,#d1f899);color:var(--custom-greige-950,#1a1714);border:0;opacity:0;transform:scale(.85);transition:opacity .15s,transform .2s cubic-bezier(.16,1,.3,1),background .15s;padding:0}
+.who .play .ip{margin:0}
+.who .play .ipa,.who .play .ring{display:none}
+tr:hover .who .play,.who .play:focus-visible,.who .play.on{opacity:1;transform:scale(1)}
+.who .play:hover{background:#c4ef84}
+.who .play:active{transform:scale(.92)}
+.who .play:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+tr:hover .who .ini,tr:has(.play.on) .who .ini,tr:has(.play:focus-visible) .who .ini{opacity:0}
+.who .play.on .ip{display:none}.who .play.on .ipa{display:block}
+.who .play.on .ring{display:block;position:absolute;inset:-3px;width:calc(100% + 6px);height:calc(100% + 6px);transform:rotate(-90deg)}
+.ring circle{fill:none;stroke:var(--custom-lime-500,#8ac43f);stroke-width:2;stroke-dasharray:104;stroke-dashoffset:104;animation:prog 12s linear forwards}
+@keyframes prog{to{stroke-dashoffset:0}}
+tr:has(.play.on) td{background:#FBFBFA}
+@media (prefers-reduced-motion:reduce){.ring circle{animation:none;stroke-dashoffset:70}}
+.who .play{position:absolute;top:50%!important;left:50%!important;inset:auto;width:32px!important;height:32px!important;margin:-16px 0 0 -16px!important}
+.who .play svg{display:block}
+.hidden{display:none}
+.bulk .del{color:var(--destructive)}
+.bulk .x{border:0;background:none;width:32px;height:32px;cursor:pointer;color:var(--muted-foreground)}
+/* ── minimal pass ── */
+@keyframes rin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#rows tr{animation:none}}
+@keyframes prog{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.ring circle{animation:none;stroke-dashoffset:70}}
+.tbl{border:0!important;border-radius:0!important;overflow:visible!important;margin-top:0!important}
+.tbl th:first-child,.tbl td:first-child{padding-left:0}
+.tbl thead th{border-bottom:1px solid var(--border)}
+.pager{border-top:0!important;padding:12px 0 0!important}
+.simintro{border:0!important;background:var(--muted);}
+/* reference-style table */
+@keyframes rin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#rows tr{animation:none}}
+@keyframes prog{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.ring circle{animation:none;stroke-dashoffset:70}}
+@keyframes rin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#rows tr{animation:none}}
+@keyframes prog{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.ring circle{animation:none;stroke-dashoffset:70}}
+.tbl thead th{padding-top:12px!important;padding-bottom:12px!important}
+#rows td:first-child{border-radius:10px 0 0 10px;padding-left:12px!important}
+#rows td:last-child{border-radius:0 10px 10px 0;padding-right:12px!important}
+.tbl thead th:first-child{padding-left:12px!important}.tbl thead th:last-child{padding-right:12px!important}
+#rows tr:hover td,#rows tr.sel td,#rows tr:has(.play.on) td{background:var(--custom-greige-25)!important}
+.tbl table{border-collapse:separate;border-spacing:0}
+#rows tr:is(:hover,.sel,:has(.play.on)) td,#rows tr:has(+ tr:is(:hover,.sel,:has(.play.on))) td{border-bottom-color:transparent!important}
+.tbl thead:has(+ #rows tr:first-child:is(:hover,.sel,:has(.play.on))) th{border-bottom-color:transparent!important}
+</style></head><body>
+<div class="app">
+ <div class="rail"><div class="logo">F</div></div>
+ <div class="side"><div class="prod">Product Name</div><a>Overview</a><a>Performance</a><a>Action Items</a><a>Segments</a><a class="on">Research</a><a>Chat History</a></div>
+ <div class="main">
+  <div class="top"><div>Products › Robot Vacuum Cleaner › <b>Narwal</b></div><span class="badge">✦ Credits 28</span></div>
+  <div class="head">
+   <div class="title"><div><h1>Study Name</h1>
+    <div class="meta"><span><i></i>Live</span><span class="sep">·</span><a class="act">Stop interviews</a></div></div>
+    <div style="display:flex;gap:8px"><button class="btn">Share & embed</button><div class="more"><button class="btn icon" aria-label="More actions" onclick="this.parentNode.classList.toggle('open')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button><div class="menu"><a>Export interviews</a><a>Duplicate study</a><a>Study settings</a><hr><a class="danger">Delete study</a></div></div></div></div>
+   <div class="tabs"><span class="on">Interviews</span><span>Performance</span><span>Action Items</span><span>Clips</span><span>Analytics Chat</span></div>
+  </div>
+  <div class="body">
+   <div class="kpis"><div><small>Interviews</small><strong>78</strong></div><div><small>Completion rate</small><strong>82%</strong></div><div><small>Avg. length</small><strong>05:12</strong></div><div><small>Avg. rating</small><strong>4.1</strong></div></div>
+      <div class="simintro hidden" id="simintro"><div><b>Test interviews with AI personas</b><div class="sub2">Check your guide before real participants see it. These never count toward your results.</div></div><button class="btn"><span class="spark">✦</span>Run test interview</button></div>
+   <div class="tbl">
+    <div class="tbar"><div class="tseg"><button class="on" data-f="all">All <span class="count">84</span></button><button data-f="real">Participants <span class="count">78</span></button><button data-f="sim"><span class="spark">✦</span> Simulations <span class="count">6</span></button></div><div class="tright"><div class="srch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> Search</div><button class="tb"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg> Filter</button><button class="tb ic" title="Columns" aria-label="Columns"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg></button></div></div>
+    <table><thead><tr><th class="cb"><span class="box"></span></th><th>Participant <span class="so"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></svg></span></th><th>Summary</th><th>Date <span class="so"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></svg></span></th><th>Length <span class="so"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></svg></span></th><th>Status <span class="so"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></svg></span></th><th>Rating <span class="so"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></svg></span></th><th>Source <span class="so"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></svg></span></th><th class="mo"></th></tr></thead><tbody id="rows"></tbody></table>
+    <div class="pager"><span class="showing" id="showing"></span><span style="flex:1"></span><span class="pg dis">Previous</span><span class="pg cur">1</span><span class="pg">2</span><span class="pg">3</span><span class="pg">…</span><span class="pg">Next</span></div>
+   </div>
+  </div>
+ </div>
+</div>
+<div class="bulk hidden" id="bulk"><span><b id="bn">0</b> selected</span><button class="btn">Export</button><button class="btn">Add to clip</button><button class="btn del">Delete</button><button class="x" onclick="clearSel()" aria-label="Clear selection"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<script>
+const D=[
+{i:"AM",n:"Alex Morgan",sub:"alex.morgan@example.com · Armenia · Hosted link",t:"3:04 PM",len:"04:26",st:["Completed","--custom-lime-500"],r:"4.5",s:"Loves the mopping, but the app setup took three tries.",sum:"Alex has used the vacuum for two months. The cleaning quality exceeded expectations, especially on tiles. Setup was the main pain point: the app failed to find the device twice before connecting.",q:[["01:12","Honestly the mop is the reason I'd recommend it."],["02:40","I almost returned it on day one because the app couldn't find it."]],th:["Setup friction","Mopping quality","Would recommend"]},
+{i:"ED",n:"Emma Davis",sim:1,sub:"Persona · Busy parent · Brief, impatient",t:"2:10 PM",len:"04:02",st:["Completed","--custom-lime-500"],r:"4.2",s:"Skipped question 4; wanted shorter answers overall.",sum:"A test run with an impatient, time-poor persona. The interviewer kept pace, but question 4 (about maintenance habits) was skipped after the persona gave a one-word answer and no follow-up was asked.",q:[["00:48","Just tell me if it works with pet hair."],["03:10","Can we wrap this up?"]],th:["Q4 skipped","Short answers"],note:"<b>Guide issue:</b> question 4 has no fallback follow-up for one-word answers."},
+{i:"TB",n:"Taylor Brooks",sub:"taylor.b@example.com · USA · Widget",t:"2:51 PM",len:"06:02",st:["Completed","--custom-lime-500"],r:"4.0",s:"Battery life is the deal-breaker for a large home.",sum:"Taylor lives in a 3-floor house. The robot can't finish one floor on a charge, which forces manual restarts. Otherwise happy with suction and noise level.",q:[["02:05","It dies halfway through the living room."],["04:30","Noise is fine, I run it during calls."]],th:["Battery life","Large homes"]},
+{i:"LH",n:"Leo Hart",sim:1,sub:"Persona · Tech enthusiast · Detailed, off-topic",t:"1:58 PM",len:"07:15",st:["Completed","--custom-lime-500"],r:"4.8",s:"Drifted into smart-home talk; interviewer didn't steer back.",sum:"A test run with a talkative, technical persona. Coverage was complete, but the conversation drifted into smart-home integrations for two minutes and the interviewer didn't redirect.",q:[["03:22","Does it expose a local API? Because Home Assistant…"]],th:["Off-topic drift","Full coverage"],note:"<b>Guide issue:</b> add a redirect instruction when answers leave the study topic."},
+{i:"CR",n:"Casey Rivera",sub:"casey.r@example.com · Spain · Hosted link",t:"2:30 PM",len:"01:12",st:["Stopped","--custom-greige-400"],r:"—",s:"Left after the intro question.",sum:"Casey left after the first question. No usable answers.",q:[],th:["Drop-off"]},
+{i:"CB",n:"Claire Bernard",sim:1,sub:"Persona · Churned customer · Frustrated, specific",t:"1:45 PM",len:"06:10",st:["Completed","--custom-lime-500"],r:"2.4",s:"Handled frustration well; got concrete churn reasons.",sum:"A test run with a frustrated former customer. The interviewer stayed neutral and got three concrete churn reasons. No guide issues found.",q:[["02:14","The brush jammed every week and support never answered."]],th:["Churn reasons","No issues"]},
+{i:"RK",n:"Riley Kim",sub:"riley.kim@example.com · Korea · Email",t:"1:15 PM",len:"05:40",st:["Completed","--custom-lime-500"],r:"3.8",s:"Wants better obstacle detection around cables.",sum:"Riley's main complaint is the robot getting stuck on charging cables. Likes scheduling and the map view.",q:[["01:50","It eats my phone charger at least once a week."]],th:["Obstacle detection","Map view"]}];
+let f="all";function togglePlay(b){const on=!b.classList.contains("on");document.querySelectorAll(".play.on").forEach(x=>x.classList.remove("on"));b.classList.toggle("on",on)}const S=new Set();function clearSel(){S.clear();render()}const rows=document.getElementById("rows");
+const src=d=>d.sim?'<span class="badge sec"><span class="spark">✦</span>Simulated</span>':d.sub.split(" · ").pop();
+function render(){rows.innerHTML=D.filter(d=>f==="all"||(f==="sim")===!!d.sim).map(d=>{const st=d.st[0]==="Stopped"?["Dropped","--custom-red-300,#f2a7a7",1]:d.st;return `<tr class="${d.sim?"sim":""}${S.has(d.n)?" sel":""}" data-n="${d.n}"><td class="cb"><span class="box"></span></td><td><div class="who"><div class="av${d.sim?" p":""}"><span class="ini">${d.i}</span><button class="play" aria-label="Play interview" title="Play ${d.len}" onclick="togglePlay(this)"><svg class="ip" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 5.6v12.8a1 1 0 0 0 1.52.85l10.1-6.4a1 1 0 0 0 0-1.7l-10.1-6.4a1 1 0 0 0-1.52.85z"/></svg><svg class="ipa" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg><svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16.5"/></svg></button></div><div>${d.n}<div class="sub2">${d.sim?d.sub.split(" · ")[1]:d.sub.split(" · ")[0]}</div></div></div></td><td class="sm"><div class="summ" title="${d.s}">${d.s}</div></td><td class="num">${d.t}<div class="sub2">Dec 3, 2026</div></td><td class="num">${d.len}</td><td><span class="badge st ${st[2]?"dr":"ok"}"><i></i>${st[0]}</span></td><td class="num">${d.r}</td><td>${src(d)}</td><td class="mo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></td></tr>`}).join("");
+document.querySelectorAll(".tseg button").forEach(b=>b.classList.toggle("on",b.dataset.f===f));document.getElementById("simintro").classList.toggle("hidden",f!=="sim");rows.querySelectorAll(".box").forEach(b=>b.onclick=()=>{const n=b.closest("tr").dataset.n;S.has(n)?S.delete(n):S.add(n);render()});const c=rows.children.length;document.getElementById("showing").innerHTML=`Showing <b>1–${c}</b> of <b>${f==="sim"?6:f==="real"?78:84}</b> entries`;document.getElementById("bn").textContent=S.size;document.getElementById("bulk").classList.toggle("hidden",!S.size);}
+document.querySelectorAll(".tseg button").forEach(b=>b.onclick=()=>{f=b.dataset.f;render()});render();
+</script></body></html>
