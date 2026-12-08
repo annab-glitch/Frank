@@ -502,6 +502,56 @@ button{font-family:inherit}
 /* Label */
 .ps-field>.lab,.ps-field>.lab label{font:500 14px/20px var(--sans)}
 @media (max-width:767px){.ps-text,.ps-area,.pin-in,.pop .ps-srch{font-size:16px;line-height:24px}}
+
+/* "Start from" select (frank-design-system Select: trigger like Input, pill on this surface;
+   menu = popover, radius-md, items radius-sm, check on the selected one) */
+.sf{margin-top:0}
+.sf-wrap{position:relative;max-width:440px}
+.sf-trig{width:100%;height:36px;display:flex;align-items:center;gap:8px;padding:0 12px 0 8px;border:1px solid var(--input);border-radius:9999px;background:transparent;box-shadow:var(--ds-shadow-xs);color:var(--foreground);font:400 14px/20px var(--sans);text-align:left;cursor:pointer;transition:border-color .15s ease,box-shadow .15s ease}
+.sf-trig:focus-visible,.sf-trig[aria-expanded="true"]{outline:0;border-color:var(--ring);box-shadow:var(--ds-shadow-xs),0 0 0 3px var(--input-ring)}
+.sf-trig .sf-val{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.sf-ic{width:20px;height:20px;flex:none;border-radius:9999px;display:grid;place-items:center;background:var(--hair);color:var(--foreground)}
+.sf-ic svg{width:12px;height:12px}
+.sf-trig .sf-ic{background:var(--lime);color:var(--lime-ink)}
+.sf-meta{flex:none;font-size:13px;color:var(--muted-foreground);font-variant-numeric:tabular-nums}
+.sf-chev{width:16px;height:16px;flex:none;color:var(--muted-foreground);transition:transform .2s var(--ease-out)}
+.sf-trig[aria-expanded="true"] .sf-chev{transform:rotate(180deg)}
+.sf-menu{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:6;max-height:300px;overflow:auto;padding:4px;border:1px solid var(--hair-2);border-radius:var(--radius-md);background:var(--background);box-shadow:0 4px 6px -1px rgb(0 0 0 / .1),0 2px 4px -2px rgb(0 0 0 / .1)}
+.sf-menu[hidden]{display:none}
+.sf-opt{width:100%;min-height:32px;display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;text-align:left;font:400 14px/20px var(--sans);color:var(--foreground);outline:0}
+.sf-opt:hover,.sf-opt:focus-visible{background:var(--accent)}
+.sf-opt .sf-name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sf-tick{width:16px;height:16px;flex:none;visibility:hidden}
+.sf-opt[aria-selected="true"] .sf-tick{visibility:visible}
+.sf-sep{height:1px;margin:4px -4px;background:var(--hair-2)}
+.sf-grp{padding:6px 8px 4px;font-size:12px;line-height:16px;color:var(--muted-foreground)}
+/* a saved segment is shown on its own, read-only */
+#tab-saved .sr:not(.on){display:none}
+#tab-saved .sr-pick .rd{display:none}
+#tab-saved .sr-pick{grid-template-columns:minmax(0,1fr);cursor:default}
+#tab-new,#tab-saved{margin-top:12px}
+
+/* Saved segment card: one neutral card, status inside it, criteria as tags, Duplicate and edit in its footer */
+.sv{border-radius:12px;background:var(--background);border:1px solid var(--hair-2);box-shadow:var(--ds-shadow-xs);overflow:hidden}
+.sv-h{display:flex;align-items:center;gap:8px;padding:14px 16px 0}
+.sv-name{font-weight:500;font-size:15px;line-height:22px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sv-new{flex:none;height:20px;padding:0 8px;border-radius:9999px;display:inline-flex;align-items:center;background:var(--lime);color:var(--lime-ink);font-size:12px;line-height:16px;font-weight:500}
+.sv-desc{margin:6px 16px 0;color:var(--ink-2);font-size:13px;line-height:18px}
+.sv-tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 16px 0;padding:0;list-style:none}
+.sv-tags li{height:24px;display:inline-flex;align-items:center;padding:0 10px;border-radius:9999px;background:var(--hair);color:var(--ink-2);font-size:12px;line-height:16px;font-weight:500}
+.sv-f{display:flex;align-items:center;gap:12px;margin-top:14px;padding:10px 12px 10px 16px;border-top:1px solid var(--hair);background:var(--subtle)}
+.sv-st{flex:1;min-width:0;display:flex;align-items:flex-start;gap:8px;margin:0;font-size:13px;line-height:18px;color:var(--muted-foreground)}
+.sv-st b{font-weight:500;color:var(--foreground)}
+.sv-ok{width:18px;height:18px;flex:none;border-radius:9999px;display:grid;place-items:center;background:var(--lime);color:var(--lime-ink)}
+.sv-ok svg{width:12px;height:12px}
+.sv-spin{width:16px;height:16px;flex:none;margin:1px;border-radius:9999px;border:2px solid var(--hair-2);border-top-color:var(--foreground)}
+@media (prefers-reduced-motion:no-preference){.sv-spin{animation:sv-spin .8s linear infinite}}
+@keyframes sv-spin{to{transform:rotate(360deg)}}
+.sv-dup{flex:none;height:32px;display:inline-flex;align-items:center;gap:6px;padding:0 12px;border-radius:9999px;background:var(--background);border:1px solid var(--hair-2);box-shadow:var(--ds-shadow-xs);font:500 13px/18px var(--sans);color:var(--foreground);cursor:pointer;transition:background-color .2s ease}
+.sv-dup:hover{background:var(--accent)}
+.sv-dup svg{width:14px;height:14px}
+@media (max-width:560px){.sv-f{flex-wrap:wrap}.sv-dup{width:100%;justify-content:center}}
+#made{display:none}
 </style>
 </head>
 <body>
@@ -524,12 +574,17 @@ button{font-family:inherit}
         <section class="ps-sec ps-aud" aria-labelledby="s-aud">
           <div class="aud-head">
             <h3 id="s-aud"><svg class="h-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/><path d="M15 11a4 4 0 0 0 0-8"/><path d="M2 20c0-3.3 3.1-6 7-6s7 2.7 7 6"/><path d="M18 14c2.4.5 4 2.9 4 6"/></svg><span id="aud-title">Who you want to talk to</span></h3>
-            <button type="button" class="aud-link" id="t-saved" aria-controls="tab-saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></svg>Use a saved segment <span class="n" id="seg-n">4</span></button>
-            <button type="button" class="aud-link" id="t-new" aria-controls="tab-new" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Create a new one instead</button>
+          </div>
+          <div class="ps-field sf">
+            <div class="lab"><span id="sf-lab">Start from</span></div>
+            <div class="sf-wrap">
+              <button type="button" class="sf-trig" id="sf" aria-haspopup="listbox" aria-expanded="false" aria-controls="sf-menu" aria-labelledby="sf-lab sf-val"><span class="sf-ic" id="sf-ic" aria-hidden="true"></span><span class="sf-val" id="sf-val">New segment</span><span class="sf-meta" id="sf-meta"></span><svg class="sf-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+              <div class="sf-menu" id="sf-menu" role="listbox" aria-labelledby="sf-lab" hidden></div>
+            </div>
           </div>
 
         <!-- New segment: only who they are. Nothing is counted yet. -->
-        <div class="ps-tab ps-panel" id="tab-new" role="region" aria-labelledby="t-new">
+        <div class="ps-tab ps-panel" id="tab-new" role="region" aria-labelledby="s-aud">
           <section class="ps-grp" aria-labelledby="s-who">
             <h3 id="s-who"><svg class="h-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/><path d="M15 11a4 4 0 0 0 0-8"/><path d="M2 20c0-3.3 3.1-6 7-6s7 2.7 7 6"/><path d="M18 14c2.4.5 4 2.9 4 6"/></svg><span>Who you want to talk to</span></h3>
 
@@ -570,17 +625,6 @@ button{font-family:inherit}
               </div>
             </div>
 
-            <div class="ps-field">
-              <div class="lab"><span>More about them</span><small>Optional</small></div>
-              <div class="af" id="af"></div>
-              <div class="add-wrap">
-                <button type="button" class="add-btn" id="add-btn" aria-haspopup="true" aria-expanded="false" aria-controls="pop"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 3.5v9M3.5 8h9"/></svg>Add a detail</button>
-                <div class="pop" id="pop">
-                  <label class="ps-srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="pop-q" type="search" placeholder="Job, industry, apps…" aria-label="Search details"></label>
-                  <div class="ps-list" id="pop-list"></div>
-                </div>
-              </div>
-            </div>
 
             <div class="ps-field">
               <div class="lab"><label for="seg-name">Segment name</label></div>
@@ -594,10 +638,10 @@ button{font-family:inherit}
         </div>
 
         <!-- Saved segments: pick one as it is -->
-        <div class="ps-tab ps-panel" id="tab-saved" role="region" aria-labelledby="t-saved" hidden>
+        <div class="ps-tab ps-panel" id="tab-saved" role="region" aria-labelledby="s-aud" hidden>
           <section class="ps-grp" aria-labelledby="s-seg">
             <h3 id="s-seg"><svg class="h-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></svg><span>Your segments</span></h3>
-            <p class="made" id="made" role="status" hidden></p>
+            <p class="made" id="made" hidden></p>
             <div class="sl" id="segs" role="radiogroup" aria-labelledby="s-seg"></div>
           </section>
         </div>
@@ -720,52 +764,93 @@ button{font-family:inherit}
   $$("#gender [role=radio]").forEach(b => b.addEventListener("click", () => { $$("#gender [role=radio]").forEach(x => x.setAttribute("aria-checked", x === b)); update(); }));
   $("#age-lo").addEventListener("input", update); $("#age-hi").addEventListener("input", update);
 
-  /* add a detail */
-  const pop = $("#pop"), addBtn = $("#add-btn");
-  function renderPop() {
-    const q = $("#pop-q").value.trim().toLowerCase(); let h = "", g = "";
-    FILTERS.filter(f => !added.has(f.id) && (!q || (f.t + " " + f.c.map(c => c[0]).join(" ")).toLowerCase().includes(q))).forEach(f => { if (f.g !== g) { g = f.g; h += `<div class="grp">${g}</div>`; } h += `<button type="button" class="ps-it" data-id="${f.id}">${f.t}<small>${f.c.length} options</small></button>`; });
-    $("#pop-list").innerHTML = h || `<div class="none">Nothing found. The full product has hundreds more.</div>`;
-    $$("#pop-list .ps-it").forEach(b => b.addEventListener("click", () => { addFilter(b.dataset.id); closePop(); }));
-  }
-  function closePop() { pop.classList.remove("open"); addBtn.setAttribute("aria-expanded", "false"); $("#pop-q").value = ""; }
-  addBtn.addEventListener("click", () => { if (pop.classList.contains("open")) return closePop(); renderPop(); pop.classList.add("open"); addBtn.setAttribute("aria-expanded", "true"); setTimeout(() => $("#pop-q").focus(), 30); });
-  $("#pop-q").addEventListener("input", renderPop);
-  dlg.addEventListener("pointerdown", e => { if (pop.classList.contains("open") && !e.target.closest(".add-wrap")) closePop(); });
-  function addFilter(id, picks = [], quiet = false) {
-    const f = F[id]; added.set(id, new Set(picks));
-    const card = document.createElement("div"); card.className = "af-card";
-    card.innerHTML = `<div class="af-h">${f.t}<span class="ps-q">Pick one or more</span><button type="button" class="af-rm" aria-label="Remove ${f.t}"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 4L4 12M4 4l8 8"/></svg></button></div><div class="ps-row">${f.c.map(c => `<button type="button" class="chip" aria-pressed="${picks.includes(c[0])}" data-l="${esc(c[0])}">${tick}${esc(c[0])}</button>`).join("")}</div>`;
-    $$(".chip", card).forEach(b => b.addEventListener("click", () => { const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", on); const s = added.get(id); on ? s.add(b.dataset.l) : s.delete(b.dataset.l); update(); }));
-    $(".af-rm", card).addEventListener("click", () => { added.delete(id); card.remove(); addBtn.focus(); update(); });
-    $("#af").append(card);
-    if (quiet) return;
-    if (!reduce) card.animate([{ opacity: 0, transform: "translateY(-4px)" }, { opacity: 1, transform: "none" }], { duration: 200, easing: "cubic-bezier(.23,1,.32,1)" });
-    $(".chip", card).focus(); update();
-  }
   function resetBuilder() {
     $$("#cty .chip[data-v]").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === "US"));
     $("#age-lo").value = 18; $("#age-hi").value = 65; $("#aud-desc").value = "";
     $$("#gender [role=radio]").forEach(b => b.setAttribute("aria-checked", b.dataset.v === "any"));
-    added.clear(); $("#af").innerHTML = ""; $("#seg-name").value = "";
+    added.clear(); $("#seg-name").value = "";
   }
 
   /* ---------- tabs ---------- */
   function setTab(t, focus) {
     tab = t;
-    [["new", "#t-new", "#tab-new"], ["saved", "#t-saved", "#tab-saved"]].forEach(([k, b, p]) => { $(b).hidden = k === t; $(p).hidden = k !== t; });
+    [["new", "#tab-new"], ["saved", "#tab-saved"]].forEach(([k, p]) => { $(p).hidden = k !== t; });
     if (t === "new") $("#made").hidden = true;
-    $("#aud-title").textContent = t === "new" ? "Who you want to talk to" : "Your saved segments";
-    if (focus) $(t === "new" ? "#t-saved" : "#t-new").focus({ preventScroll: true });
+    renderSF();
     $(".ps-form").scrollTop = 0; update();
   }
-  $("#t-new").addEventListener("click", () => setTab("new", true));
-  $("#t-saved").addEventListener("click", () => setTab("saved", true));
+  /* "Start from": New segment, or one saved segment (shown read-only) */
+  const sf = $("#sf"), sfMenu = $("#sf-menu");
+  const IC_NEW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>';
+  const IC_SAVED = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></svg>';
+  const IC_TICK = '<svg class="sf-tick" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';
+  const cur = () => tab === "new" ? "new" : picked;
+  const ppl = g => g.count == null ? "Counting…" : fmt(g.count) + " people";
+  function renderSF() {
+    const g = segs.find(x => x.id === picked);
+    const isNew = tab === "new" || !g;
+    $("#sf-ic").innerHTML = isNew ? IC_NEW : IC_SAVED;
+    $("#sf-val").textContent = isNew ? "New segment" : g.name;
+    $("#sf-meta").textContent = isNew ? "" : ppl(g);
+    const opt = (v, ic, name, meta) => `<button type="button" role="option" class="sf-opt" data-v="${v}" aria-selected="${cur() === v}" tabindex="-1"><span class="sf-ic" aria-hidden="true">${ic}</span><span class="sf-name">${esc(name)}</span>${meta ? `<span class="sf-meta">${meta}</span>` : ""}${IC_TICK}</button>`;
+    sfMenu.innerHTML = opt("new", IC_NEW, "New segment", "")
+      + (segs.length ? `<div class="sf-sep" role="separator"></div><div class="sf-grp" role="presentation">Saved segments</div>` + segs.map(x => opt(x.id, IC_SAVED, x.name, ppl(x))).join("") : "");
+    $$(".sf-opt", sfMenu).forEach(b => b.addEventListener("click", () => choose(b.dataset.v)));
+  }
+  function choose(v) {
+    closeSF(true);
+    if (v === "new") { picked = null; renderSegs(); setTab("new"); }
+    else { if (v !== justMade) justMade = null; picked = v; renderSegs(); setTab("saved"); }
+  }
+  function openSF() {
+    renderSF(); sfMenu.hidden = false; sf.setAttribute("aria-expanded", "true");
+    (sfMenu.querySelector('[aria-selected="true"]') || sfMenu.querySelector(".sf-opt")).focus();
+  }
+  function closeSF(focus) { if (sfMenu.hidden) return; sfMenu.hidden = true; sf.setAttribute("aria-expanded", "false"); if (focus) sf.focus(); }
+  sf.addEventListener("click", () => sfMenu.hidden ? openSF() : closeSF());
+  sf.addEventListener("keydown", e => { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); openSF(); } });
+  sfMenu.addEventListener("keydown", e => {
+    const o = $$(".sf-opt", sfMenu), i = o.indexOf(document.activeElement);
+    if (e.key === "ArrowDown") { e.preventDefault(); o[Math.min(o.length - 1, i + 1)].focus(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); o[Math.max(0, i - 1)].focus(); }
+    else if (e.key === "Home") { e.preventDefault(); o[0].focus(); }
+    else if (e.key === "End") { e.preventDefault(); o[o.length - 1].focus(); }
+    else if (e.key === "Tab") closeSF();
+  });
+  dlg.addEventListener("pointerdown", e => { if (!sfMenu.hidden && !e.target.closest(".sf-wrap")) closeSF(); });
 
+  /* The chosen saved segment, shown read-only: one card, its status inside it (no separate notice). */
+  let justMade = null;
+  const IC_SPIN = '<span class="sv-spin" aria-hidden="true"></span>';
+  const IC_OK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';
+  const IC_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>';
   function renderSegs() {
-    $("#seg-n").textContent = segs.length;
-    $("#segs").innerHTML = segs.map(g => `<div class="sr${picked === g.id ? " on" : ""}" data-id="${g.id}"><button type="button" class="sr-pick" role="radio" aria-checked="${picked === g.id}"><span class="rd" aria-hidden="true"></span><b>${esc(g.name)}</b><span class="s">${esc(short(g.a))}</span><span class="m">${g.count == null ? `<span class="wait">Counting people…</span>` : `${fmt(g.count)} people · ${g.checked}`}</span></button></div>`).join("");
-    $$("#segs .sr-pick").forEach(b => b.addEventListener("click", () => { picked = b.parentNode.dataset.id; renderSegs(); update(); }));
+    renderSF();
+    const g = segs.find(x => x.id === picked);
+    if (!g) { $("#segs").innerHTML = ""; return; }
+    const counting = g.count == null;
+    const status = counting
+      ? `${IC_SPIN}<span><b>Counting people…</b> It takes about a minute. You can close this and come back.</span>`
+      : `<span class="sv-ok">${IC_OK}</span><span><b>${g.count ? fmt(g.count) : "Fewer than 5"} people match</b> · ${esc(g.checked || "Counted")}</span>`;
+    $("#segs").innerHTML = `<article class="sv${counting ? " is-wait" : ""}" aria-label="${esc(g.name)}">
+      <header class="sv-h"><b class="sv-name">${esc(g.name)}</b>${justMade === g.id ? `<span class="sv-new">Just saved</span>` : ""}</header>
+      ${g.a.desc ? `<p class="sv-desc">${esc(g.a.desc)}</p>` : ""}
+      <ul class="sv-tags">${whoList(g.a).map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+      <footer class="sv-f"><p class="sv-st" role="status">${status}</p><button type="button" class="sv-dup" id="sv-dup">${IC_COPY}Duplicate and edit</button></footer>
+    </article>`;
+    $("#sv-dup").addEventListener("click", () => duplicate(g));
+  }
+  /* edit a copy; the saved segment never changes */
+  function duplicate(g) {
+    const a = g.a;
+    $$("#cty .chip[data-v]").forEach(b => b.setAttribute("aria-pressed", a.cty.includes(b.dataset.v)));
+    $("#age-lo").value = a.lo; $("#age-hi").value = a.hi;
+    $$("#gender [role=radio]").forEach(b => b.setAttribute("aria-checked", b.dataset.v === a.g));
+    $("#aud-desc").value = a.desc || "";
+    added.clear(); Object.entries(a.f || {}).forEach(([id, v]) => added.set(id, new Set(v)));
+    $("#seg-name").value = (g.name + " copy").slice(0, 40);
+    picked = null; justMade = null; renderSegs(); setTab("new");
+    $("#aud-desc").focus();
   }
 
   /* ---------- summary: people, credits, who ---------- */
@@ -825,9 +910,9 @@ button{font-family:inherit}
     const a = audience();
     const name = $("#seg-name").value.trim() || (a.cty.length === 1 ? (NAMES[a.cty[0]] || a.cty[0]) + " segment" : "New segment");
     const seg = { id: "s" + Date.now(), name, checked: "", count: null, a };
-    segs.unshift(seg); keep(); picked = seg.id; renderSegs(); resetBuilder();
+    segs.unshift(seg); keep(); picked = seg.id; justMade = seg.id; renderSegs(); resetBuilder();
     setTab("saved");
-    const m = $("#made"); m.innerHTML = `<b>${esc(name)}</b> is saved. We're counting the people in it now; you can wait here or come back later.`; m.hidden = false;
+
     countLater(seg);
   }
   $("#mk").addEventListener("click", createSegment);
@@ -852,10 +937,10 @@ button{font-family:inherit}
     requestAnimationFrame(() => requestAnimationFrame(() => dlg.classList.add("in")));
   }
   function close() {
-    if (!dlg.open) return; dlg.classList.remove("in"); closePop();
+    if (!dlg.open) return; dlg.classList.remove("in");
     setTimeout(() => { dlg.close(); document.documentElement.style.overflow = "";  opener?.focus?.(); }, reduce ? 150 : innerWidth <= 760 ? 340 : 200);
   }
-  dlg.addEventListener("cancel", e => { e.preventDefault(); pop.classList.contains("open") ? closePop() : close(); });
+  dlg.addEventListener("cancel", e => { e.preventDefault(); if (!sfMenu.hidden) closeSF(true); else close(); });
   dlg.addEventListener("click", e => { if (e.target === dlg) close(); });
   $$("[data-close]", dlg).forEach(b => b.addEventListener("click", close));
   $$('a[href="#find-people"]').forEach(a => a.addEventListener("click", e => { e.preventDefault(); history.replaceState(null, "", "#find-people"); open(a); }));
