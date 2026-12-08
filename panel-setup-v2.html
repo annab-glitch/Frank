@@ -633,6 +633,35 @@ button{font-family:inherit}
 /* 4. naming + creating: divider above; Create segment stays the white outlined pill */
 .ps-save{margin-top:28px;padding-top:24px;border-top:1px solid var(--hair)}
 
+
+/* v2: no saved segments (no "Start from"), no segment name; Find people counts, then Start recruiting */
+.ps-field.sf{display:none}
+.ps-form:has(#tab-new:not([hidden])) .ps-aud{padding-top:24px}
+#tab-new{margin-top:0}
+.sv-new{display:none}
+
+/* v2: "Where they live" dropdown with search (DS Select trigger + popover; checkbox rows) */
+.cs{position:relative}
+.cs-trig{width:100%;height:36px;display:flex;align-items:center;gap:8px;padding:0 12px 0 14px;border:1px solid var(--input);border-radius:9999px;background:transparent;box-shadow:var(--ds-shadow-xs);color:var(--foreground);font:400 14px/20px var(--sans);text-align:left;cursor:pointer;transition:border-color .15s ease,box-shadow .15s ease}
+.cs-trig:focus-visible,.cs-trig[aria-expanded="true"]{outline:0;border-color:var(--ring);box-shadow:var(--ds-shadow-xs),0 0 0 3px var(--input-ring)}
+.cs-ic{width:16px;height:16px;flex:none;color:var(--muted-foreground)}
+.cs-val{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs-chev{width:16px;height:16px;flex:none;color:var(--muted-foreground);transition:transform .2s var(--ease-out)}
+.cs-trig[aria-expanded="true"] .cs-chev{transform:rotate(180deg)}
+.cs-menu{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:6;padding:4px;border:1px solid var(--hair-2);border-radius:var(--radius-md);background:var(--background);box-shadow:0 4px 6px -1px rgb(0 0 0 / .1),0 2px 4px -2px rgb(0 0 0 / .1)}
+.cs-menu[hidden]{display:none}
+.cs-search{display:flex;align-items:center;gap:8px;height:36px;padding:0 10px;margin-bottom:4px;border-bottom:1px solid var(--hair)}
+.cs-search svg{width:16px;height:16px;flex:none;color:var(--muted-foreground)}
+.cs-search input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;font:400 14px/20px var(--sans);color:var(--foreground)}
+.cs-search input::placeholder{color:var(--muted-foreground)}
+.cs-list{max-height:240px;overflow:auto;overscroll-behavior:contain}
+.cs-opt{width:100%;min-height:32px;display:flex;align-items:center;gap:8px;padding:6px 8px;border:0;border-radius:6px;background:transparent;text-align:left;font:400 14px/20px var(--sans);color:var(--foreground);cursor:pointer;outline:0}
+.cs-opt:hover,.cs-opt:focus-visible{background:var(--accent)}
+.cs-box{width:16px;height:16px;flex:none;border-radius:4px;border:1px solid #d4d4d4;background:var(--background);display:grid;place-items:center;color:transparent;transition:background-color .15s ease,border-color .15s ease}
+.cs-box svg{width:12px;height:12px}
+.cs-opt[aria-selected="true"] .cs-box{background:var(--foreground);border-color:var(--foreground);color:#fff}
+.cs-none{margin:0;padding:10px 8px;font-size:13px;line-height:18px;color:var(--muted-foreground)}
+@media (max-width:767px){.cs-trig,.cs-search input{font-size:16px}}
 </style>
 </head>
 <body>
@@ -676,8 +705,15 @@ button{font-family:inherit}
             </div>
 
             <div class="ps-field">
-              <div class="lab"><span>Where they live</span></div>
-              <div class="ps-row" id="cty">
+              <div class="lab"><span id="cs-lab">Where they live</span></div>
+              <div class="cs" id="cs">
+                <button type="button" class="cs-trig" id="cs-trig" aria-haspopup="listbox" aria-expanded="false" aria-controls="cs-menu" aria-labelledby="cs-lab cs-val"><svg class="cs-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg><span class="cs-val" id="cs-val">United States</span><svg class="cs-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+                <div class="cs-menu" id="cs-menu" hidden>
+                  <label class="cs-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="cs-q" type="search" placeholder="Search countries" aria-label="Search countries" autocomplete="off"></label>
+                  <div class="cs-list" id="cs-list" role="listbox" aria-multiselectable="true" aria-labelledby="cs-lab"></div>
+                </div>
+              </div>
+              <div class="ps-row" id="cty" hidden>
                 <button type="button" class="chip" aria-pressed="true" data-v="US"><svg class="tick" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg>United States</button>
                 <button type="button" class="chip" aria-pressed="false" data-v="UK"><svg class="tick" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg>United Kingdom</button>
                 <button type="button" class="chip" aria-pressed="false" data-v="CA"><svg class="tick" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg>Canada</button>
@@ -688,33 +724,12 @@ button{font-family:inherit}
               </div>
             </div>
 
-            <div class="ps-field ps-pair">
-              <div>
-                <div class="lab"><label for="age-lo">Age</label></div>
-                <div class="ps-row">
-                  <span class="pin-in"><input id="age-lo" type="number" inputmode="numeric" min="18" max="100" value="18" aria-label="Youngest age"></span>
-                  <span class="dash">to</span>
-                  <span class="pin-in"><input id="age-hi" type="number" inputmode="numeric" min="18" max="100" value="65" aria-label="Oldest age"></span>
-                </div>
-              </div>
-              <div>
-                <div class="lab"><span id="g-lab">Gender</span></div>
-                <div class="ps-seg" role="radiogroup" aria-labelledby="g-lab" id="gender">
-                  <button type="button" role="radio" aria-checked="true" data-v="any">Any</button>
-                  <button type="button" role="radio" aria-checked="false" data-v="women">Women</button>
-                  <button type="button" role="radio" aria-checked="false" data-v="men">Men</button>
-                </div>
-              </div>
+            <div hidden>
+              <input id="age-lo" type="number" value="18"><input id="age-hi" type="number" value="100">
+              <div id="gender"><button type="button" role="radio" aria-checked="true" data-v="any">Any</button><button type="button" role="radio" aria-checked="false" data-v="women">Women</button><button type="button" role="radio" aria-checked="false" data-v="men">Men</button></div>
             </div>
 
-
-            <div class="ps-field ps-save">
-              <div class="lab"><label for="seg-name">Segment name</label></div>
-              <div class="mk-row">
-                <input class="ps-text" id="seg-name" type="text" maxlength="40" autocomplete="off" placeholder="e.g. US product managers">
-                <button type="button" class="mk" id="mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Create segment</button>
-              </div>
-            </div>
+            <input type="hidden" id="seg-name" value="">
           </section>
         </div>
 
@@ -822,7 +837,7 @@ button{font-family:inherit}
     return { desc: $("#aud-desc").value.trim(), cty: $$("#cty .chip[data-v][aria-pressed=true]").map(b => b.dataset.v), lo, hi, g: $("#gender [aria-checked=true]").dataset.v, f };
   }
   function whoList(a) {
-    const w = [a.cty.length ? "Living in " + a.cty.map(c => NAMES[c] || c).join(", ") : "Living anywhere", a.lo <= 18 && a.hi >= 100 ? "Any age" : `Aged ${a.lo} to ${a.hi}`, { any: "Any gender", women: "Women", men: "Men" }[a.g]];
+    const w = [a.cty.length ? "Living in " + a.cty.map(c => NAMES[c] || c).join(", ") : "Living anywhere"];
     Object.entries(a.f).forEach(([id, v]) => w.push(F[id].t + ": " + v.join(", ")));
     return w;
   }
@@ -845,11 +860,49 @@ button{font-family:inherit}
   $$("#gender [role=radio]").forEach(b => b.addEventListener("click", () => { $$("#gender [role=radio]").forEach(x => x.setAttribute("aria-checked", x === b)); update(); }));
   $("#age-lo").addEventListener("input", update); $("#age-hi").addEventListener("input", update);
 
+  /* "Where they live": dropdown with search, several countries allowed */
+  const COUNTRIES = [["US", "United States"], ["UK", "United Kingdom"], ["CA", "Canada"], ["AU", "Australia"], ["Ireland"], ["New Zealand"], ["South Africa"],
+    ["Germany"], ["France"], ["Spain"], ["Italy"], ["Netherlands"], ["Belgium"], ["Portugal"], ["Poland"], ["Austria"], ["Switzerland"], ["Sweden"], ["Norway"],
+    ["Denmark"], ["Finland"], ["Greece"], ["Czech Republic"], ["Hungary"], ["Estonia"], ["Latvia"], ["Lithuania"], ["Slovenia"], ["Iceland"], ["Mexico"], ["Chile"],
+    ["Israel"], ["Japan"], ["South Korea"]].map(([v, n]) => ({ v, n: n || v }));
+  const csTrig = $("#cs-trig"), csMenu = $("#cs-menu"), csQ = $("#cs-q");
+  const picked_ = () => $$("#cty .chip[data-v][aria-pressed=true]").map(b => b.dataset.v);
+  const cname = v => (COUNTRIES.find(c => c.v === v) || { n: v }).n;
+  function renderCS() {
+    const on = picked_();
+    $("#cs-val").textContent = !on.length ? "Anywhere" : on.length <= 2 ? on.map(cname).join(", ") : `${on.slice(0, 2).map(cname).join(", ")} +${on.length - 2}`;
+    if (csMenu.hidden) return;
+    const q = csQ.value.trim().toLowerCase();
+    const list = COUNTRIES.filter(c => !q || c.n.toLowerCase().includes(q));
+    $("#cs-list").innerHTML = list.length ? list.map(c => `<button type="button" role="option" class="cs-opt" data-v="${c.v}" aria-selected="${on.includes(c.v)}" tabindex="-1"><span class="cs-box" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span>${esc(c.n)}</span></button>`).join("")
+      : `<p class="cs-none">No country matches “${esc(csQ.value.trim())}”.</p>`;
+    $$(".cs-opt", csMenu).forEach(b => b.addEventListener("click", () => toggleCountry(b.dataset.v)));
+  }
+  function toggleCountry(v) {
+    const had = $$("#cty .chip[data-v]").some(x => x.dataset.v === v);
+    const b = countryChip(v); b.setAttribute("aria-pressed", had ? b.getAttribute("aria-pressed") !== "true" : true);
+    const keepQ = csQ.value; renderCS(); csQ.value = keepQ;
+    $(`.cs-opt[data-v="${CSS.escape(v)}"]`, csMenu)?.focus(); update();
+  }
+  function openCS() { csMenu.hidden = false; csTrig.setAttribute("aria-expanded", "true"); csQ.value = ""; renderCS(); csQ.focus(); }
+  function closeCS(focus) { if (csMenu.hidden) return; csMenu.hidden = true; csTrig.setAttribute("aria-expanded", "false"); if (focus) csTrig.focus(); }
+  csTrig.addEventListener("click", () => csMenu.hidden ? openCS() : closeCS());
+  csTrig.addEventListener("keydown", e => { if (e.key === "ArrowDown") { e.preventDefault(); openCS(); } });
+  csQ.addEventListener("input", renderCS);
+  csQ.addEventListener("keydown", e => { if (e.key === "ArrowDown") { e.preventDefault(); $(".cs-opt", csMenu)?.focus(); } if (e.key === "Enter") { e.preventDefault(); const f = $(".cs-opt", csMenu); if (f) toggleCountry(f.dataset.v); } });
+  csMenu.addEventListener("keydown", e => {
+    const o = $$(".cs-opt", csMenu), i = o.indexOf(document.activeElement);
+    if (e.key === "ArrowDown" && i > -1) { e.preventDefault(); o[Math.min(o.length - 1, i + 1)].focus(); }
+    else if (e.key === "ArrowUp" && i > -1) { e.preventDefault(); i === 0 ? csQ.focus() : o[i - 1].focus(); }
+    else if (e.key === "Tab") closeCS();
+  });
+  dlg.addEventListener("pointerdown", e => { if (!csMenu.hidden && !e.target.closest(".cs")) closeCS(); });
+
   function resetBuilder() {
     $$("#cty .chip[data-v]").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === "US"));
-    $("#age-lo").value = 18; $("#age-hi").value = 65; $("#aud-desc").value = "";
+    $("#age-lo").value = 18; $("#age-hi").value = 100; $("#aud-desc").value = "";
     $$("#gender [role=radio]").forEach(b => b.setAttribute("aria-checked", b.dataset.v === "any"));
-    added.clear(); $("#seg-name").value = "";
+    added.clear(); $("#seg-name").value = ""; renderCS();
   }
 
   /* ---------- tabs ---------- */
@@ -902,9 +955,10 @@ button{font-family:inherit}
   dlg.addEventListener("pointerdown", e => { if (!sfMenu.hidden && !e.target.closest(".sf-wrap")) closeSF(); });
 
   /* The chosen saved segment, shown read-only: one card, its status inside it (no separate notice). */
-  let justMade = null;
+  let justMade = null, editing = null;
   const IC_SPIN = '<span class="sv-spin" aria-hidden="true"></span>';
   const IC_OK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';
+  const IC_EDIT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>';
   const IC_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>';
   function renderSegs() {
     renderSF();
@@ -915,7 +969,7 @@ button{font-family:inherit}
       ? `${IC_SPIN}<span class="sv-st-t"><b>Finding people who fit…</b><span>About a minute. You can close this and come back.</span></span>`
       : `<span class="sv-ok">${IC_OK}</span><span class="sv-st-t"><b>${g.count ? fmt(g.count) : "Fewer than 5"} people match</b><span>${esc(g.checked || "Counted")}</span></span>`;
     $("#segs").innerHTML = `<article class="sv${counting ? " is-wait" : ""}" aria-label="${esc(g.name)}">
-      <header class="sv-h"><b class="sv-name">${esc(g.name)}</b>${justMade === g.id ? `<span class="sv-new">Just saved</span>` : ""}<button type="button" class="sv-dup" id="sv-dup">${IC_COPY}Duplicate and edit</button></header>
+      <header class="sv-h"><b class="sv-name">${esc(g.name)}</b>${justMade === g.id ? `<span class="sv-new">Just saved</span>` : ""}<button type="button" class="sv-dup" id="sv-dup">${IC_EDIT}Edit</button></header>
       ${g.a.desc ? `<p class="sv-desc">${esc(g.a.desc)}</p>` : ""}
       <ul class="sv-tags">${whoList(g.a).map(t => `<li>${esc(t)}</li>`).join("")}</ul>
       <footer class="sv-f">${counting ? `<span class="sv-bar" aria-hidden="true"></span>` : ""}<p class="sv-st" role="status">${status}</p></footer>
@@ -930,7 +984,7 @@ button{font-family:inherit}
     $$("#gender [role=radio]").forEach(b => b.setAttribute("aria-checked", b.dataset.v === a.g));
     $("#aud-desc").value = a.desc || "";
     added.clear(); Object.entries(a.f || {}).forEach(([id, v]) => added.set(id, new Set(v)));
-    $("#seg-name").value = (g.name + " copy").slice(0, 40);
+    editing = g.id; renderCS();
     picked = null; justMade = null; renderSegs(); setTab("new");
     $("#aud-desc").focus();
   }
@@ -945,7 +999,7 @@ button{font-family:inherit}
     // people
     const ppl = $("#ppl"), fit = $("#fit");
     let people = null;
-    if (tab === "new" || !seg) { ppl.dataset.state = "none"; $(".ppl-none span").textContent = tab === "new" ? "We count them after you create the segment. It takes about a minute." : "Pick a segment to see how many people are in it."; }
+    if (tab === "new" || !seg) { ppl.dataset.state = "none"; $(".ppl-none span").textContent = tab === "new" ? "We count them after you click Find people. It takes about a minute." : "Pick a segment to see how many people are in it."; }
     else if (seg.count == null) ppl.dataset.state = "wait";
     else {
       ppl.dataset.state = "done"; people = seg.count; $("#cnt").textContent = people ? fmt(people) : "Fewer than 5";
@@ -968,8 +1022,9 @@ button{font-family:inherit}
 
     // main button
     const go = $("#go");
-    go.disabled = tab === "new" || !seg || people == null || people < n || left < 0;
-    $("#ft-hint").textContent = tab === "new" ? "Create a segment first, then start recruiting."
+    go.firstChild.textContent = tab === "new" ? "Find people" : "Start recruiting";
+    go.disabled = tab === "new" ? false : !seg || people == null || people < n || left < 0;
+    $("#ft-hint").textContent = tab === "new" ? ""
       : !seg ? "Pick a segment to start recruiting."
       : people == null ? "Counting people. You can start when it's done."
       : people < n ? "Not enough people for this many interviews."
@@ -1015,12 +1070,12 @@ button{font-family:inherit}
     if (p.cty) {
       p.cty.forEach(v => countryChip(v));
       $$("#cty .chip[data-v]").forEach(b => b.setAttribute("aria-pressed", p.cty.includes(b.dataset.v)));
-      done.push(["where they live", "#cty"]);
+      done.push(["where they live", "#cs-trig"]); renderCS();
     }
-    if (p.age) { $("#age-lo").value = p.age[0]; $("#age-hi").value = p.age[1]; done.push(["age", ".ps-pair > div:first-child .ps-row"]); }
-    if (p.g) { $$("#gender [role=radio]").forEach(b => b.setAttribute("aria-checked", b.dataset.v === p.g)); done.push(["gender", "#gender"]); }
+
+
     if (done.length) {
-      if (!reduce) done.forEach(([, sel]) => $(sel)?.animate([{ boxShadow: "0 0 0 4px rgb(209 248 153 / .9)", borderRadius: "9999px" }, { boxShadow: "0 0 0 0 rgb(209 248 153 / 0)", borderRadius: "9999px" }], { duration: 900, easing: "ease-out" }));
+      if (!reduce) done.forEach(([, sel]) => $(sel)?.animate([{ boxShadow: "0 0 0 4px rgb(209 248 153 / .9)" }, { boxShadow: "0 0 0 0 rgb(209 248 153 / 0)" }], { duration: 900, easing: "ease-out" }));
       update();
     }
   }
@@ -1037,18 +1092,19 @@ button{font-family:inherit}
   }
   function createSegment() {
     const a = audience();
-    const name = $("#seg-name").value.trim() || (a.cty.length === 1 ? (NAMES[a.cty[0]] || a.cty[0]) + " segment" : "New segment");
+    const words = a.desc ? a.desc.split(/\s+/).slice(0, 5).join(" ").replace(/[.,;:]$/, "") : "";
+    const name = (words || (a.cty.length === 1 ? (NAMES[a.cty[0]] || a.cty[0]) + " audience" : a.cty.length ? "Your audience" : "Anywhere")).slice(0, 40);
+    if (editing) segs = segs.filter(x => x.id !== editing);   // editing replaces the audience; no history is kept
     const seg = { id: "s" + Date.now(), name, checked: "", count: null, a };
-    segs.unshift(seg); keep(); picked = seg.id; justMade = seg.id; renderSegs(); resetBuilder();
+    segs.unshift(seg); keep(); picked = seg.id; editing = null; renderSegs(); resetBuilder();
     setTab("saved");
 
     countLater(seg);
   }
-  $("#mk").addEventListener("click", createSegment);
-  $("#seg-name").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); createSegment(); } });
   $("#ps-form").addEventListener("submit", e => {
     e.preventDefault();
-    if (tab === "new" || $("#go").disabled) return;
+    if (tab === "new") return createSegment();
+    if ($("#go").disabled) return;
     const seg = segs.find(x => x.id === picked); if (!seg) return;
     const n = Math.round(+$("#n").value);
     segs = [seg, ...segs.filter(x => x !== seg)]; keep();
@@ -1069,7 +1125,7 @@ button{font-family:inherit}
     if (!dlg.open) return; dlg.classList.remove("in");
     setTimeout(() => { dlg.close(); document.documentElement.style.overflow = "";  opener?.focus?.(); }, reduce ? 150 : innerWidth <= 760 ? 340 : 200);
   }
-  dlg.addEventListener("cancel", e => { e.preventDefault(); if (!sfMenu.hidden) closeSF(true); else close(); });
+  dlg.addEventListener("cancel", e => { e.preventDefault(); if (!sfMenu.hidden) closeSF(true); else if (!csMenu.hidden) closeCS(true); else close(); });
   dlg.addEventListener("click", e => { if (e.target === dlg) close(); });
   $$("[data-close]", dlg).forEach(b => b.addEventListener("click", close));
   $$('a[href="#find-people"]').forEach(a => a.addEventListener("click", e => { e.preventDefault(); history.replaceState(null, "", "#find-people"); open(a); }));
