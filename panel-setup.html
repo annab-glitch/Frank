@@ -631,6 +631,11 @@ button{font-family:inherit}
 #aud-help{margin-top:8px;font-size:13px;line-height:18px}
 /* 4. naming + creating: divider above; Create segment stays the white outlined pill */
 .ps-save{margin-top:28px;padding-top:24px;border-top:1px solid var(--hair)}
+
+/* auto-fill note under the description */
+.aud-auto{display:flex;align-items:flex-start;gap:8px;margin-top:8px;padding:8px 12px;border-radius:var(--radius-md);background:var(--subtle);border:1px solid var(--lime-ring);color:var(--lime-ink);font-size:13px;line-height:18px}
+.aud-auto svg{width:14px;height:14px;flex:none;margin-top:2px}
+.aud-auto[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -671,6 +676,7 @@ button{font-family:inherit}
               <div class="lab"><label for="aud-desc">Who do you want to recruit?</label></div>
               <textarea class="ps-area" id="aud-desc" rows="3" maxlength="500" aria-describedby="aud-help" placeholder="e.g. Parents of young kids who buy groceries online at least once a week"></textarea>
               <p class="always" id="aud-help"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Everyone we invite speaks English, has a microphone and is open to interviews.</p>
+              <p class="aud-auto" id="aud-auto" role="status" aria-live="polite" hidden></p>
             </div>
 
             <div class="ps-field">
@@ -847,7 +853,7 @@ button{font-family:inherit}
     $$("#cty .chip[data-v]").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === "US"));
     $("#age-lo").value = 18; $("#age-hi").value = 65; $("#aud-desc").value = "";
     $$("#gender [role=radio]").forEach(b => b.setAttribute("aria-checked", b.dataset.v === "any"));
-    added.clear(); $("#seg-name").value = "";
+    added.clear(); $("#seg-name").value = ""; $("#aud-auto").hidden = true;
   }
 
   /* ---------- tabs ---------- */
@@ -976,6 +982,57 @@ button{font-family:inherit}
   $$(".step", dlg).forEach(b => b.addEventListener("click", () => { const i = $("#n"); i.value = Math.max(1, Math.min(500, (+i.value || 0) + +b.dataset.step)); update(); }));
   $("#n").addEventListener("input", update);
   $("#aud-desc").addEventListener("input", update);
+
+  /* Fill the fields below from the description (a stand-in for the product's AI parsing):
+     countries, an age range and a gender are picked up when the text names them. */
+  const CTY_WORDS = [
+    ["US", /\b(US|USA|U\.S\.A?\.?)\b/, /\bunited states\b|\bamerica(n|ns)?\b/],
+    ["UK", /\b(UK|U\.K\.)\b/, /\bunited kingdom\b|\bbritain\b|\bbritish\b|\bengland\b|\bscotland\b|\bwales\b/],
+    ["CA", null, /\bcanad(a|ian|ians)\b/], ["AU", null, /\baustralia(n|ns)?\b/],
+    ["Germany", null, /\bgerman(y|s)?\b/], ["France", null, /\bfrance\b|\bfrench\b/], ["Spain", null, /\bspain\b|\bspanish\b/],
+    ["Italy", null, /\bital(y|ian|ians)\b/], ["Netherlands", null, /\bnetherlands\b|\bdutch\b|\bholland\b/], ["Poland", null, /\bpoland\b|\bpolish\b/],
+    ["Portugal", null, /\bportugal\b|\bportuguese\b/], ["South Africa", null, /\bsouth africa(n|ns)?\b/], ["Mexico", null, /\bmexic(o|an|ans)\b/], ["Ireland", null, /\bireland\b|\birish\b/]
+  ];
+  const DECADES = { twenties: 20, thirties: 30, forties: 40, fifties: 50, sixties: 60, seventies: 70 };
+  function parseDesc(txt) {
+    const t = txt.toLowerCase(), out = {};
+    const cty = CTY_WORDS.filter(([, up, low]) => (up && up.test(txt)) || low.test(t)).map(([v]) => v);
+    if (cty.length) out.cty = cty;
+    const ok = n => n >= 18 && n <= 100;
+    let m;
+    if ((m = t.match(/\b(\d{2})\s*(?:-|–|to|and)\s*(\d{2})\b/)) && ok(+m[1]) && ok(+m[2]) && +m[1] < +m[2]) out.age = [+m[1], +m[2]];
+    else if ((m = t.match(/in their (\d)0s\b/)) && ok(+m[1] * 10)) out.age = [+m[1] * 10, +m[1] * 10 + 9];
+    else if ((m = t.match(/in their (twenties|thirties|forties|fifties|sixties|seventies)\b/))) out.age = [DECADES[m[1]], DECADES[m[1]] + 9];
+    else {
+      const lo = t.match(/\b(?:over|above|older than|at least)\s*(\d{2})\b|\b(\d{2})\s*\+/), hi = t.match(/\b(?:under|below|younger than)\s*(\d{2})\b/);
+      const l = lo && +(lo[1] || lo[2]), h = hi && +hi[1];
+      if ((l && ok(l)) || (h && ok(h))) out.age = [l && ok(l) ? l : 18, h && ok(h) ? h : 100];
+    }
+    const w = /\b(women|woman|female|females|mothers|mums|moms|girls|ladies|wives)\b/.test(t), mn = /\b(men|man|male|males|fathers|dads|guys|husbands)\b/.test(t);
+    if (w !== mn) out.g = w ? "women" : "men";
+    else if (w && mn) out.g = "any";
+    return out;
+  }
+  let autoT;
+  function autoFill() {
+    const p = parseDesc($("#aud-desc").value), done = [];
+    if (p.cty) {
+      p.cty.forEach(v => countryChip(v));
+      $$("#cty .chip[data-v]").forEach(b => b.setAttribute("aria-pressed", p.cty.includes(b.dataset.v)));
+      done.push(["where they live", "#cty"]);
+    }
+    if (p.age) { $("#age-lo").value = p.age[0]; $("#age-hi").value = p.age[1]; done.push(["age", ".ps-pair > div:first-child .ps-row"]); }
+    if (p.g) { $$("#gender [role=radio]").forEach(b => b.setAttribute("aria-checked", b.dataset.v === p.g)); done.push(["gender", "#gender"]); }
+    const note = $("#aud-auto");
+    if (done.length) {
+      const names = done.map(d => d[0]);
+      note.innerHTML = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3M8 11v3M2 8h3M11 8h3M4 4l1.5 1.5M10.5 10.5L12 12M12 4l-1.5 1.5M5.5 10.5L4 12"/></svg><span>Filled in from your description: ${names.length > 1 ? names.slice(0, -1).join(", ") + " and " + names.at(-1) : names[0]}. Change anything below.</span>`;
+      note.hidden = false;
+      if (!reduce) done.forEach(([, sel]) => $(sel)?.animate([{ boxShadow: "0 0 0 4px rgb(209 248 153 / .9)", borderRadius: "9999px" }, { boxShadow: "0 0 0 0 rgb(209 248 153 / 0)", borderRadius: "9999px" }], { duration: 900, easing: "ease-out" }));
+      update();
+    } else note.hidden = true;
+  }
+  $("#aud-desc").addEventListener("input", () => { clearTimeout(autoT); autoT = setTimeout(autoFill, 600); });
   $$("#n-q .chip").forEach(b => b.addEventListener("click", () => { $("#n").value = b.dataset.n; update(); }));
 
   /* ---------- create the segment, then count it ---------- */
