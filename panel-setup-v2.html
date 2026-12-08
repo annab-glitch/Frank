@@ -673,6 +673,14 @@ button{font-family:inherit}
 .ps-cred .t-row .t-ico{color:var(--muted-fg)}
 .ps-field>.lab.t-row,.ps-pair>div>.lab.t-row{align-items:center;gap:6px;justify-content:flex-start}
 .ps-field>.lab.t-row label,.ps-field>.lab.t-row span{opacity:.9}
+
+/* flags: chosen countries on the trigger (overlapping when several), and on each row of the list */
+.cs-flags{display:inline-flex;align-items:center;flex:none}
+.cs-flags .cs-ic{display:block}
+.cs-flag{width:20px;height:20px;flex:none;display:grid;place-items:center;font-size:15px;line-height:1;border-radius:9999px;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.cs-flags.many .cs-flag{background:var(--background);box-shadow:0 0 0 2px var(--background)}
+.cs-flags.many .cs-flag+.cs-flag{margin-left:-6px}
+.cs-opt .cs-flag{width:18px;height:18px;font-size:14px}
 </style>
 </head>
 <body>
@@ -710,14 +718,14 @@ button{font-family:inherit}
             <h3 id="s-who"><svg class="h-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/><path d="M15 11a4 4 0 0 0 0-8"/><path d="M2 20c0-3.3 3.1-6 7-6s7 2.7 7 6"/><path d="M18 14c2.4.5 4 2.9 4 6"/></svg><span>Who you want to talk to</span></h3>
 
             <div class="ps-field">
-              <div class="lab t-row"><svg class="t-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 20c0-3.6 3.1-6.5 7-6.5 1.2 0 2.3.3 3.3.8"/><circle cx="17.5" cy="16.5" r="3"/><path d="M22 21l-2.3-2.3"/></svg><label for="aud-desc">Who do you want to recruit?</label></div>
+              <div class="lab t-row"><svg class="t-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c0-4 3.4-7 7.5-7s7.5 3 7.5 7"/></svg><label for="aud-desc">Who do you want to recruit?</label></div>
               <textarea class="ps-area" id="aud-desc" rows="3" maxlength="500" placeholder="e.g. Parents of young kids who buy groceries online at least once a week"></textarea>
             </div>
 
             <div class="ps-field">
               <div class="lab t-row"><svg class="t-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg><span id="cs-lab">Where they live</span></div>
               <div class="cs" id="cs">
-                <button type="button" class="cs-trig" id="cs-trig" aria-haspopup="listbox" aria-expanded="false" aria-controls="cs-menu" aria-labelledby="cs-lab cs-val"><svg class="cs-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg><span class="cs-val" id="cs-val">United States</span><svg class="cs-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+                <button type="button" class="cs-trig" id="cs-trig" aria-haspopup="listbox" aria-expanded="false" aria-controls="cs-menu" aria-labelledby="cs-lab cs-val"><span class="cs-flags" id="cs-flags" aria-hidden="true"><svg class="cs-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg></span><span class="cs-val" id="cs-val">United States</span><svg class="cs-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
                 <div class="cs-menu" id="cs-menu" hidden>
                   <label class="cs-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="cs-q" type="search" placeholder="Search countries" aria-label="Search countries" autocomplete="off"></label>
                   <div class="cs-list" id="cs-list" role="listbox" aria-multiselectable="true" aria-labelledby="cs-lab"></div>
@@ -878,13 +886,20 @@ button{font-family:inherit}
   const csTrig = $("#cs-trig"), csMenu = $("#cs-menu"), csQ = $("#cs-q");
   const picked_ = () => $$("#cty .chip[data-v][aria-pressed=true]").map(b => b.dataset.v);
   const cname = v => (COUNTRIES.find(c => c.v === v) || { n: v }).n;
+  const ISO = { US: "US", UK: "GB", CA: "CA", AU: "AU", Ireland: "IE", "New Zealand": "NZ", "South Africa": "ZA", Germany: "DE", France: "FR", Spain: "ES", Italy: "IT",
+    Netherlands: "NL", Belgium: "BE", Portugal: "PT", Poland: "PL", Austria: "AT", Switzerland: "CH", Sweden: "SE", Norway: "NO", Denmark: "DK", Finland: "FI", Greece: "GR",
+    "Czech Republic": "CZ", Hungary: "HU", Estonia: "EE", Latvia: "LV", Lithuania: "LT", Slovenia: "SI", Iceland: "IS", Mexico: "MX", Chile: "CL", Israel: "IL", Japan: "JP", "South Korea": "KR" };
+  const flag = v => ISO[v] ? String.fromCodePoint(...[...ISO[v]].map(c => 127397 + c.charCodeAt(0))) : "";
+  const GLOBE = '<svg class="cs-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg>';
   function renderCS() {
     const on = picked_();
+    $("#cs-flags").innerHTML = on.length ? on.slice(0, 3).map(v => `<span class="cs-flag">${flag(v)}</span>`).join("") : GLOBE;
+    $("#cs-flags").classList.toggle("many", on.length > 1);
     $("#cs-val").textContent = !on.length ? "Anywhere" : on.length <= 2 ? on.map(cname).join(", ") : `${on.slice(0, 2).map(cname).join(", ")} +${on.length - 2}`;
     if (csMenu.hidden) return;
     const q = csQ.value.trim().toLowerCase();
     const list = COUNTRIES.filter(c => !q || c.n.toLowerCase().includes(q));
-    $("#cs-list").innerHTML = list.length ? list.map(c => `<button type="button" role="option" class="cs-opt" data-v="${c.v}" aria-selected="${on.includes(c.v)}" tabindex="-1"><span class="cs-box" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span>${esc(c.n)}</span></button>`).join("")
+    $("#cs-list").innerHTML = list.length ? list.map(c => `<button type="button" role="option" class="cs-opt" data-v="${c.v}" aria-selected="${on.includes(c.v)}" tabindex="-1"><span class="cs-box" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="cs-flag" aria-hidden="true">${flag(c.v)}</span><span>${esc(c.n)}</span></button>`).join("")
       : `<p class="cs-none">No country matches “${esc(csQ.value.trim())}”.</p>`;
     $$(".cs-opt", csMenu).forEach(b => b.addEventListener("click", () => toggleCountry(b.dataset.v)));
   }
@@ -1160,6 +1175,7 @@ button{font-family:inherit}
   /* closing shows a "Find people" button that opens the modal again */
   const behind = document.getElementById("behind"), reopenBtn = document.getElementById("reopen");
   dlg.addEventListener("close", () => { behind.removeAttribute("aria-hidden"); reopenBtn.hidden = false; reopenBtn.focus(); });
+  renderCS();   // flags on the country dropdown from the start
   reopenBtn.addEventListener("click", e => { e.preventDefault(); reopenBtn.hidden = true; behind.setAttribute("aria-hidden", "true"); open(reopenBtn); });
 })();
 </script>
