@@ -619,6 +619,18 @@ button{font-family:inherit}
 /* Age and Gender titles = the other field titles (text-label 500 14/20, 8px to the control) */
 .ps-pair>div>.lab,.ps-pair>div>.lab label,.ps-pair>div>.lab span{display:block;font:500 14px/20px var(--sans);color:var(--foreground);margin:0}
 .ps-pair>div>.lab{margin-bottom:8px}
+
+/* Creating screen polish */
+/* 1. no section title while creating: "Start from" leads */
+.ps-form:has(#tab-new:not([hidden])) .aud-head{display:none}
+.ps-form:has(#tab-new:not([hidden])) .ps-aud{padding-top:20px}
+/* 2. one row height for Age and Gender: 32px, like the pills */
+.ps-pair .pin-in{height:32px}
+.ps-pair{align-items:flex-end}
+/* 3. the note is helper text under the description */
+#aud-help{margin-top:8px;font-size:13px;line-height:18px}
+/* 4. naming + creating: divider above; Create segment stays the white outlined pill */
+.ps-save{margin-top:28px;padding-top:24px;border-top:1px solid var(--hair)}
 </style>
 </head>
 <body>
@@ -657,7 +669,8 @@ button{font-family:inherit}
 
             <div class="ps-field">
               <div class="lab"><label for="aud-desc">Who do you want to recruit?</label></div>
-              <textarea class="ps-area" id="aud-desc" rows="3" maxlength="500" placeholder="Describe the people you want to interview"></textarea>
+              <textarea class="ps-area" id="aud-desc" rows="3" maxlength="500" aria-describedby="aud-help" placeholder="e.g. Parents of young kids who buy groceries online at least once a week"></textarea>
+              <p class="always" id="aud-help"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Everyone we invite speaks English, has a microphone and is open to interviews.</p>
             </div>
 
             <div class="ps-field">
@@ -693,14 +706,13 @@ button{font-family:inherit}
             </div>
 
 
-            <div class="ps-field">
+            <div class="ps-field ps-save">
               <div class="lab"><label for="seg-name">Segment name</label></div>
               <div class="mk-row">
                 <input class="ps-text" id="seg-name" type="text" maxlength="40" autocomplete="off" placeholder="e.g. US product managers">
                 <button type="button" class="mk" id="mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Create segment</button>
               </div>
             </div>
-            <p class="always"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Everyone we invite speaks English, has a microphone and is open to interviews.</p>
           </section>
         </div>
 
