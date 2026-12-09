@@ -701,14 +701,14 @@ button{font-family:inherit}
 .ppl-wait .pw-row .pw-step{white-space:nowrap}
 .cred-upg{display:none}
 /* upgrade: its own small white box under the Credits card, styled like it */
-[data-plan="free"] .cred-upg{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px 12px 12px 12px;border-radius:12px;background:var(--background);box-shadow:inset 0 0 0 1px var(--hair-2),var(--shadow-xs)}
+[data-plan="free"] .cred-upg{display:flex;align-items:flex-start;gap:14px;margin-top:12px;padding:16px;border-radius:12px;background:var(--background);box-shadow:inset 0 0 0 1px var(--hair-2),var(--shadow-xs)}
 .ps-aside[data-empty="true"] .cred-upg{display:none}
-.cred-upg .upg-ic{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:9999px;background:var(--brand);color:var(--brand-fg)}
-.cred-upg .upg-ic svg{width:26px;height:auto;overflow:visible}  /* Frank's glasses, the "Ready" pose from the share page */
+.cred-upg .upg-ic{width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:9999px;background:var(--brand);color:var(--brand-fg)}
+.cred-upg .upg-ic svg{width:34px;height:auto;overflow:visible}  /* Frank's glasses, the "Ready" pose from the share page */
 .cred-upg .upg-t{flex:1;min-width:0}
-.cred-upg .upg-t b{display:block;font-size:14px;line-height:20px;font-weight:500;color:var(--foreground)}
+.cred-upg .upg-t b{display:block;font-size:15px;line-height:22px;font-weight:500;color:var(--foreground)}
 .cred-upg .upg-t span{display:block;font-size:13px;line-height:18px;color:var(--muted-fg)}
-.cred-upg .nbtn{height:32px;padding:0 14px;gap:8px;background:var(--primary);color:var(--primary-fg);box-shadow:var(--shadow-xs);font-size:13px}
+.cred-upg .nbtn{margin-top:12px;height:36px;padding:0 16px;gap:8px;background:var(--primary);color:var(--primary-fg);box-shadow:var(--shadow-xs);font-size:14px}
 .cred-upg .nbtn:hover{background:var(--lime);color:var(--lime-ink)}
 .cred-upg .nbtn .arr{width:24px;height:24px;margin:0;background:rgb(255 255 255 / .14)}
 .cred-upg .nbtn:hover .arr{background:rgb(42 50 30 / .1)}
@@ -724,7 +724,7 @@ button{font-family:inherit}
 .cs-flags.many .cs-flag+.cs-flag{margin-left:-6px}
 .cs-opt .cs-flag{width:18px;height:18px;font-size:14px}
 /* summary 60px wider (340 -> 400px); the modal grows by the same so the form keeps its width */
-.ps{width:min(1060px,calc(100vw - 40px));height:min(680px,calc(100dvh - 40px))}
+.ps{width:min(1060px,calc(100vw - 40px));height:min(760px,calc(100dvh - 40px))}  /* free plan: room for the upgrade banner */
 .ps-body{grid-template-columns:minmax(0,1fr) 420px}
 /* more room between the form and the summary: 24px -> 48px */
 .ps-form{padding-right:44px}
@@ -843,7 +843,7 @@ button{font-family:inherit}
           <p class="cred-note" id="c-note">140 credits left after this.</p>
         </div>
 
-        <div class="cred-upg"><span class="upg-ic"><svg id="upg-glasses" viewBox="44 92 196 128" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path data-p="armL"/><path data-p="armR"/><path data-p="lensL"/><path data-p="lensR"/><path data-p="bridge"/><path data-p="lb"/><path data-p="rb"/></g></svg></span><div class="upg-t"><b>Panel recruiting is on paid plans</b><span id="upg-sub">Upgrade to talk to these people.</span></div><button type="button" class="nbtn" id="upg-btn">Upgrade</button></div>
+        <div class="cred-upg"><span class="upg-ic"><svg id="upg-glasses" viewBox="44 92 196 128" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path data-p="armL"/><path data-p="armR"/><path data-p="lensL"/><path data-p="lensR"/><path data-p="bridge"/><path data-p="lb"/><path data-p="rb"/></g></svg></span><div class="upg-t"><b>Panel recruiting is on paid plans</b><span id="upg-sub">Upgrade to talk to these people.</span><button type="button" class="nbtn" id="upg-btn">Upgrade</button></div></div>
 
         <div class="ps-who">
           <p class="who-desc" id="who-desc" hidden></p>
