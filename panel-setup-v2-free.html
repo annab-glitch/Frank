@@ -1143,15 +1143,62 @@ button{font-family:inherit}
     const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>';
     // tags come from the description: gender, age, country, then who they are (a stand-in for the product's AI parsing)
     const pd = parseDesc(a?.desc || "");
-    const WHO = [[/\bI[Tt]\b|\b([Tt]ech|[Ss]oftware|[Dd]evelopers?|[Ee]ngineers?|[Pp]rogrammers?)\b/, "Works in IT"], [/\b(nurses?|doctors?|healthcare|medical)\b/i, "Works in healthcare"],
-      [/\b(teachers?|education|schools?)\b/i, "Works in education"], [/\b(finance|banking|bank|accountants?)\b/i, "Works in finance"],
-      [/\b(retail|shop assistants?|cashiers?)\b/i, "Works in retail"], [/\b(students?)\b/i, "Students"], [/\b(parents?|mothers?|fathers?|mums?|moms?|dads?)\b/i, "Parents"],
-      [/\bshop(s|ping)? online\b|\bonline shoppers?\b/i, "Shops online"]];
+    // anything in the description that maps to a Prolific filter becomes a tag (a stand-in for the product's AI parsing).
+    // Groups follow frank-panel/prolific-panel-settings.md: basics, work, income, family, product use. No ethnicity on purpose.
+    const LANGS = ["Spanish","French","German","Italian","Portuguese","Dutch","Polish","Russian","Arabic","Hindi","Chinese","Mandarin","Japanese","Korean","Turkish","Ukrainian"];
+    const WHO = [
+      // language
+      ...LANGS.map(l => [new RegExp(`\\b${l}[- ]speak(ing|ers?)\\b|\\b(speaks?|speaking|fluent in|native)\\s+${l}\\b`, "i"), "Speaks " + l]),
+      // education
+      [/\b(students?|undergrad(uate)?s?|at (uni|university|college))\b/i, "Students"],
+      [/\b(graduates?|degree holders?|(bachelor|master)'?s degree|university degree|college degree)\b/i, "Has a degree"],
+      [/\b(phd|doctorate|postgrad(uate)?s?)\b/i, "Postgraduate"],
+      // employment status
+      [/\bfull[- ]time\b/i, "Works full-time"], [/\bpart[- ]time\b/i, "Works part-time"],
+      [/\b(self[- ]employed|freelancers?|freelance|contractors?)\b/i, "Self-employed"],
+      [/\b(unemployed|job ?seekers?|looking for (a )?(job|work))\b/i, "Unemployed"], [/\b(retired|retirees?|pensioners?)\b/i, "Retired"],
+      [/\b(homemakers?|stay[- ]at[- ]home)\b/i, "Homemaker"],
+      // industry
+      [/\bI[Tt]\b|\b([Tt]ech|[Ss]oftware|[Dd]evelopers?|[Ee]ngineers?|[Pp]rogrammers?|SaaS)\b/, "Works in IT"],
+      [/\b(nurses?|doctors?|healthcare|health care|medical|clinicians?|pharma(cists?|ceutical)?)\b/i, "Works in healthcare"],
+      [/\b(teachers?|education sector|works? in education|lecturers?|professors?|school staff)\b/i, "Works in education"],
+      [/\b(finance|financial|banking|bankers?|accountants?|accounting|fintech)\b/i, "Works in finance"],
+      [/\b(retail|shop assistants?|cashiers?|store staff)\b/i, "Works in retail"],
+      [/\b(marketing|marketers?|advertising)\b/i, "Works in marketing"], [/\b(sales ?(people|reps?|teams?)|salespeople)\b/i, "Works in sales"],
+      [/\b(lawyers?|legal|attorneys?|solicitors?)\b/i, "Works in legal"], [/\b(hospitality|restaurants?|hotels?|chefs?|waiters?|waitresses?)\b/i, "Works in hospitality"],
+      [/\b(construction|builders?|architects?)\b/i, "Works in construction"], [/\b(manufacturing|factory)\b/i, "Works in manufacturing"],
+      [/\b(government|public sector|civil servants?)\b/i, "Works in government"], [/\b(real estate|realtors?|estate agents?)\b/i, "Works in real estate"],
+      [/\b(designers?|ux|ui|product managers?|PMs?)\b/i, "Works in product & design"], [/\b(hr|human resources|recruiters?)\b/i, "Works in HR"],
+      // seniority and company
+      [/\b(ceos?|cto|cfo|coo|c-level|executives?|founders?|owners? of (a )?(business|company)|senior leaders?|leadership|directors?|vps?|vice presidents?)\b/i, "Senior leaders"],
+      [/\b(managers?|team leads?|heads? of)\b/i, "Managers"], [/\b(decision[- ]makers?|make (buying|purchasing) decisions?|buyers?)\b/i, "Makes buying decisions"],
+      [/\b(small business(es)?|smbs?|sm(e|es)|startups?|start-ups?)\b/i, "Small companies"], [/\b(enterprise|large compan(y|ies)|corporations?|big compan(y|ies))\b/i, "Large companies"],
+      // income
+      [/\b(high[- ]income|high earners?|wealthy|affluent)\b/i, "High income"], [/\b(low[- ]income|low earners?|on a budget)\b/i, "Low income"],
+      // family and home
+      [/\b(parents?|mothers?|fathers?|mums?|moms?|dads?|with (kids|children)|have (kids|children))\b/i, "Parents"],
+      [/\b(young kids|toddlers?|babies|baby|newborns?|young children)\b/i, "Young children"],
+      [/\b(married|spouses?|husbands?|wives)\b/i, "Married"], [/\bsingles?\b/i, "Single"],
+      [/\b(homeowners?|own (a|their) home)\b/i, "Homeowners"], [/\b(renters?|rent (a|their) (home|flat|apartment))\b/i, "Renters"],
+      [/\b(dog|cat|pet) owners?\b|\bown (a )?(dog|cat|pets?)\b|\bhave (a )?(dog|cat|pets?)\b/i, "Pet owners"],
+      [/\b(drivers?|car owners?|own a car|drive (a car|to work))\b/i, "Drives a car"],
+      // product and tech use
+      [/\bshop(s|ping)? online\b|\bonline shop(pers?|ping)\b|\bbuy (things |groceries )?online\b|\be-?commerce\b/i, "Shops online"],
+      [/\b(groceries|grocery)\b/i, "Buys groceries"],
+      [/\b(iphone|ios)( users?)?\b/i, "iPhone users"], [/\b(android)( users?)?\b/i, "Android users"],
+      [/\b(mac|macbook|macos)( users?)?\b/i, "Mac users"], [/\bwindows( users?)?\b/i, "Windows users"],
+      [/\b(chatgpt|ai chatbots?|ai assistants?|claude|gemini|copilot|use ai)\b/i, "Uses AI chatbots"],
+      [/\b(netflix|streaming|spotify|disney\+?|hulu)\b/i, "Uses streaming services"],
+      [/\b(online banking|mobile banking|banking apps?|neobanks?|banks? online)\b/i, "Banks online"],
+      [/\b(gamers?|gaming|video games?)\b/i, "Gamers"], [/\b(travel(l)?ers?|travel(s)? (often|a lot)|frequent fl(y|i)ers?)\b/i, "Travels often"],
+      [/\b(social media|instagram|tiktok|facebook|linkedin)( users?)?\b/i, "Uses social media"],
+      [/\b(fitness|gym|runners?|athletes?|work ?out)\b/i, "Into fitness"], [/\b(vegans?|vegetarians?)\b/i, "Vegetarian or vegan"],
+      [/\b(smokers?|smoke)\b/i, "Smokers"], [/\b(investors?|invest(s|ing)? in|stocks?|crypto)\b/i, "Investors"]];
     const tags = !a ? [] : [
       ...(pd.g === "men" ? ["Men"] : pd.g === "women" ? ["Women"] : []),
       ...(pd.age ? [pd.age[1] >= 100 ? `Aged ${pd.age[0]}+` : pd.age[0] <= 18 ? `Under ${pd.age[1]}` : `Aged ${pd.age[0]}–${pd.age[1]}`] : []),
       ...(a.cty.length ? a.cty.map(c => PIN + esc(NAMES[c] || c)) : [PIN + "Anywhere"]),
-      ...WHO.filter(([re]) => re.test(a.desc || "")).map(([, t]) => t)];
+      ...[...new Set(WHO.filter(([re]) => re.test(a.desc || "")).map(([, t]) => t))]];
     $("#who").className = "tags";
     $("#who").innerHTML = a ? tags.map(t => `<li>${t}</li>`).join("") : `<li style="color:var(--muted-fg)">No segment picked yet</li>`;
 
@@ -1183,7 +1230,8 @@ button{font-family:inherit}
   const DECADES = { twenties: 20, thirties: 30, forties: 40, fifties: 50, sixties: 60, seventies: 70 };
   function parseDesc(txt) {
     const t = txt.toLowerCase(), out = {};
-    const cty = CTY_WORDS.filter(([, up, low]) => (up && up.test(txt)) || low.test(t)).map(([v]) => v);
+    const noLang = txt.replace(/\b[A-Za-z]+[- ]speak(ing|ers?)\b|\b(speaks?|speaking|fluent in|native)\s+[A-Za-z]+\b/gi, " ");
+    const cty = CTY_WORDS.filter(([, up, low]) => (up && up.test(noLang)) || low.test(noLang.toLowerCase())).map(([v]) => v);
     if (cty.length) out.cty = cty;
     const ok = n => n >= 18 && n <= 100;
     let m;
