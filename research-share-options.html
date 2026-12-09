@@ -1143,9 +1143,9 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
   $$(".seq", root).forEach((el, i) => A(el, [{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: 700, delay: 200 + i * 90 }));
 })();
 /* Find people opens the interviews list with the panel modal over it. ?panel= picks which modal version:
-   v2, v2-free, v2-free-2 (default: panel-setup.html, v1) */
+   v2, v2-free (default: panel-setup.html, v1) */
 (() => {
-  const PANELS = { "v1": "panel-setup.html", "v2": "panel-setup-v2.html", "v2-free": "panel-setup-v2-free.html", "v2-free-2": "panel-setup-v2-free-2.html" };
+  const PANELS = { "v1": "panel-setup.html", "v2": "panel-setup-v2.html", "v2-free": "panel-setup-v2-free.html" };
   const want = PANELS[new URLSearchParams(location.search).get("panel")];
   if (want) document.getElementById("find-people").href = want;
 })();
