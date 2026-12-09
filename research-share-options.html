@@ -1146,8 +1146,9 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
    v2, v2-free (default: panel-setup.html, v1) */
 (() => {
   const PANELS = { "v1": "panel-setup.html", "v2": "panel-setup-v2.html", "v2-free": "panel-setup-v2-free.html" };
+  const V = "20261209-2";   // bump on every push so browsers never reuse an old copy of the modal
   const want = PANELS[new URLSearchParams(location.search).get("panel")];
-  if (want) document.getElementById("find-people").href = want;
+  if (want) document.getElementById("find-people").href = want + "?v=" + V;
 })();
 </script>
 </body>
