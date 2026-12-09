@@ -397,10 +397,10 @@ button{font-family:inherit}
 .sum-k{font-size:14px;line-height:20px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--foreground);opacity:.9}
 .sum-n{font-family:var(--sans);font-size:28px;line-height:36px;letter-spacing:-.025em}
 .ppl[data-state="none"] .ppl-none,.ps-cred{border-radius:12px;background:var(--background);box-shadow:inset 0 0 0 1px var(--hair-2),var(--shadow-xs)}
-.ps-cred{margin-top:20px;padding:14px 16px}
+.ps-cred{margin-top:24px;padding:14px 16px}
 .ps-cred .sum-k{font-size:13px;color:var(--muted-fg);opacity:1}
 .sum-line span:first-child{color:var(--muted-fg)}
-.sum-line.tot{border-top-color:var(--hair);font-size:15px}
+.sum-line.tot{border-top-color:var(--hair);font-size:15px;font-weight:500}
 .ps-who{margin-top:20px}
 .ps-who li{color:var(--ink-2)}
 .ppl-wait .sk{background:linear-gradient(90deg,#ededed 0%,#f5f5f5 50%,#ededed 100%);background-size:200% 100%}
@@ -672,21 +672,33 @@ button{font-family:inherit}
 /* every title gets a 16px line icon, like "How many interviews" */
 .t-row{display:flex !important;align-items:center;justify-content:flex-start !important;gap:6px}
 .t-ico{width:16px;height:16px;flex:none;color:var(--foreground)}
-.ppl .sum-n{display:flex;align-items:baseline;margin-top:12px}
-.sum-n .n-ico{align-self:center;width:28px;height:28px;margin-right:10px;color:var(--foreground);stroke-width:1.6}
+.ppl .sum-n{display:flex;align-items:baseline;margin-top:20px;height:40px}
+/* sits on the number's baseline with its top at the digits' cap height; custom-greige-500 */
+.sum-n .n-ico{align-self:baseline;position:relative;top:3.5px;width:28px;height:28px;margin-right:8px;color:#a59f98}
 .ppl .sum-n small{margin-left:6px}
 .ps-cred .t-row .t-ico{color:var(--muted-fg)}
 .ps-cred .t-row .cred-ico{color:#f59e0b}
 /* Free plan: panels are paid only. Build and count as usual, then upgrade instead of spending credits (?plan=free) */
 .ps-aside[data-empty="true"] #cred{display:none}
+/* design system "label": 14px / 20px, medium */
+#ppl>.sum-k{font-family:var(--sans);font-size:14px;line-height:20px;font-weight:500;letter-spacing:0;opacity:1;color:var(--foreground)}
 /* counting: a short visible process before the number appears */
-.ppl .pw-row{display:flex;align-items:center;gap:10px;margin-top:12px;height:40px}
-.ppl .pw-spin{width:24px;height:24px;margin:0 6px 0 2px;flex:none;border-radius:9999px;border:2px solid var(--hair-2);border-top-color:var(--foreground)}
-@media (prefers-reduced-motion:no-preference){.ppl .pw-spin{animation:sv-spin .8s linear infinite}}
-.ppl-wait .pw-row .sk{display:block;height:28px;width:132px;margin:0;border-radius:8px}
-.ppl .pw-bar{position:relative;height:4px;margin-top:14px;border-radius:9999px;background:var(--hair-2);overflow:hidden}
+.ppl .ppl-wait{margin-top:0;position:relative}
+.ppl .pw-bar{position:absolute;left:0;right:0;top:50px;height:4px;border-radius:9999px;background:var(--hair-2);overflow:hidden}
 .ppl .pw-bar i{position:absolute;inset:0 auto 0 0;width:0;border-radius:inherit;background:var(--brand-strong);transition:width .25s linear}
-.ppl-wait .pw-step{display:block;margin-top:8px;font-size:13px;line-height:18px;color:var(--muted-fg)}
+.ppl-wait .pw-row .n-ico{color:var(--hair-2)}
+@media (prefers-reduced-motion:no-preference){.ppl-wait .pw-row .n-ico{animation:pw-pulse 1.6s ease-in-out infinite}}
+@keyframes pw-pulse{50%{color:#cec9c1}}
+.ppl-wait .pw-row .pw-step{margin-left:0}
+.ppl .pw-row{align-items:center;position:relative;top:-2.5px}
+.ppl-wait .pw-row .n-ico{align-self:center;top:0}
+.ppl-wait .pw-row small{font-size:14px;line-height:20px;color:var(--muted-fg)}
+.ppl-wait .pw-step span{color:inherit;font-size:inherit}
+.pw-dots{display:inline-flex;gap:3px;margin-left:4px;vertical-align:middle}
+.pw-dots b{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.3}
+@media (prefers-reduced-motion:no-preference){.pw-dots b{animation:pw-dot 1.2s ease-in-out infinite}.pw-dots b:nth-child(2){animation-delay:.15s}.pw-dots b:nth-child(3){animation-delay:.3s}}
+@keyframes pw-dot{30%{opacity:1;transform:translateY(-2px)}60%{opacity:.3;transform:none}}
+.ppl-wait .pw-row .pw-step{white-space:nowrap}
 .cred-upg{display:none}
 [data-plan="free"] .cred-upg{display:flex;align-items:center;gap:12px;margin-top:12px;padding-top:12px;box-shadow:inset 0 1px 0 var(--hair)}
 .cred-upg>span{flex:1;font-size:13px;line-height:18px;color:var(--ink-2)}
@@ -813,8 +825,8 @@ button{font-family:inherit}
         <div class="ppl" id="ppl" data-state="none" aria-live="polite">
           <div class="sum-k t-row"><span>People in this segment</span></div>
           <div class="ppl-none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg><span>We count them after you create the segment. It takes about a minute.</span></div>
-          <div class="ppl-wait"><div class="pw-row" aria-hidden="true"><span class="pw-spin"></span><span class="sk"></span></div><div class="pw-bar" aria-hidden="true"><i id="pw-fill"></i></div><span class="pw-step" id="pw-step">Reading your description…</span></div>
-          <div class="ppl-done"><div class="sum-n"><svg class="n-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/><path d="M15 11a4 4 0 0 0 0-8"/><path d="M2 20c0-3.3 3.1-6 7-6s7 2.7 7 6"/><path d="M18 14c2.4.5 4 2.9 4 6"/></svg><span id="cnt">0</span><small>people</small></div></div>
+          <div class="ppl-wait"><div class="sum-n pw-row"><svg class="n-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><defs><mask id="ppl-cut-w" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><g fill="#000" stroke="#000" stroke-width="3" stroke-linejoin="round"><circle cx="9" cy="7.5" r="4"/><path d="M2 19.5c0-3.6 3.1-6.5 7-6.5s7 2.9 7 6.5c0 .83-.67 1.5-1.5 1.5h-11C2.67 21 2 20.33 2 19.5Z"/></g></mask></defs><g mask="url(#ppl-cut-w)"><circle cx="16.25" cy="7" r="3.5"/><path d="M10.5 18.5c0-3.2 2.6-5.75 5.75-5.75S22 15.3 22 18.5c0 .83-.67 1.5-1.5 1.5h-8.5c-.83 0-1.5-.67-1.5-1.5Z"/></g><circle cx="9" cy="7.5" r="4"/><path d="M2 19.5c0-3.6 3.1-6.5 7-6.5s7 2.9 7 6.5c0 .83-.67 1.5-1.5 1.5h-11C2.67 21 2 20.33 2 19.5Z"/></svg><small class="pw-step"><span id="pw-step">Reading your description</span><span class="pw-dots"><b></b><b></b><b></b></span></small></div><div class="pw-bar" aria-hidden="true"><i id="pw-fill"></i></div></div>
+          <div class="ppl-done"><div class="sum-n"><svg class="n-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><defs><mask id="ppl-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><g fill="#000" stroke="#000" stroke-width="3" stroke-linejoin="round"><circle cx="9" cy="7.5" r="4"/><path d="M2 19.5c0-3.6 3.1-6.5 7-6.5s7 2.9 7 6.5c0 .83-.67 1.5-1.5 1.5h-11C2.67 21 2 20.33 2 19.5Z"/></g></mask></defs><g mask="url(#ppl-cut)"><circle cx="16.25" cy="7" r="3.5"/><path d="M10.5 18.5c0-3.2 2.6-5.75 5.75-5.75S22 15.3 22 18.5c0 .83-.67 1.5-1.5 1.5h-8.5c-.83 0-1.5-.67-1.5-1.5Z"/></g><circle cx="9" cy="7.5" r="4"/><path d="M2 19.5c0-3.6 3.1-6.5 7-6.5s7 2.9 7 6.5c0 .83-.67 1.5-1.5 1.5h-11C2.67 21 2 20.33 2 19.5Z"/></svg><span id="cnt">0</span><small>people</small></div></div>
         </div>
 
         <div class="ps-cred" id="cred">
@@ -1075,7 +1087,7 @@ button{font-family:inherit}
         live.key = key; live.count = null; clearTimeout(live.t); clearInterval(live.tick);
         // a visible process: three steps and a filling bar, then the number counts up
         const T = reduce ? 600 : 3200, t0 = performance.now();
-        const steps = ["Reading your description…", "Searching 300,000+ people…", "Counting who matches…"];
+        const steps = ["Reading your description", "Searching 300,000+ people", "Counting who matches"];
         const tick = () => {
           const k = Math.min(1, (performance.now() - t0) / T);
           $("#pw-fill").style.width = Math.round((1 - Math.pow(1 - k, 2)) * 92) + "%";
@@ -1084,11 +1096,15 @@ button{font-family:inherit}
         tick(); live.tick = setInterval(tick, 120);
         live.t = setTimeout(() => {
           clearInterval(live.tick); $("#pw-fill").style.width = "100%";
-          live.count = countOf(a); update();
-          if (!reduce && dlg.open && live.count) {   // count up to the number
+          live.count = countOf(a);
+          live.anim = !reduce && dlg.open && live.count > 0;
+          if (live.anim) $("#cnt").textContent = "0";
+          update();
+          if (live.anim) {   // count up from 0, and always land on the real number
             const end = live.count, c0 = performance.now(), el = $("#cnt");
-            const step = now => { const k = Math.min(1, (now - c0) / 700); if (live.count !== end) return; el.textContent = fmt(Math.round(end * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); };
-            requestAnimationFrame(step);
+            const land = () => { if (live.count === end) { live.anim = false; el.textContent = fmt(end); } };
+            const step = () => { if (live.count !== end || !live.anim) return; const k = Math.max(0, Math.min(1, (performance.now() - c0) / 700)); el.textContent = fmt(Math.round(end * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); else land(); };
+            requestAnimationFrame(step); setTimeout(land, 800);
           }
         }, T);
       }
@@ -1098,7 +1114,7 @@ button{font-family:inherit}
     else if (tab === "new" ? live.count == null : !seg) { ppl.dataset.state = tab === "new" ? "wait" : "none"; if (tab !== "new") $(".ppl-none span").textContent = "Pick a segment to see how many people are in it."; }
     else if (tab !== "new" && seg.count == null) ppl.dataset.state = "wait";
     else {
-      ppl.dataset.state = "done"; people = tab === "new" ? live.count : seg.count; $("#cnt").textContent = people ? fmt(people) : "Fewer than 5";
+      ppl.dataset.state = "done"; people = tab === "new" ? live.count : seg.count; if (!(tab === "new" && live.anim)) $("#cnt").textContent = people ? fmt(people) : "Fewer than 5";
     }
     $("#ft-ppl").textContent = empty ? "Not counted yet" : people == null ? "Counting people…" : fmt(people) + " people";
 
