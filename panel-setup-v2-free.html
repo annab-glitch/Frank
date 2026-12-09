@@ -471,6 +471,10 @@ button{font-family:inherit}
 .who-desc[hidden]{display:none}
 .ps-who .who-desc{margin-top:0}
 .ps-who .who-desc[hidden]+ul{margin-top:0}
+/* summary: the audience as tags (white pills on the grey panel) */
+.ps-aside ul.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px;list-style:none}
+.ps-aside ul.tags li{height:28px;display:inline-flex;align-items:center;gap:6px;padding:0 10px;border-radius:9999px;background:var(--background);box-shadow:inset 0 0 0 1px var(--hair-2);color:var(--ink-2);font-size:13px;line-height:18px;white-space:nowrap}
+.ps-aside ul.tags li svg{width:14px;height:14px;margin:0;color:var(--muted-fg)}
 
 /* =====================================================
    Text inputs from the 01 Frank Design System (frank-design-system/components/Input, Textarea, Label):
@@ -835,6 +839,8 @@ button{font-family:inherit}
           <div class="ppl-done"><div class="sum-n"><svg class="n-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><defs><mask id="ppl-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><g fill="#000" stroke="#000" stroke-width="3" stroke-linejoin="round"><circle cx="9" cy="7.5" r="4"/><path d="M2 19.5c0-3.6 3.1-6.5 7-6.5s7 2.9 7 6.5c0 .83-.67 1.5-1.5 1.5h-11C2.67 21 2 20.33 2 19.5Z"/></g></mask></defs><g mask="url(#ppl-cut)"><circle cx="16.25" cy="7" r="3.5"/><path d="M10.5 18.5c0-3.2 2.6-5.75 5.75-5.75S22 15.3 22 18.5c0 .83-.67 1.5-1.5 1.5h-8.5c-.83 0-1.5-.67-1.5-1.5Z"/></g><circle cx="9" cy="7.5" r="4"/><path d="M2 19.5c0-3.6 3.1-6.5 7-6.5s7 2.9 7 6.5c0 .83-.67 1.5-1.5 1.5h-11C2.67 21 2 20.33 2 19.5Z"/></svg><span id="cnt">0</span><small>people</small></div></div>
         </div>
 
+        <ul id="who" class="tags"></ul>
+
         <div class="ps-cred" id="cred">
           <div class="sum-k t-row"><svg class="t-ico cred-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3c.5 5 3 8.5 9 9-6 .5-8.5 4-9 9-.5-5-3-8.5-9-9 6-.5 8.5-4 9-9z"/></svg><span>Credits</span></div>
           <div class="sum-line" style="margin-top:12px"><span>Per interview</span><span id="c-per">5 credits</span></div>
@@ -847,7 +853,6 @@ button{font-family:inherit}
 
         <div class="ps-who">
           <p class="who-desc" id="who-desc" hidden></p>
-          <ul id="who"></ul>
         </div>
       </aside>
     </div>
@@ -1134,7 +1139,21 @@ button{font-family:inherit}
 
     // who
     $("#who-desc").textContent = a?.desc ? "“" + a.desc + "”" : ""; $("#who-desc").hidden = !a?.desc;
-    $("#who").innerHTML = a ? [...whoList(a), "Speak English, have a microphone, open to interviews"].map(t => `<li>${tick.replace('class="tick" ', "")}<span>${esc(t)}</span></li>`).join("") : `<li style="color:var(--muted-fg)">No segment picked yet</li>`;
+    // audience as tags: one per country, any filters, then what every panel member has
+    const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>';
+    // tags come from the description: gender, age, country, then who they are (a stand-in for the product's AI parsing)
+    const pd = parseDesc(a?.desc || "");
+    const WHO = [[/\bI[Tt]\b|\b([Tt]ech|[Ss]oftware|[Dd]evelopers?|[Ee]ngineers?|[Pp]rogrammers?)\b/, "Works in IT"], [/\b(nurses?|doctors?|healthcare|medical)\b/i, "Works in healthcare"],
+      [/\b(teachers?|education|schools?)\b/i, "Works in education"], [/\b(finance|banking|bank|accountants?)\b/i, "Works in finance"],
+      [/\b(retail|shop assistants?|cashiers?)\b/i, "Works in retail"], [/\b(students?)\b/i, "Students"], [/\b(parents?|mothers?|fathers?|mums?|moms?|dads?)\b/i, "Parents"],
+      [/\bshop(s|ping)? online\b|\bonline shoppers?\b/i, "Shops online"]];
+    const tags = !a ? [] : [
+      ...(pd.g === "men" ? ["Men"] : pd.g === "women" ? ["Women"] : []),
+      ...(pd.age ? [pd.age[1] >= 100 ? `Aged ${pd.age[0]}+` : pd.age[0] <= 18 ? `Under ${pd.age[1]}` : `Aged ${pd.age[0]}–${pd.age[1]}`] : []),
+      ...(a.cty.length ? a.cty.map(c => PIN + esc(NAMES[c] || c)) : [PIN + "Anywhere"]),
+      ...WHO.filter(([re]) => re.test(a.desc || "")).map(([, t]) => t)];
+    $("#who").className = "tags";
+    $("#who").innerHTML = a ? tags.map(t => `<li>${t}</li>`).join("") : `<li style="color:var(--muted-fg)">No segment picked yet</li>`;
 
     // main button
     const go = $("#go");
