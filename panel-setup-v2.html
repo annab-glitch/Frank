@@ -677,6 +677,22 @@ button{font-family:inherit}
 .ppl .sum-n small{margin-left:6px}
 .ps-cred .t-row .t-ico{color:var(--muted-fg)}
 .ps-cred .t-row .cred-ico{color:#f59e0b}
+/* Free plan: panels are paid only. Build and count as usual, then upgrade instead of spending credits (?plan=free) */
+.ps-empty{display:none}
+.ps-aside[data-empty="true"]{display:flex;flex-direction:column}
+.ps-aside[data-empty="true"]>:not(.ps-empty){display:none}
+.ps-aside[data-empty="true"] .ps-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:32px 16px;text-align:center}
+.ps-empty svg{width:28px;height:28px;color:var(--muted-fg)}
+.ps-empty h4{margin-top:12px;font-size:14px;line-height:20px;font-weight:600;color:var(--foreground)}
+.ps-empty p{margin-top:4px;max-width:30ch;font-size:13px;line-height:18px;color:var(--muted-fg)}
+.cred-upg{display:none}
+[data-plan="free"] .cred-upg{display:flex;align-items:center;gap:12px;margin-top:12px;padding-top:12px;box-shadow:inset 0 1px 0 var(--hair)}
+.cred-upg>span{flex:1;font-size:13px;line-height:18px;color:var(--ink-2)}
+.cred-upg .nbtn{height:32px;padding:0 4px 0 14px;gap:8px;background:var(--foreground);color:#fff;box-shadow:var(--shadow-xs);font-size:13px}
+.cred-upg .nbtn:hover{background:var(--lime);color:var(--lime-ink)}
+.cred-upg .nbtn .arr{width:24px;height:24px;margin:0;background:rgb(255 255 255 / .14)}
+.cred-upg .nbtn:hover .arr{background:rgb(42 50 30 / .1)}
+[data-plan="free"] #c-note{display:none}
 .ps-field>.lab.t-row,.ps-pair>div>.lab.t-row{align-items:center;gap:6px;justify-content:flex-start}
 .ps-field>.lab.t-row label,.ps-field>.lab.t-row span{opacity:.9}
 
@@ -791,6 +807,11 @@ button{font-family:inherit}
       </div>
 
       <aside class="ps-aside" aria-label="Summary">
+        <div class="ps-empty">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/><path d="M15 11a4 4 0 0 0 0-8"/><path d="M2 20c0-3.3 3.1-6 7-6s7 2.7 7 6"/><path d="M18 14c2.4.5 4 2.9 4 6"/></svg>
+          <h4>No one to count yet</h4>
+          <p>Describe who you want to talk to. We'll show how many people match and the credits it takes.</p>
+        </div>
         <!-- people: never counted live; only after the segment exists -->
         <div class="ppl" id="ppl" data-state="none" aria-live="polite">
           <div class="sum-k t-row"><span>People in this segment</span></div>
@@ -805,6 +826,7 @@ button{font-family:inherit}
           <div class="sum-line"><span>Interviews</span><span id="c-l1">× 20</span></div>
           <div class="sum-line tot"><span>Credits needed</span><span id="c-need">100 credits</span></div>
           <p class="cred-note" id="c-note">140 credits left after this.</p>
+          <div class="cred-upg"><span>The panel is on paid plans.</span><button type="button" class="nbtn" id="upg-btn">Upgrade<span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg></span></button></div>
         </div>
 
         <div class="ps-who">
@@ -835,6 +857,8 @@ button{font-family:inherit}
   const dlg = $("#ps"); if (!dlg) return;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const PER = 5, BALANCE = 240, POOL = 300000;
+  if (new URLSearchParams(location.search).get("plan") === "free") document.documentElement.dataset.plan = "free";
+  const isFree = () => document.documentElement.dataset.plan === "free";
   const fmt = n => n.toLocaleString("en-US");
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const tick = `<svg class="tick" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg>`;
@@ -1043,7 +1067,11 @@ button{font-family:inherit}
     const ppl = $("#ppl");
     let people = null;
     let checked = seg?.checked;
-    if (tab === "new") {
+    // empty summary until there's a description: nothing to count or cost yet
+    const empty = tab === "new" && !(a.desc || "").trim();
+    $(".ps-aside").dataset.empty = empty;
+    if (empty) { clearTimeout(live.t); live.key = null; live.count = null; }
+    else if (tab === "new") {
       // count automatically a moment after the audience stops changing (stand-in for Prolific's eligibility count)
       const key = JSON.stringify([a.cty, a.desc]);
       if (key !== live.key) {
@@ -1057,7 +1085,7 @@ button{font-family:inherit}
     else {
       ppl.dataset.state = "done"; people = tab === "new" ? live.count : seg.count; $("#cnt").textContent = people ? fmt(people) : "Fewer than 5";
     }
-    $("#ft-ppl").textContent = people == null ? "Counting people…" : fmt(people) + " people";
+    $("#ft-ppl").textContent = empty ? "Not counted yet" : people == null ? "Counting people…" : fmt(people) + " people";
 
     // credits
     const need = n * PER, left = BALANCE - need;
@@ -1075,6 +1103,8 @@ button{font-family:inherit}
     const go = $("#go");
     go.firstChild.textContent = "Start recruiting";
     go.disabled = (tab !== "new" && !seg) || people == null || people < n || left < 0;
+    if (empty) { go.disabled = true; $("#ft-hint").textContent = "Describe who you want to recruit."; return; }
+    if (isFree()) { go.disabled = true; $("#ft-hint").textContent = "Upgrade to start recruiting."; return; }
     $("#ft-hint").textContent = tab !== "new" && !seg ? "Pick a segment to start recruiting."
       : people == null ? "Counting people who match…"
       : people < n ? "Not enough people for this many interviews."
@@ -1151,6 +1181,7 @@ button{font-family:inherit}
 
     countLater(seg);
   }
+  $("#upg-btn").addEventListener("click", () => { const t = $("#toast"); $("#toastText").textContent = "Opening plans…"; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2400); });
   $("#ps-form").addEventListener("submit", e => {
     e.preventDefault();
     if ($("#go").disabled) return;
