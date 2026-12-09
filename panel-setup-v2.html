@@ -1065,7 +1065,7 @@ button{font-family:inherit}
     $("#c-need").textContent = $("#ft-need").textContent = fmt(need) + " credits";
     const note = $("#c-note");
     note.className = "cred-note" + (left < 0 ? " low" : "");
-    note.innerHTML = left < 0 ? `You have ${fmt(BALANCE)} credits, so you need ${fmt(-left)} more. <a href="#credits">Add credits</a>` : `You have ${fmt(BALANCE)} credits, so ${fmt(left)} are left after this. Participant pay for a 15-min interview is included.`;
+    note.innerHTML = left < 0 ? `You need ${fmt(-left)} more credits. <a href="#credits">Add credits</a>` : `${fmt(left)} of ${fmt(BALANCE)} credits left after this.`;
 
     // who
     $("#who-desc").textContent = a?.desc ? "“" + a.desc + "”" : ""; $("#who-desc").hidden = !a?.desc;
