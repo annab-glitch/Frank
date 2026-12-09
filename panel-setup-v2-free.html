@@ -821,7 +821,6 @@ button{font-family:inherit}
           <div class="ps-field">
             <div class="ps-row">
               <span class="pin-in"><button type="button" class="step" data-step="-5" aria-label="5 fewer"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3.5 8h9"/></svg></button><input id="n" type="number" inputmode="numeric" min="1" max="500" value="20" aria-label="Interviews"><button type="button" class="step" data-step="5" aria-label="5 more"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 3.5v9M3.5 8h9"/></svg></button></span>
-              <span class="ps-row" id="n-q"><button type="button" class="chip" aria-pressed="false" data-n="10">10</button><button type="button" class="chip" aria-pressed="true" data-n="20">20</button><button type="button" class="chip" aria-pressed="false" data-n="50">50</button></span>
             </div>
           </div>
         </section>
@@ -1076,7 +1075,6 @@ button{font-family:inherit}
   /* ---------- summary: people, credits, who ---------- */
   function update() {
     const n = Math.max(1, Math.min(500, Math.round(+$("#n").value || 1)));
-    $$("#n-q .chip").forEach(b => b.setAttribute("aria-pressed", +b.dataset.n === n));
     const seg = tab === "saved" ? segs.find(x => x.id === picked) : null;
     const a = tab === "new" ? audience() : seg?.a;
 
@@ -1199,7 +1197,6 @@ button{font-family:inherit}
     }
   }
   $("#aud-desc").addEventListener("input", () => { clearTimeout(autoT); autoT = setTimeout(autoFill, 600); });
-  $$("#n-q .chip").forEach(b => b.addEventListener("click", () => { $("#n").value = b.dataset.n; update(); }));
 
   /* ---------- create the segment, then count it ---------- */
   function countLater(seg) {
