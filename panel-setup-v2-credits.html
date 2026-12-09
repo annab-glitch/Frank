@@ -1,0 +1,1448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frank · Panel Setup v2 · Not enough credits</title>
+<!-- Panel setup modal: "Recruit from a panel" › "Find people" in Research share options (research-share-options.html, formerly v13) opens this page.
+     Recruits from Prolific's panel. The study's interviews list sits behind it (loaded as is, not changed).
+     Closing shows a "Find people" button that opens the modal again. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#f3f1ef;font-family:"Geist",ui-sans-serif,system-ui,sans-serif;color:#0a0a0a}
+button{font-family:inherit}
+.behind{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
+.reopen{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:5;height:40px;display:inline-flex;align-items:center;gap:10px;padding:0 6px 0 16px;border:0;border-radius:9999px;background:#474739;color:#f4f4f0;font:500 14px/20px "Geist",system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 2px rgb(23 23 23 / .2),0 12px 28px -10px rgb(23 23 23 / .45);transition:background-color .3s cubic-bezier(.32,.72,0,1),color .3s cubic-bezier(.32,.72,0,1)}
+.reopen:hover{background:#d1f899;color:#2a321e}
+.reopen .nub{width:28px;height:28px;border-radius:9999px;display:grid;place-items:center;background:rgb(255 255 255 / .14)}
+.reopen:hover .nub{background:rgb(42 50 30 / .1)}
+.reopen svg{width:14px;height:14px}
+.reopen[hidden]{display:none}
+/* =====================================================
+   Panel setup modal (opens from Research share options: Recruit from a panel › Find people). Fields map to a Prolific study (frank-panel/prolific-panel-settings.md).
+   v13's tokens are scoped to the modal so it looks the same as the approved design.
+   ===================================================== */
+.ps,.ps-toast{
+  --background:#ffffff; --foreground:#0a0a0a; --card:#ffffff; --card-muted:#f9f8f6; --accent:#f3f1ef;
+  --muted-fg:#737373; --border:#e5e5e5; --primary:#474739; /* design system olive-700: main CTA */ --primary-fg:#f4f4f0;
+  --primary-hover:#d1f899; --primary-hover-fg:#2a321e; --success:#86ad43;
+  --brand:#d1f899; --brand-strong:#a0d05f; --brand-subtle:#f4fde6; --brand-subtle-border:#e7f9cc; --brand-fg:#2a321e;
+  --tint-shadow:rgba(42,50,30,.22); --card-subtle:#fcfcfb;
+  --ease:cubic-bezier(.32,.72,0,1); --ease-out:cubic-bezier(.23,1,.32,1);
+  --sans:"Geist",system-ui,sans-serif;
+  font-family:var(--sans);
+}
+.ps :where(button,input,select,textarea){font:inherit;color:inherit;border:0;background:none}
+.ps :where(button){cursor:pointer}
+.ps :where(h2,h3,p){margin:0}
+.ps :where(ul,ol){margin:0;padding:0}
+.ps .lu,.ps-toast .lu{display:block;width:20px;height:20px;flex:none}
+.nbtn{height:32px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 12px;border-radius:999px;font-weight:500;font-size:14px;line-height:20px;transition:background-color .2s ease,color .2s ease,box-shadow .2s ease,transform 160ms var(--ease-out)}
+.nbtn svg{width:16px;height:16px;flex:none}
+.nbtn:active{transform:scale(.97)}
+.nbtn-ghost{color:var(--primary)}
+.nbtn-ghost:hover{background:var(--accent)}
+.nbtn-solid{background:var(--primary);color:var(--primary-fg)}
+.nbtn-solid:hover{background:var(--primary-hover);color:var(--primary-hover-fg)}
+.nbtn .arr{width:24px;height:24px;margin-right:-8px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);transition:background-color .2s ease}
+.nbtn .arr svg{width:14px;height:14px}
+.nbtn-solid:hover .arr{background:rgba(42,50,30,.1)}
+.ps-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);opacity:0;z-index:30;display:flex;align-items:center;gap:8px;padding:10px 16px 10px 12px;border-radius:999px;background:var(--foreground);color:var(--background);font-weight:500;box-shadow:0 16px 40px -16px var(--tint-shadow);transition:opacity .25s ease,transform .3s var(--ease-out);pointer-events:none}
+.ps-toast .lu{color:var(--brand)}
+.ps-toast.show{transform:translate(-50%,0);opacity:1}
+/* =====================================================
+   Panel setup modal ("Find people"): recruits from Prolific's panel.
+   Every field maps to a Prolific study setting (frank-panel/prolific-panel-settings.md).
+   Pill controls (Frank app UI is oval), DS radii: modal 16, cards 14, tiles 10.
+   ===================================================== */
+.ps{position:fixed;inset:0;margin:auto;width:min(980px,calc(100vw - 32px));max-width:none;height:min(760px,calc(100dvh - 48px));max-height:none;padding:0;border:0;border-radius:16px;background:var(--background);color:var(--foreground);box-shadow:0 0 0 1px rgba(71,71,57,.08),0 32px 80px -24px rgba(42,50,30,.35);overflow:hidden;opacity:0;transform:scale(.96);transition:opacity 200ms var(--ease-out),transform 240ms var(--ease-out)}
+.ps.in{opacity:1;transform:none}
+.ps::backdrop{background:rgba(26,23,20,0);transition:background-color 240ms var(--ease-out)}
+.ps.in::backdrop{background:rgba(26,23,20,.32)}
+.ps-shell{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%}
+
+.ps-head{display:flex;align-items:flex-start;gap:14px;padding:22px 24px 18px;border-bottom:1px solid #efeee9}
+.ps-head .ic{width:40px;height:40px;flex:none;border-radius:10px;display:grid;place-items:center;background:#e0f2fe;color:#0284c7}
+.ps-head .ic svg{width:22px;height:22px}
+.ps-head h2{font-family:"Figtree",var(--sans);font-weight:600;font-size:20px;line-height:28px;letter-spacing:-.01em}
+.ps-head p{margin-top:2px;color:var(--muted-fg);max-width:60ch}
+.ps-x{margin-left:auto;width:32px;height:32px;flex:none;border-radius:50%;display:grid;place-items:center;color:#525252;transition:background-color .2s ease}
+.ps-x:hover{background:var(--accent)}
+.ps-x svg{width:18px;height:18px}
+
+.ps-body{display:grid;grid-template-columns:minmax(0,1fr) 320px;min-height:0}
+.ps-form{overflow:auto;padding:0 24px 32px;overscroll-behavior:contain}
+.ps-aside{overflow:auto;padding:24px;background:var(--card-muted);border-left:1px solid #efeee9}
+
+/* sections */
+.ps-sec{padding:20px 0;border-bottom:1px solid #f1f0ec}
+.ps-sec:last-child{border-bottom:0}
+.ps-sec>h3{font-family:"Figtree",var(--sans);font-weight:600;font-size:16px;line-height:24px}
+.ps-sec>h3+p{margin-top:2px;color:var(--muted-fg);font-size:13px;line-height:18px}
+.ps-field{margin-top:16px}
+.ps-field>.lab{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-weight:500;margin-bottom:8px}
+.ps-field>.lab small{font-size:12px;font-weight:400;color:var(--muted-fg)}
+.ps-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+
+/* chips (multi-select toggles) */
+.chip{height:32px;display:inline-flex;align-items:center;gap:6px;padding:0 14px;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1px var(--border);color:#262626;font-weight:500;transition:background-color .15s ease,box-shadow .15s ease,color .15s ease,transform 140ms var(--ease-out)}
+.chip:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.chip:hover{background:var(--accent)}}
+.chip[aria-pressed="true"]{background:var(--brand-subtle);box-shadow:inset 0 0 0 1px var(--brand-strong);color:var(--brand-fg)}
+.chip svg{width:14px;height:14px;flex:none}
+.chip .tick{display:none}
+.chip[aria-pressed="true"] .tick{display:block}
+.chip-add{color:var(--muted-fg);box-shadow:inset 0 0 0 1px var(--border);background:transparent}
+.chip-add select{position:absolute;inset:0;opacity:0;cursor:pointer}
+.chip-add{position:relative}
+
+/* segmented switch */
+.ps-seg{display:inline-flex;padding:3px;border-radius:999px;background:#f3f2ee;gap:2px;flex-wrap:wrap}
+.ps-seg button{height:30px;padding:0 14px;border-radius:999px;color:#525252;font-weight:500;transition:background-color .15s ease,color .15s ease,box-shadow .15s ease}
+.ps-seg button[aria-checked="true"]{background:var(--card);color:var(--foreground);box-shadow:0 1px 2px rgba(42,50,30,.12),inset 0 0 0 1px rgba(71,71,57,.06)}
+
+/* pill inputs */
+.pin-in{height:36px;display:inline-flex;align-items:center;gap:6px;padding:0 6px 0 14px;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1px var(--border);transition:box-shadow .15s ease}
+.pin-in:focus-within{box-shadow:inset 0 0 0 1px var(--brand-strong),0 0 0 3px var(--brand-subtle-border)}
+.pin-in input{width:44px;border:0;outline:0;background:none;font:inherit;font-weight:500;color:var(--foreground);font-variant-numeric:tabular-nums;-moz-appearance:textfield}
+.pin-in input::-webkit-inner-spin-button,.pin-in input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.pin-in .unit{color:var(--muted-fg)}
+.pin-in .pre{color:var(--muted-fg);margin-right:-4px}
+.step{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#525252;transition:background-color .15s ease}
+.step:hover{background:var(--accent)}
+.step svg{width:14px;height:14px}
+.dash{color:var(--muted-fg)}
+.pin-sel{height:36px;padding:0 36px 0 14px;border:0;border-radius:999px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23737373' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M18 9s-4.4 6-6 6-6-6-6-6'/%3E%3C/svg%3E") no-repeat right 12px center/16px;box-shadow:inset 0 0 0 1px var(--border);font:inherit;font-weight:500;color:var(--foreground);appearance:none;cursor:pointer}
+.pin-sel:focus-visible{outline:0;box-shadow:inset 0 0 0 1px var(--brand-strong),0 0 0 3px var(--brand-subtle-border)}
+
+/* switches */
+.sw-list{margin-top:12px;display:grid;gap:2px}
+.sw-row{display:flex;align-items:center;gap:12px;padding:10px 12px;margin:0 -12px;border-radius:12px;cursor:pointer;transition:background-color .15s ease}
+.sw-row:hover{background:var(--card-subtle)}
+.sw-row .t{flex:1;min-width:0}
+.sw-row .t b{display:block;font-weight:500}
+.sw-row .t span{display:block;font-size:13px;line-height:18px;color:var(--muted-fg)}
+.sw{position:relative;width:36px;height:20px;flex:none;border-radius:999px;background:#e5e5e5;transition:background-color .2s ease}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.18);transition:transform 200ms var(--ease-out)}
+.sw-row input{position:absolute;opacity:0;pointer-events:none}
+.sw-row input:checked+.sw{background:var(--primary)}
+.sw-row input:checked+.sw::after{transform:translateX(16px)}
+.sw-row input:focus-visible+.sw{outline:2px solid var(--brand-strong);outline-offset:2px}
+
+/* added filters */
+.af{margin-top:12px;display:grid;gap:10px}
+.af-card{padding:14px 14px 14px 16px;border-radius:14px;box-shadow:inset 0 0 0 1px #ecebe7;background:var(--card)}
+.af-card .af-h{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-weight:500}
+.af-card .af-h .ps-q{font-weight:400;color:var(--muted-fg);font-size:13px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.af-card .af-rm{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#737373;flex:none}
+.af-card .af-rm:hover{background:var(--accent);color:var(--foreground)}
+.af-card .af-rm svg{width:14px;height:14px}
+.af-card .chip{height:28px;padding:0 12px;font-size:13px}
+
+/* add-filter popover */
+.add-wrap{position:relative;margin-top:12px}
+.add-btn{height:32px;display:inline-flex;align-items:center;gap:6px;padding:0 14px 0 10px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--border);font-weight:500;color:#262626}
+.add-btn:hover{background:var(--accent)}
+.add-btn svg{width:16px;height:16px}
+.pop{position:absolute;left:0;top:40px;z-index:5;width:min(360px,100%);padding:6px;border-radius:14px;background:var(--card);box-shadow:0 0 0 1px rgba(71,71,57,.08),0 18px 40px -16px rgba(42,50,30,.3);transform-origin:top left;opacity:0;transform:scale(.97) translateY(-4px);pointer-events:none;transition:opacity 150ms var(--ease-out),transform 180ms var(--ease-out)}
+.pop.open{opacity:1;transform:none;pointer-events:auto}
+.pop .ps-srch{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;margin-bottom:4px;border-radius:999px;background:#f6f5f2}
+.pop .ps-srch svg{width:16px;height:16px;color:#737373}
+.pop .ps-srch input{flex:1;border:0;outline:0;background:none;font:inherit}
+.pop .ps-list{max-height:260px;overflow:auto}
+.pop .grp{padding:8px 10px 4px;font-size:12px;color:var(--muted-fg)}
+.pop .ps-it{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:8px;text-align:left}
+.pop .ps-it:hover,.pop .ps-it:focus-visible{background:var(--accent);outline:0}
+.pop .ps-it small{color:var(--muted-fg)}
+.pop .none{padding:12px 10px;color:var(--muted-fg)}
+
+/* hint lines */
+.hint{margin-top:8px;font-size:13px;line-height:18px;color:var(--muted-fg)}
+.hint.warn{color:#9a3412}
+.hint b{font-weight:500;color:#404040}
+
+/* audience source: two tabs, never mixed. "New audience" builds one; "Saved segments" picks one as it is */
+.ps-tabs{position:sticky;top:0;z-index:3;display:flex;gap:4px;margin:0 -24px;padding:14px 24px 12px;background:var(--background);border-bottom:1px solid #f1f0ec}
+.ps-tabs button{height:32px;display:inline-flex;align-items:center;gap:6px;padding:0 14px;border-radius:999px;color:#525252;font-weight:500;transition:background-color .15s ease,color .15s ease}
+.ps-tabs button:hover{background:var(--accent)}
+.ps-tabs button[aria-selected="true"]{background:var(--primary);color:var(--primary-fg)}
+.ps-tabs .n{min-width:20px;height:20px;padding:0 6px;border-radius:999px;display:inline-grid;place-items:center;font-size:12px;background:#ecebe7;color:#404040}
+.ps-tabs [aria-selected="true"] .n{background:rgba(255,255,255,.16);color:inherit}
+.ps-tab[hidden]{display:none}
+.copy-note{margin-top:16px;padding:10px 14px;border-radius:12px;background:#f6f5f2;color:#404040;font-size:13px;line-height:18px}
+.copy-note b{font-weight:600}
+.copy-note[hidden]{display:none}
+.sl{margin-top:14px;display:grid;gap:8px}
+.sr{position:relative;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 1px #ecebe7;transition:box-shadow .15s ease,background-color .15s ease}
+@media (hover:hover) and (pointer:fine){.sr:hover{box-shadow:inset 0 0 0 1px #d6d4cc}}
+.sr.on{background:var(--brand-subtle);box-shadow:inset 0 0 0 1.5px var(--brand-strong)}
+.sr-pick{width:100%;display:grid;grid-template-columns:20px minmax(0,1fr);gap:4px 12px;padding:14px 16px;text-align:left;border-radius:inherit}
+.sr-pick .rd{grid-row:span 3;width:18px;height:18px;margin-top:3px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #cfcdc5;transition:box-shadow .15s ease}
+.sr.on .rd{box-shadow:inset 0 0 0 5px var(--primary)}
+.sr-pick b{font-weight:600}
+.sr-pick .s{font-size:13px;line-height:18px;color:#525252}
+.sr-pick .m{font-size:12px;line-height:16px;color:var(--muted-fg)}
+.sr-dup{position:absolute;top:12px;right:12px;height:28px;display:none;align-items:center;gap:6px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:500;color:#404040;background:var(--card);box-shadow:inset 0 0 0 1px var(--border)}
+.sr-dup:hover{background:var(--accent)}
+.sr-dup svg{width:14px;height:14px}
+.sr.on .sr-dup{display:inline-flex}
+.sr.on .sr-pick{padding-right:150px}
+.sl-empty{margin-top:14px;padding:20px;border-radius:14px;background:var(--card-subtle);box-shadow:inset 0 0 0 1px #ecebe7;color:var(--muted-fg)}
+@media (max-width:760px){.ps-tabs{margin:0 -16px;padding:12px 16px 10px}.sr.on .sr-pick{padding-right:16px;padding-bottom:52px}.sr-dup{top:auto;bottom:12px;left:48px;right:auto}}
+.chip-lock{cursor:default;background:#f6f5f2;box-shadow:none;color:#404040}
+.chip-lock:active{transform:none}
+.save{margin-top:20px;padding-top:12px;border-top:1px solid #ebe9e3}
+.save .sw-row{margin:0 -12px}
+.save-name{display:flex;width:100%;margin-top:6px;padding-right:14px}
+.save-name input{width:100%;font-weight:400}
+.save-name[hidden]{display:none}
+
+/* summary */
+.sum-k{font-size:12px;line-height:16px;font-weight:500;color:var(--muted-fg);letter-spacing:.02em;text-transform:uppercase}
+.sum-n{margin-top:6px;font-family:"Figtree",var(--sans);font-weight:600;font-size:36px;line-height:40px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.sum-n small{font-family:var(--sans);font-size:14px;font-weight:400;letter-spacing:0;color:var(--muted-fg);margin-left:4px}
+.meter{margin-top:14px;height:6px;border-radius:999px;background:#ebe9e3;overflow:hidden}
+.meter i{display:block;height:100%;width:50%;border-radius:inherit;background:var(--brand-strong);transform-origin:left;transition:width 400ms var(--ease-out),background-color .3s ease}
+.fit{margin-top:10px;display:flex;align-items:center;gap:8px;font-size:13px;line-height:18px;color:#404040}
+.fit .dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--success)}
+.fit.mid .dot{background:#f59e0b}
+.fit.low .dot{background:#dc2626}
+.fit.low .meter i{background:#dc2626}
+.sum-card{margin-top:24px;padding:16px;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 1px #ecebe7}
+.sum-line{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums}
+.sum-line+.sum-line{margin-top:8px}
+.sum-line span:first-child{color:#525252}
+.sum-line.tot{margin-top:12px;padding-top:12px;border-top:1px solid #f1f0ec;font-weight:600;font-size:16px;line-height:24px}
+.sum-line.tot span:first-child{color:var(--foreground)}
+.ps-who{margin-top:24px}
+.ps-who ul{margin-top:10px;list-style:none;display:grid;gap:8px}
+.ps-who li{display:flex;gap:8px;color:#404040}
+.ps-who li svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--success)}
+.by{margin-top:24px;display:flex;align-items:center;gap:8px;font-size:12px;line-height:16px;color:var(--muted-fg)}
+.by svg{width:14px;height:14px;flex:none}
+
+/* footer */
+.ps-foot{display:flex;align-items:center;gap:12px;padding:14px 24px;border-top:1px solid #efeee9;background:var(--background)}
+.ps-foot .ft-sum{display:none;font-variant-numeric:tabular-nums}
+.ps-foot .ft-sum b{font-weight:600}
+.ps-foot .ft-sum span{display:block;font-size:12px;line-height:16px;color:var(--muted-fg)}
+.ps-foot .sp{flex:1}
+.ps-foot .nbtn{height:40px;padding:0 16px;font-size:14px}
+.ps-foot .nbtn-solid{padding:0 4px 0 18px;gap:10px}
+.ps-foot .nbtn-solid .arr{width:32px;height:32px;margin:0}
+.ps-foot .nbtn-solid .arr svg{width:16px;height:16px}
+.ps-foot .nbtn-solid[disabled]{opacity:.45;pointer-events:none}
+
+/* phones: a bottom sheet, one column, the total sits in the footer */
+@media (max-width:760px){
+  .ps{width:100vw;height:calc(100dvh - 24px);margin:auto 0 0;border-radius:20px 20px 0 0;opacity:1;transform:translateY(100%);transition:transform 360ms var(--ease)}
+  .ps.in{transform:none}
+  .ps-head{padding:18px 16px 14px}
+  .ps-head p{display:none}
+  .ps-body{display:block;overflow:auto;overscroll-behavior:contain}
+  .ps-form{overflow:visible;padding:0 16px 8px}
+  .ps-aside{overflow:visible;border-left:0;border-top:1px solid #efeee9;padding:20px 16px 24px}
+  .ps-foot{padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+  .ps-foot .ft-sum{display:block}
+  .ps-foot .sp,.ps-foot .nbtn-ghost{display:none}
+  .ps-foot .nbtn-solid{margin-left:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  .ps,.ps.in{transform:none;transition:opacity 150ms ease}
+  .ps{opacity:0}.ps.in{opacity:1}
+  .pop,.pop.open{transform:none}
+}
+
+/* v13 panel modal, clear pass: fewer settings, people counted only after the segment is created, cost in credits */
+.ps{width:min(900px,calc(100vw - 32px))}
+.ps-body{grid-template-columns:minmax(0,1fr) 300px}
+.ps-pair{display:grid;grid-template-columns:auto 1fr;gap:16px 32px;align-items:start}
+@media (max-width:560px){.ps-pair{grid-template-columns:1fr}}
+.ps-text{width:100%;max-width:360px;height:36px;padding:0 16px;border:0;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1px var(--border);font:inherit;outline:0}
+.ps-text:focus{box-shadow:inset 0 0 0 1px var(--brand-strong),0 0 0 3px var(--brand-subtle-border)}
+.always{margin-top:16px;display:flex;align-items:flex-start;gap:8px;font-size:13px;line-height:18px;color:var(--muted-fg)}
+.always svg{width:14px;height:14px;flex:none;margin-top:2px;color:var(--success)}
+.made{margin-top:12px;padding:10px 14px;border-radius:12px;background:var(--brand-subtle);color:var(--brand-fg);font-size:13px;line-height:18px}
+.made[hidden]{display:none}
+.made b{font-weight:600}
+.sr-pick .m .wait{color:#7c5a00}
+/* people block: three states */
+.ppl>div:not(.sum-k){display:none}
+.ppl[data-state="none"] .ppl-none,.ppl[data-state="wait"] .ppl-wait,.ppl[data-state="done"] .ppl-done{display:block}
+.ppl-none,.ppl-wait{margin-top:10px}
+.ppl[data-state="none"] .ppl-none{display:flex;gap:10px;align-items:flex-start;padding:14px;border-radius:12px;background:var(--card);box-shadow:inset 0 0 0 1px #ecebe7;font-size:13px;line-height:18px;color:#525252}
+.ppl-none svg{width:18px;height:18px;flex:none;color:#8a8a8a}
+.ppl-wait .sk{height:36px;width:150px;border-radius:10px;margin-bottom:8px;background:linear-gradient(90deg,#eeece6 0%,#f9f8f5 50%,#eeece6 100%);background-size:200% 100%}
+@media (prefers-reduced-motion:no-preference){.ppl-wait .sk{animation:sk 1.2s linear infinite}}
+@keyframes sk{from{background-position:200% 0}to{background-position:-200% 0}}
+.ppl-wait span{font-size:13px;line-height:18px;color:#525252}
+.ppl .fit{margin-top:6px;font-size:13px;line-height:18px;color:#404040}
+.ppl .fit.low{color:#9a3412}
+.ps-cred{margin-top:24px;padding:16px;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 1px #ecebe7}
+.cred-note{margin-top:10px;font-size:13px;line-height:18px;color:var(--muted-fg)}
+.cred-note.low{color:#9a3412}
+.cred-note .note-fit{font:inherit;padding:0;border:0;background:none;cursor:pointer;color:var(--foreground);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.cred-note a{color:var(--foreground);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.ps-foot .ft-sum span{font-size:12px}
+
+/* =====================================================
+   Widget Setup look (widget-setup.html, V4/V5 "Study Settings-Menu"): blurred light backdrop,
+   18px title, flat sections split by #f5f5f5 lines with a 16px icon + 14px medium label,
+   pill inputs with #e5e5e5 borders, 12px cards (#fcfcfb + lime ring when selected),
+   a recessed #fafafa tray on the right, ink pill buttons with a round nub.
+   ===================================================== */
+.ps,.ps-toast{
+  --foreground:#0a0a0a; --ink-2:#404040; --muted-fg:#737373; --accent:#fafafa;
+  --hair:#f5f5f5; --hair-2:#e5e5e5; --subtle:#fcfcfb;
+  --lime:#d1f899; --lime-ink:#2a321e; --lime-ring:#a0d05f;
+  --shadow-xs:0 1px 1.5px rgb(23 23 23 / .05);
+  --soft:0 1px 1.5px rgb(23 23 23 / .05),0 3px 4px -4px rgb(23 23 23 / .1);
+  --ease:cubic-bezier(.32,.72,0,1); --ease-out:cubic-bezier(.16,1,.3,1);
+  font-size:14px;line-height:20px;-webkit-font-smoothing:antialiased;
+}
+.ps{width:min(1120px,calc(100vw - 40px));height:min(800px,calc(100dvh - 40px));border-radius:16px;box-shadow:0 0 0 1px var(--hair-2),0 1px 2px rgb(23 23 23 / .05),0 24px 64px -16px rgb(23 23 23 / .22);transform:translateY(18px) scale(.985);transition:opacity 300ms var(--ease-out),transform 600ms var(--ease-out)}
+.ps::backdrop{background:rgb(245 245 245 / 0);backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0);transition:background-color 300ms var(--ease-out),backdrop-filter 300ms var(--ease-out)}
+.ps.in::backdrop{background:rgb(245 245 245 / .6);backdrop-filter:blur(14px) saturate(1.1);-webkit-backdrop-filter:blur(14px) saturate(1.1)}
+
+/* header */
+.ps-head{align-items:center;gap:20px;padding:18px 18px 14px 24px;border-bottom:0;box-shadow:inset 0 -1px 0 var(--hair)}
+.ps-head .ic{display:none}
+.ps-head h2{font-family:var(--sans);font-size:18px;line-height:26px;font-weight:600;letter-spacing:-.01em}
+.ps-head p{margin-top:4px;color:var(--muted-fg)}
+.ps-x{width:32px;height:32px;border-radius:9999px;color:var(--foreground);transition:transform .5s var(--ease),background-color .3s var(--ease)}
+.ps-x:hover{background:var(--accent);transform:rotate(90deg)}
+.ps-x svg{width:16px;height:16px}
+
+/* body: settings on the left, recessed tray on the right */
+.ps-body{grid-template-columns:minmax(0,1fr) 360px}
+.ps-form{padding:4px 20px 24px 24px}
+.ps-aside{margin:4px 16px 16px 4px;padding:20px;border-left:0;border-radius:16px;background:var(--accent);box-shadow:inset 0 0 0 1px var(--hair),inset 0 2px 8px rgb(26 23 20 / .03)}
+
+/* tabs: full-width segmented pill with a white thumb */
+.ps-tabs{position:sticky;top:-4px;margin:0;padding:14px 0 10px;border-bottom:0;background:linear-gradient(var(--background) 82%,rgb(255 255 255 / 0));display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:0}
+.ps-tabs::before{content:"";position:absolute;inset:14px 0 10px;border-radius:9999px;background:var(--hair);z-index:-1}
+.ps-tabs{isolation:isolate}
+.ps-tabs button{height:34px;margin:3px;justify-content:center;border-radius:9999px;color:#616161;transition:background-color .3s var(--ease),color .3s var(--ease),box-shadow .3s var(--ease)}
+.ps-tabs button:hover{background:rgb(255 255 255 / .6);color:var(--foreground)}
+.ps-tabs button[aria-selected="true"]{background:var(--background);color:var(--foreground);box-shadow:0 0 0 1px var(--hair-2),var(--shadow-xs)}
+.ps-tabs .n{min-width:18px;height:18px;padding:0 5px;font-size:11px;background:var(--background);color:var(--ink-2);box-shadow:inset 0 0 0 1px var(--hair-2)}
+.ps-tabs [aria-selected="true"] .n{background:var(--lime);color:var(--lime-ink);box-shadow:none}
+
+/* flat sections: 16px icon + 14px medium label, split by a #f5f5f5 line */
+.ps-sec{padding:0 0 16px;border-bottom:0;box-shadow:inset 0 -1px 0 var(--hair)}
+.ps-sec:last-child{box-shadow:none}
+.ps-sec>h3{display:flex;align-items:center;gap:6px;padding:12px 0;font-family:var(--sans);font-size:14px;line-height:20px;font-weight:500;letter-spacing:0}
+.ps-sec>h3 .h-ico{width:16px;height:16px;flex:none;color:var(--foreground)}
+.ps-sec>h3 span{opacity:.9}
+.ps-field{margin-top:12px}
+.ps-sec>h3+.ps-field{margin-top:0}
+.ps-field>.lab{font-weight:500;margin-bottom:8px}
+.ps-field>.lab small{font-size:13px;color:var(--muted-fg)}
+
+/* chips: pills; selected = subtle fill + lime ring */
+.chip{height:32px;padding:0 12px;border-radius:9999px;background:var(--background);box-shadow:inset 0 0 0 1px var(--hair-2),var(--shadow-xs);color:var(--foreground);transition:background-color .3s var(--ease),box-shadow .3s var(--ease),transform .45s var(--ease)}
+@media (hover:hover) and (pointer:fine){.chip:hover{background:var(--accent)}}
+.chip[aria-pressed="true"]{background:var(--subtle);box-shadow:inset 0 0 0 1px var(--lime-ring);color:var(--lime-ink)}
+.chip-add{background:var(--background);color:var(--muted-fg)}
+.af-card .chip{height:28px}
+
+/* segmented (gender) */
+.ps-seg{padding:3px;background:var(--hair);gap:0}
+.ps-seg button{height:30px;padding:0 14px;color:#616161;transition:background-color .3s var(--ease),color .3s var(--ease),box-shadow .3s var(--ease)}
+.ps-seg button[aria-checked="true"]{background:var(--background);color:var(--foreground);box-shadow:0 0 0 1px var(--hair-2),var(--shadow-xs)}
+
+/* inputs: 36px pills, white, #e5e5e5 border, lime focus ring */
+.pin-in,.ps-text,.pin-sel{height:36px;border-radius:9999px;background:var(--background);box-shadow:inset 0 0 0 1px var(--hair-2),var(--shadow-xs);transition:box-shadow .35s var(--ease)}
+.pin-in{padding:0 6px 0 12px}
+.ps-text{padding:0 12px}
+.pin-in:hover,.ps-text:hover{box-shadow:inset 0 0 0 1px #d4d4d4,var(--shadow-xs)}
+.pin-in:focus-within,.ps-text:focus{box-shadow:inset 0 0 0 1px var(--lime-ring),0 0 0 3px rgb(209 248 153 / .6)}
+.ps-text::placeholder{color:var(--muted-fg)}
+.step{color:var(--ink-2)}
+.step:hover{background:var(--hair)}
+
+/* add a detail: soft pill button, popover card */
+.add-btn{height:32px;padding:0 14px 0 10px;border-radius:9999px;background:var(--background);box-shadow:inset 0 0 0 1px var(--hair-2),var(--shadow-xs);color:var(--foreground)}
+.add-btn:hover{background:var(--accent)}
+.pop{border-radius:12px;box-shadow:0 0 0 1px var(--hair-2),0 1px 2px rgb(23 23 23 / .05),0 18px 40px -16px rgb(23 23 23 / .2)}
+.pop .ps-srch{background:var(--background);box-shadow:inset 0 0 0 1px var(--hair-2)}
+.pop .ps-it{border-radius:8px}
+.pop .ps-it:hover,.pop .ps-it:focus-visible{background:var(--accent)}
+.af-card{padding:14px 12px 12px;border-radius:12px;background:var(--subtle);box-shadow:inset 0 0 0 1px var(--hair-2)}
+.af-card .af-rm:hover{background:var(--hair)}
+
+.always{margin-top:12px}
+.always svg,.ps-who li svg{color:#6fae2a}
+.made{border-radius:12px;background:var(--subtle);color:var(--lime-ink);box-shadow:inset 0 0 0 1px var(--lime-ring)}
+
+/* saved segments: 12px option cards with a 16px radio */
+.sl{margin-top:0}
+.sr{border-radius:12px;background:var(--background);box-shadow:inset 0 0 0 1px var(--hair-2);transition:background-color .3s var(--ease),box-shadow .3s var(--ease)}
+@media (hover:hover) and (pointer:fine){.sr:hover{background:var(--accent);box-shadow:inset 0 0 0 1px var(--hair-2)}}
+.sr.on{background:var(--subtle);box-shadow:inset 0 0 0 1px var(--lime-ring)}
+.sr-pick{grid-template-columns:16px minmax(0,1fr);padding:12px}
+.sr-pick .rd{width:16px;height:16px;margin-top:2px;box-shadow:inset 0 0 0 1px #d4d4d4;display:grid;place-items:center}
+.sr-pick .rd::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime-ink);transform:scale(0);transition:transform .45s var(--ease)}
+.sr.on .rd{box-shadow:inset 0 0 0 1px var(--lime-ink)}
+.sr.on .rd::after{transform:scale(1)}
+.sr-pick b{font-weight:500}
+.sr-pick .s{color:var(--muted-fg)}
+.sr-dup{border-radius:9999px;background:var(--background);box-shadow:inset 0 0 0 1px var(--hair-2),var(--shadow-xs);color:var(--foreground)}
+.sr-dup:hover{background:var(--accent)}
+
+/* tray contents: white 12px cards, quiet labels */
+.sum-k{font-size:14px;line-height:20px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--foreground);opacity:.9}
+.sum-n{font-family:var(--sans);font-size:28px;line-height:36px;letter-spacing:-.025em}
+.ppl[data-state="none"] .ppl-none,.ps-cred{border-radius:12px;background:var(--background);box-shadow:inset 0 0 0 1px var(--hair-2),var(--shadow-xs)}
+.ps-cred{margin-top:24px;padding:14px 16px}
+.ps-cred .sum-k{font-size:13px;color:var(--muted-fg);opacity:1}
+.sum-line span:first-child{color:var(--muted-fg)}
+.sum-line.tot{border-top-color:var(--hair);font-size:15px;font-weight:500}
+.ps-who{margin-top:20px}
+.ps-who li{color:var(--ink-2)}
+.ppl-wait .sk{background:linear-gradient(90deg,#ededed 0%,#f5f5f5 50%,#ededed 100%);background-size:200% 100%}
+
+/* footer + buttons: ink pill with a round nub (hover lime), soft secondary */
+.ps-foot{padding:12px 16px 12px 24px;border-top:0;box-shadow:inset 0 1px 0 var(--hair)}
+.ps-foot .nbtn{height:36px;padding:0 14px;border-radius:9999px;font-size:14px;transition:transform .45s var(--ease),background-color .3s var(--ease),color .3s var(--ease)}
+.ps-foot .nbtn-ghost{background:var(--background);color:var(--foreground);box-shadow:inset 0 0 0 1px var(--hair-2),var(--shadow-xs)}
+.ps-foot .nbtn-ghost:hover{background:var(--accent)}
+.ps-foot .nbtn-solid{padding:0 14px;gap:10px;background:var(--primary);color:var(--primary-fg);box-shadow:var(--shadow-xs)}
+.ps-foot .nbtn-solid:hover{background:var(--lime);color:var(--lime-ink)}
+.ps-foot .nbtn-solid .arr{width:24px;height:24px;margin:0 -8px 0 0;border-radius:9999px;background:rgb(255 255 255 / .14);transition:transform .5s var(--ease),background-color .3s var(--ease)}
+.ps-foot .nbtn-solid:hover .arr{background:rgb(42 50 30 / .1);transform:translate(2px,-1px) scale(1.06)}
+.ps-foot .nbtn-solid .arr svg{width:14px;height:14px}
+.ps-foot .nbtn:active{transform:scale(.98)}
+.ps-toast{border-radius:9999px;padding:6px 16px 6px 6px;gap:10px;background:var(--foreground)}
+.ps-toast .lu{width:28px;height:28px;padding:7px;border-radius:9999px;background:var(--lime);color:var(--lime-ink)}
+
+@media (max-width:760px){
+  .ps-body{display:block}
+  .ps-form{padding:4px 16px 8px}
+  .ps-aside{margin:4px 16px 16px;border-top:0}
+  .ps-head{padding:16px 12px 12px 16px}
+  .ps-foot{padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+}
+
+
+/* Audience: opens straight on the new-segment form; a link swaps in the saved list (and back). */
+.ps-aud{padding-top:4px}
+.aud-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.aud-head h3{display:flex;align-items:center;gap:6px;padding:12px 0;font-size:14px;line-height:20px;font-weight:500}
+.aud-head h3 .h-ico{width:16px;height:16px;flex:none}
+.aud-head h3 span{opacity:.9}
+.aud-link{height:30px;display:inline-flex;align-items:center;gap:6px;padding:0 10px;margin-right:-10px;border-radius:9999px;font-size:13px;font-weight:500;color:var(--foreground);transition:background-color .3s var(--ease)}
+.aud-link:hover{background:var(--accent)}
+.aud-link:focus-visible{outline:0;box-shadow:0 0 0 2px var(--background),0 0 0 4px var(--lime-ring)}
+.aud-link svg{width:14px;height:14px;flex:none;color:var(--ink-2)}
+.aud-link .n{min-width:18px;height:18px;padding:0 5px;border-radius:9999px;display:inline-grid;place-items:center;font-size:11px;background:var(--lime);color:var(--lime-ink)}
+.aud-link[hidden]{display:none}
+.ps-panel{margin-top:0;padding:0;background:none;box-shadow:none;border-radius:0}
+.ps-panel::before{display:none}
+.ps-panel .ps-grp>h3{display:none}
+.ps-panel .ps-grp>.ps-field:first-of-type{margin-top:0}
+.ps-panel .chip[aria-pressed="true"]{background:var(--subtle)}
+.ps-panel .sr.on{background:var(--subtle)}
+.ps-panel .ps-seg{background:var(--hair)}
+.ps-panel .sl{margin-top:0}
+
+/* Create segment lives in the form, next to its name; the footer only ever starts recruiting */
+.mk-row{display:flex;gap:8px;align-items:center;max-width:520px}
+.mk-row .ps-text{flex:1;min-width:0;max-width:none}
+.mk{height:36px;flex:none;display:inline-flex;align-items:center;gap:6px;padding:0 14px 0 10px;border-radius:9999px;background:var(--background);box-shadow:inset 0 0 0 1px var(--hair-2),var(--shadow-xs);font-weight:500;color:var(--foreground);transition:background-color .3s var(--ease),transform .45s var(--ease)}
+.mk:hover{background:var(--accent)}
+.mk:active{transform:scale(.98)}
+.mk:focus-visible{outline:0;box-shadow:inset 0 0 0 1px var(--lime-ring),0 0 0 3px rgb(209 248 153 / .6)}
+.mk svg{width:16px;height:16px}
+.ft-hint{font-size:13px;line-height:18px;color:var(--muted-fg)}
+@media (max-width:560px){.mk-row{flex-wrap:wrap}.mk-row .ps-text{flex-basis:100%}}
+@media (max-width:760px){.ft-hint{display:none}}
+
+
+/* free-text description of who to recruit */
+.ps-area{display:block;width:100%;min-height:96px;padding:10px 12px;border:0;border-radius:12px;background:var(--background);box-shadow:inset 0 0 0 1px var(--hair-2),var(--shadow-xs);font:inherit;line-height:21px;color:var(--foreground);resize:vertical;field-sizing:content;outline:0;transition:box-shadow .35s var(--ease)}
+.ps-area::placeholder{color:var(--muted-fg)}
+.ps-area:hover{box-shadow:inset 0 0 0 1px #d4d4d4,var(--shadow-xs)}
+.ps-area:focus{box-shadow:inset 0 0 0 1px var(--lime-ring),0 0 0 3px rgb(209 248 153 / .6)}
+.who-desc{margin-top:10px;color:var(--ink-2);font-size:13px;line-height:18px;overflow-wrap:anywhere}
+.who-desc[hidden]{display:none}
+.ps-who .who-desc{margin-top:0}
+.ps-who .who-desc[hidden]+ul{margin-top:0}
+/* summary: the audience as tags (white pills on the grey panel) */
+.ps-aside ul.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px;list-style:none}
+.ps-aside ul.tags li{height:28px;display:inline-flex;align-items:center;gap:6px;padding:0 10px;border-radius:9999px;background:var(--background);box-shadow:inset 0 0 0 1px var(--hair-2);color:var(--ink-2);font-size:13px;line-height:18px;white-space:nowrap}
+.ps-aside ul.tags li svg{width:14px;height:14px;margin:0;color:var(--muted-fg)}
+
+/* =====================================================
+   Text inputs from the 01 Frank Design System (frank-design-system/components/Input, Textarea, Label):
+   Input  = default size 36px, border `input`, `shadow-xs`, transparent fill, px 12 (pill shape: px 16, radius-full,
+            chosen because the buttons on this surface are pills: one shape per surface).
+   Textarea = radius-md 8px, min height 64px, px 12 py 8, grows with content.
+   Focus  = border `ring` + 3px `input-ring` halo (neutral-200). Invalid = `destructive` border + 20% halo.
+   Text `body-sm` 14/20 from md, `body` 16/24 below md. Placeholder `muted-foreground`. Label `text-label` 500 14/20.
+   ===================================================== */
+.ps{
+  --input:oklch(0.922 0 0); --ring:oklch(0.708 0 0); --input-ring:oklch(0.922 0 0);
+  --muted-foreground:oklch(0.556 0 0); --destructive:oklch(0.577 0.245 27.325);
+  --ds-shadow-xs:0 1px 3px 0px oklch(0.3 0.0891 19.6 / 0.04); --radius-md:8px;
+}
+.ps-text,.ps-area,.pin-in,.pop .ps-srch{
+  background:transparent;border:1px solid var(--input);box-shadow:var(--ds-shadow-xs);
+  color:var(--foreground);font:400 14px/20px var(--sans);
+  transition:color .15s ease,box-shadow .15s ease,border-color .15s ease;outline:0;
+}
+.ps-text:hover,.ps-area:hover,.pin-in:hover{box-shadow:var(--ds-shadow-xs)}
+.ps-text:focus,.ps-area:focus,.pin-in:focus-within,.pop .ps-srch:focus-within{border-color:var(--ring);box-shadow:var(--ds-shadow-xs),0 0 0 3px var(--input-ring)}
+.ps-text[aria-invalid="true"],.ps-area[aria-invalid="true"],.pin-in:has(input[aria-invalid="true"]){border-color:var(--destructive);box-shadow:0 0 0 3px oklch(0.577 0.245 27.325 / .2)}
+.ps-text::placeholder,.ps-area::placeholder,.pop .ps-srch input::placeholder{color:var(--muted-foreground)}
+/* Input, pill shape, default size */
+.ps-text{height:36px;padding:4px 16px;border-radius:9999px}
+.pin-in{height:36px;padding:0 6px 0 16px;border-radius:9999px}
+.pin-in input{font:inherit;font-weight:400}
+.pop .ps-srch{height:36px;padding:0 16px 0 12px;border-radius:9999px}
+.pop .ps-srch input{font:inherit}
+/* Textarea */
+.ps-area{min-height:64px;padding:8px 12px;border-radius:var(--radius-md);resize:vertical;field-sizing:content}
+/* Label */
+.ps-field>.lab,.ps-field>.lab label{font:500 14px/20px var(--sans)}
+@media (max-width:767px){.ps-text,.ps-area,.pin-in,.pop .ps-srch{font-size:16px;line-height:24px}}
+
+/* "Start from" select (frank-design-system Select: trigger like Input, pill on this surface;
+   menu = popover, radius-md, items radius-sm, check on the selected one) */
+.sf{margin-top:0}
+.sf-wrap{position:relative;max-width:440px}
+.sf-trig{width:100%;height:36px;display:flex;align-items:center;gap:8px;padding:0 12px 0 8px;border:1px solid var(--input);border-radius:9999px;background:transparent;box-shadow:var(--ds-shadow-xs);color:var(--foreground);font:400 14px/20px var(--sans);text-align:left;cursor:pointer;transition:border-color .15s ease,box-shadow .15s ease}
+.sf-trig:focus-visible,.sf-trig[aria-expanded="true"]{outline:0;border-color:var(--ring);box-shadow:var(--ds-shadow-xs),0 0 0 3px var(--input-ring)}
+.sf-trig .sf-val{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.sf-ic{width:20px;height:20px;flex:none;border-radius:9999px;display:grid;place-items:center;background:var(--hair);color:var(--foreground)}
+.sf-ic svg{width:12px;height:12px}
+.sf-trig .sf-ic{background:var(--lime);color:var(--lime-ink)}
+.sf-meta{flex:none;font-size:13px;color:var(--muted-foreground);font-variant-numeric:tabular-nums}
+.sf-chev{width:16px;height:16px;flex:none;color:var(--muted-foreground);transition:transform .2s var(--ease-out)}
+.sf-trig[aria-expanded="true"] .sf-chev{transform:rotate(180deg)}
+.sf-menu{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:6;max-height:300px;overflow:auto;padding:4px;border:1px solid var(--hair-2);border-radius:var(--radius-md);background:var(--background);box-shadow:0 4px 6px -1px rgb(0 0 0 / .1),0 2px 4px -2px rgb(0 0 0 / .1)}
+.sf-menu[hidden]{display:none}
+.sf-opt{width:100%;min-height:32px;display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;text-align:left;font:400 14px/20px var(--sans);color:var(--foreground);outline:0}
+.sf-opt:hover,.sf-opt:focus-visible{background:var(--accent)}
+.sf-opt .sf-name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sf-tick{width:16px;height:16px;flex:none;visibility:hidden}
+.sf-opt[aria-selected="true"] .sf-tick{visibility:visible}
+.sf-sep{height:1px;margin:4px -4px;background:var(--hair-2)}
+.sf-grp{padding:6px 8px 4px;font-size:12px;line-height:16px;color:var(--muted-foreground)}
+/* a saved segment is shown on its own, read-only */
+#tab-saved .sr:not(.on){display:none}
+#tab-saved .sr-pick .rd{display:none}
+#tab-saved .sr-pick{grid-template-columns:minmax(0,1fr);cursor:default}
+#tab-new,#tab-saved{margin-top:12px}
+
+/* Saved segment card: one neutral card, status inside it, criteria as tags, Duplicate and edit in its footer */
+.sv{border-radius:12px;background:var(--background);border:1px solid var(--hair-2);box-shadow:var(--ds-shadow-xs);overflow:hidden}
+.sv-h{display:flex;align-items:center;gap:8px;padding:14px 16px 0}
+.sv-name{font-weight:500;font-size:15px;line-height:22px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sv-new{flex:none;height:20px;padding:0 8px;border-radius:9999px;display:inline-flex;align-items:center;background:var(--lime);color:var(--lime-ink);font-size:12px;line-height:16px;font-weight:500}
+.sv-desc{margin:6px 16px 0;color:var(--ink-2);font-size:13px;line-height:18px}
+.sv-tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 16px 0;padding:0;list-style:none}
+.sv-tags li{height:24px;display:inline-flex;align-items:center;padding:0 10px;border-radius:9999px;background:var(--hair);color:var(--ink-2);font-size:12px;line-height:16px;font-weight:500}
+.sv-f{display:flex;align-items:center;gap:12px;margin-top:14px;padding:10px 12px 10px 16px;border-top:1px solid var(--hair);background:var(--subtle)}
+.sv-st{flex:1;min-width:0;display:flex;align-items:flex-start;gap:8px;margin:0;font-size:13px;line-height:18px;color:var(--muted-foreground)}
+.sv-st b{font-weight:500;color:var(--foreground)}
+.sv-ok{width:18px;height:18px;flex:none;border-radius:9999px;display:grid;place-items:center;background:var(--lime);color:var(--lime-ink)}
+.sv-ok svg{width:12px;height:12px}
+.sv-spin{width:16px;height:16px;flex:none;margin:1px;border-radius:9999px;border:2px solid var(--hair-2);border-top-color:var(--foreground)}
+@media (prefers-reduced-motion:no-preference){.sv-spin{animation:sv-spin .8s linear infinite}}
+@keyframes sv-spin{to{transform:rotate(360deg)}}
+.sv-dup{flex:none;height:32px;display:inline-flex;align-items:center;gap:6px;padding:0 12px;border-radius:9999px;background:var(--background);border:1px solid var(--hair-2);box-shadow:var(--ds-shadow-xs);font:500 13px/18px var(--sans);color:var(--foreground);cursor:pointer;transition:background-color .2s ease}
+.sv-dup:hover{background:var(--accent)}
+.sv-dup svg{width:14px;height:14px}
+@media (max-width:560px){.sv-f{flex-wrap:wrap}.sv-dup{width:100%;justify-content:center}}
+#made{display:none}
+
+/* Saved card v2: status gets the whole footer (loading while we find people who fit), Duplicate moves to the header */
+.sv-h{padding:12px 12px 0 16px}
+.sv-h .sv-dup{margin-left:auto;height:28px;padding:0 10px;font-size:12px;border-color:transparent;box-shadow:none;background:transparent;color:var(--ink-2)}
+.sv-h .sv-dup:hover{background:var(--hair);color:var(--foreground)}
+.sv-f{position:relative;display:block;padding:12px 16px}
+.sv-st{align-items:center;gap:10px}
+.sv-st-t{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;row-gap:2px;min-width:0}
+.sv-st-t b{font-size:14px;line-height:20px;white-space:nowrap}
+.sv-st-t span{color:var(--muted-foreground)}
+.sv-ok{width:20px;height:20px}
+.sv-spin{width:18px;height:18px}
+.sv.is-wait .sv-f{background:var(--subtle)}
+.sv-bar{position:absolute;left:0;right:0;top:-1px;height:2px;overflow:hidden;background:var(--hair)}
+.sv-bar::after{content:"";position:absolute;top:0;bottom:0;width:35%;border-radius:2px;background:var(--lime-ring)}
+@media (prefers-reduced-motion:no-preference){.sv-bar::after{animation:sv-bar 1.4s cubic-bezier(.65,0,.35,1) infinite}}
+@keyframes sv-bar{from{left:-35%}to{left:100%}}
+@media (max-width:560px){.sv-h{flex-wrap:wrap}.sv-h .sv-dup{width:auto;margin-left:auto}}
+#sec-how[hidden],#cred[hidden]{display:none}
+
+/* Spacing pass: 24px between fields, 8px label-to-control, 4px grid */
+.ps-aud .aud-head h3{padding:16px 0 12px}
+.ps-field{margin-top:24px}
+.ps-field.sf{margin-top:0}
+.ps-field>.lab{margin-bottom:8px}
+#tab-new,#tab-saved{margin-top:24px}
+#tab-new .ps-grp>.ps-field:first-of-type,#tab-new .ps-grp>h3+.ps-field{margin-top:0}
+.ps-pair{gap:24px 40px}
+.always{margin-top:16px}
+.ps-aud{padding-bottom:24px}
+.ps-form:has(#sec-how[hidden]) .ps-aud{box-shadow:none}
+#sec-how>h3{padding:20px 0 12px}
+#sec-how .ps-field{margin-top:0}
+
+/* Interviews stepper: even 4px inset on both ends, 28px round steps, number centred between them */
+.pin-in:has(.step){padding:0 3px;gap:4px}
+.pin-in .step{width:28px;height:28px;flex:none;border-radius:9999px;display:grid;place-items:center;color:var(--ink-2);background:transparent;transition:background-color .15s ease,color .15s ease}
+.pin-in .step:hover{background:var(--hair);color:var(--foreground)}
+.pin-in .step:focus-visible{outline:0;box-shadow:0 0 0 2px var(--ring)}
+.pin-in .step svg{width:14px;height:14px}
+.pin-in:has(.step) input{width:40px;text-align:center;padding:0}
+
+/* Narrower modal: the settings column is ~600px (like Widget Setup), the summary tray stays 360px */
+.ps{width:min(1000px,calc(100vw - 40px))}
+.ps-body{grid-template-columns:minmax(0,1fr) 360px}
+.sf-wrap{max-width:none}
+.mk-row{max-width:none}
+
+/* Gender: radio buttons on pills (separate pills like the country chips, each with a 16px radio) */
+#gender.ps-seg{display:flex;flex-wrap:wrap;gap:8px;padding:0;background:none;border-radius:0}
+#gender.ps-seg button{height:36px;display:inline-flex;align-items:center;gap:8px;padding:0 14px 0 10px;border-radius:9999px;border:1px solid var(--input);background:var(--background);box-shadow:var(--ds-shadow-xs);color:var(--foreground);font:400 14px/20px var(--sans);transition:background-color .2s ease,border-color .2s ease,box-shadow .2s ease}
+#gender.ps-seg button::before{content:"";width:16px;height:16px;flex:none;border-radius:9999px;box-shadow:inset 0 0 0 1px #d4d4d4;background:radial-gradient(circle,var(--lime-ink) 0 3.5px,transparent 4px) center/0 0 no-repeat,var(--background);transition:background-size .25s var(--ease),box-shadow .2s ease}
+#gender.ps-seg button:hover{background:var(--accent)}
+#gender.ps-seg button[aria-checked="true"]{background:var(--subtle);border-color:var(--lime-ring);box-shadow:none;color:var(--lime-ink)}
+#gender.ps-seg button[aria-checked="true"]::before{box-shadow:inset 0 0 0 1px var(--lime-ink);background-size:100% 100%,auto}
+#gender.ps-seg button:focus-visible{outline:0;box-shadow:0 0 0 3px var(--input-ring)}
+/* Age and Gender side by side when there is room, Gender drops below Age when not; its pills stay in one row */
+.ps-pair{display:flex;flex-wrap:wrap;gap:24px 40px}
+#gender.ps-seg{flex-wrap:nowrap}
+/* Gender pills = country pills: 32px, 12px sides, 6px gap, medium text, inset 1px edge; 14px radio */
+#gender.ps-seg button{height:32px;gap:6px;padding:0 12px;border:0;font-weight:500;box-shadow:inset 0 0 0 1px var(--hair-2),var(--shadow-xs)}
+#gender.ps-seg button[aria-checked="true"]{box-shadow:inset 0 0 0 1px var(--lime-ring)}
+#gender.ps-seg button::before{width:14px;height:14px}
+#gender.ps-seg button:focus-visible{box-shadow:inset 0 0 0 1px var(--ring),0 0 0 3px var(--input-ring)}
+/* Age and Gender titles = the other field titles (text-label 500 14/20, 8px to the control) */
+.ps-pair>div>.lab,.ps-pair>div>.lab label,.ps-pair>div>.lab span{display:block;font:500 14px/20px var(--sans);color:var(--foreground);margin:0}
+.ps-pair>div>.lab{margin-bottom:8px}
+
+/* Creating screen polish */
+/* 1. no section title while creating: "Start from" leads */
+.ps-form:has(#tab-new:not([hidden])) .aud-head{display:none}
+.ps-form:has(#tab-new:not([hidden])) .ps-aud{padding-top:20px}
+/* 2. one row height for Age and Gender: 32px, like the pills */
+.ps-pair .pin-in{height:32px}
+.ps-pair{align-items:flex-end}
+/* 3. the note is helper text under the description */
+#aud-help{margin-top:8px;font-size:13px;line-height:18px}
+/* 4. naming + creating: divider above; Create segment stays the white outlined pill */
+.ps-save{margin-top:28px;padding-top:24px;border-top:1px solid var(--hair)}
+
+
+/* v2: no saved segments (no "Start from"), no segment name; Find people counts, then Start recruiting */
+.ps-field.sf{display:none}
+.ps-form:has(#tab-new:not([hidden])) .ps-aud{padding-top:24px}
+#tab-new{margin-top:0}
+.sv-new{display:none}
+
+/* v2: "Where they live" dropdown with search (DS Select trigger + popover; checkbox rows) */
+.cs{position:relative}
+.cs-trig{width:100%;height:36px;display:flex;align-items:center;gap:8px;padding:0 12px 0 14px;border:1px solid var(--input);border-radius:9999px;background:transparent;box-shadow:var(--ds-shadow-xs);color:var(--foreground);font:400 14px/20px var(--sans);text-align:left;cursor:pointer;transition:border-color .15s ease,box-shadow .15s ease}
+.cs-trig:focus-visible,.cs-trig[aria-expanded="true"]{outline:0;border-color:var(--ring);box-shadow:var(--ds-shadow-xs),0 0 0 3px var(--input-ring)}
+.cs-ic{width:16px;height:16px;flex:none;color:var(--muted-foreground)}
+.cs-val{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs-chev{width:16px;height:16px;flex:none;color:var(--muted-foreground);transition:transform .2s var(--ease-out)}
+.cs-trig[aria-expanded="true"] .cs-chev{transform:rotate(180deg)}
+.cs-menu{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:6;padding:4px;border:1px solid var(--hair-2);border-radius:var(--radius-md);background:var(--background);box-shadow:0 4px 6px -1px rgb(0 0 0 / .1),0 2px 4px -2px rgb(0 0 0 / .1)}
+.cs-menu[hidden]{display:none}
+.cs-search{display:flex;align-items:center;gap:8px;height:36px;padding:0 10px;margin-bottom:4px;border-bottom:1px solid var(--hair)}
+.cs-search svg{width:16px;height:16px;flex:none;color:var(--muted-foreground)}
+.cs-search input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;font:400 14px/20px var(--sans);color:var(--foreground)}
+.cs-search input::placeholder{color:var(--muted-foreground)}
+.cs-list{max-height:240px;overflow:auto;overscroll-behavior:contain}
+.cs-opt{width:100%;min-height:32px;display:flex;align-items:center;gap:8px;padding:6px 8px;border:0;border-radius:6px;background:transparent;text-align:left;font:400 14px/20px var(--sans);color:var(--foreground);cursor:pointer;outline:0}
+.cs-opt:hover,.cs-opt:focus-visible{background:var(--accent)}
+.cs-box{width:16px;height:16px;flex:none;border-radius:4px;border:1px solid #d4d4d4;background:var(--background);display:grid;place-items:center;color:transparent;transition:background-color .15s ease,border-color .15s ease}
+.cs-box svg{width:12px;height:12px}
+.cs-opt[aria-selected="true"] .cs-box{background:var(--foreground);border-color:var(--foreground);color:#fff}
+.cs-none{margin:0;padding:10px 8px;font-size:13px;line-height:18px;color:var(--muted-foreground)}
+@media (max-width:767px){.cs-trig,.cs-search input{font-size:16px}}
+
+/* v2: counted automatically; interviews + credits on the description view; one CTA */
+.ps-form:has(#tab-new:not([hidden])) .ps-aud{box-shadow:inset 0 -1px 0 var(--hair)}
+#cty[hidden]{display:none !important}
+
+/* every title gets a 16px line icon, like "How many interviews" */
+.t-row{display:flex !important;align-items:center;justify-content:flex-start !important;gap:6px}
+.t-ico{width:16px;height:16px;flex:none;color:var(--foreground)}
+.ppl .sum-n{display:flex;align-items:baseline;margin-top:20px;height:40px}
+/* sits on the number's baseline with its top at the digits' cap height; custom-greige-500 */
+.sum-n .n-ico{align-self:baseline;position:relative;top:3.5px;width:28px;height:28px;margin-right:8px;color:#a59f98}
+.ppl .sum-n small{margin-left:6px}
+.ps-cred .t-row .t-ico{color:var(--muted-fg)}
+.ps-cred .t-row .cred-ico{color:#f59e0b}
+/* Free plan: panels are paid only. Build and count as usual, then upgrade instead of spending credits (?plan=free) */
+.ps-aside[data-empty="true"] #cred{display:none}
+/* design system "label": 14px / 20px, medium */
+#ppl>.sum-k{font-family:var(--sans);font-size:14px;line-height:20px;font-weight:500;letter-spacing:0;opacity:1;color:var(--foreground)}
+/* counting: a short visible process before the number appears */
+.ppl .ppl-wait{margin-top:0;position:relative}
+.ppl .pw-bar{position:absolute;left:0;right:0;top:50px;height:4px;border-radius:9999px;background:var(--hair-2);overflow:hidden}
+.ppl .pw-bar i{position:absolute;inset:0 auto 0 0;width:0;border-radius:inherit;background:var(--brand-strong);transition:width .25s linear}
+.ppl-wait .pw-row .n-ico{color:var(--hair-2)}
+@media (prefers-reduced-motion:no-preference){.ppl-wait .pw-row .n-ico{animation:pw-pulse 1.6s ease-in-out infinite}}
+@keyframes pw-pulse{50%{color:#cec9c1}}
+.ppl-wait .pw-row .pw-step{margin-left:0}
+.ppl .pw-row{align-items:center;position:relative;top:-2.5px}
+.ppl-wait .pw-row .n-ico{align-self:center;top:0}
+.ppl-wait .pw-row small{font-size:14px;line-height:20px;color:var(--muted-fg)}
+.ppl-wait .pw-step span{color:inherit;font-size:inherit}
+.pw-dots{display:inline-flex;gap:3px;margin-left:4px;vertical-align:middle}
+.pw-dots b{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.3}
+@media (prefers-reduced-motion:no-preference){.pw-dots b{animation:pw-dot 1.2s ease-in-out infinite}.pw-dots b:nth-child(2){animation-delay:.15s}.pw-dots b:nth-child(3){animation-delay:.3s}}
+@keyframes pw-dot{30%{opacity:1;transform:translateY(-2px)}60%{opacity:.3;transform:none}}
+.ppl-wait .pw-row .pw-step{white-space:nowrap}
+.cred-upg{display:none}
+/* upgrade: its own small white box under the Credits card, styled like it */
+.ps-aside[data-short="true"] .cred-upg{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px 14px 12px 12px;border-radius:12px;background:var(--background);box-shadow:inset 0 0 0 1px var(--hair-2),var(--shadow-xs)}
+.ps-aside[data-empty="true"] .cred-upg{display:none}
+.cred-upg .upg-ic{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:9999px;background:var(--brand);color:var(--brand-fg)}
+.cred-upg .upg-ic svg{width:29px;height:auto;overflow:visible}  /* Frank's glasses, the "Ready" pose from the share page */
+.cred-upg .upg-t{flex:1;min-width:0}
+.cred-upg .upg-t b,.cred-upg .upg-t span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cred-upg .upg-t b{display:block;font-size:14px;line-height:20px;font-weight:500;color:var(--foreground)}
+.cred-upg .upg-t span{display:block;font-size:13px;line-height:18px;color:var(--muted-fg)}
+.cred-upg .nbtn{flex:none;height:32px;padding:0 14px;gap:8px;background:var(--primary);color:var(--primary-fg);box-shadow:var(--shadow-xs);font-size:14px}
+.cred-upg .nbtn:hover{background:var(--lime);color:var(--lime-ink)}
+.cred-upg .nbtn .arr{width:24px;height:24px;margin:0;background:rgb(255 255 255 / .14)}
+.cred-upg .nbtn:hover .arr{background:rgb(42 50 30 / .1)}
+
+.ps-field>.lab.t-row,.ps-pair>div>.lab.t-row{align-items:center;gap:6px;justify-content:flex-start}
+.ps-field>.lab.t-row label,.ps-field>.lab.t-row span{opacity:.9}
+
+/* flags: chosen countries on the trigger (overlapping when several), and on each row of the list */
+.cs-flags{display:inline-flex;align-items:center;flex:none}
+.cs-flags .cs-ic{display:block}
+.cs-flag{width:20px;height:20px;flex:none;display:grid;place-items:center;font-size:15px;line-height:1;border-radius:9999px;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.cs-flags.many .cs-flag{background:var(--background);box-shadow:0 0 0 2px var(--background)}
+.cs-flags.many .cs-flag+.cs-flag{margin-left:-6px}
+.cs-opt .cs-flag{width:18px;height:18px;font-size:14px}
+/* summary 60px wider (340 -> 400px); the modal grows by the same so the form keeps its width */
+.ps{width:min(1060px,calc(100vw - 40px));height:min(720px,calc(100dvh - 40px))}  /* free plan: room for the upgrade banner */
+.ps-body{grid-template-columns:minmax(0,1fr) 420px}
+/* more room between the form and the summary: 24px -> 48px */
+.ps-form{padding-right:44px}
+@media (max-width:760px){.ps-form{padding-right:16px}}
+/* summary sits 16px below the header line (was 4px) */
+.ps-aside{margin-top:16px}
+/* vertical divider between the form and the summary, centred in the 48px gap */
+.ps-form{padding-right:24px;border-right:1px solid var(--hair)}
+.ps-aside{margin-left:20px}
+@media (max-width:760px){.ps-form{border-right:0}.ps-aside{margin-left:16px}}
+</style>
+</head>
+<body>
+<iframe class="behind" id="behind" src="interviews-list.html" title="Interviews list" aria-hidden="true" tabindex="-1"></iframe>
+<button type="button" class="reopen" id="reopen" hidden>Find people<span class="nub" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3335 7.99967H12.6668M8.00016 12.6663L12.6668 7.99967L8.00016 3.33301"/></svg></span></button>
+
+<dialog class="ps" id="ps" aria-labelledby="ps-title" aria-describedby="ps-desc">
+  <form class="ps-shell" method="dialog" id="ps-form">
+    <header class="ps-head">
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 7C13.5 9.20914 11.7091 11 9.5 11C7.29086 11 5.5 9.20914 5.5 7C5.5 4.79086 7.29086 3 9.5 3C11.7091 3 13.5 4.79086 13.5 7Z"/><path d="M5.08069 15.2964C3.86241 16.0335 0.668175 17.5386 2.61368 19.422C3.56404 20.342 4.62251 21 5.95325 21H13.5468C14.8775 21 15.936 20.342 16.8863 19.422C18.8318 17.5386 15.6376 16.0335 14.4193 15.2964C11.5625 13.5679 7.93752 13.5679 5.08069 15.2964Z"/><path d="M17 5L22 5"/><path d="M17 8L22 8"/><path d="M19 11L22 11"/></svg></span>
+      <div>
+        <h2 id="ps-title">Find people for your interview</h2>
+        <p id="ps-desc">Choose who to talk to. We find them in a panel of 300,000+ verified people.</p>
+      </div>
+      <button type="button" class="ps-x" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </header>
+
+    <div class="ps-body">
+      <div class="ps-form">
+        <section class="ps-sec ps-aud" aria-labelledby="s-aud">
+          <div class="aud-head">
+            <h3 id="s-aud"><svg class="h-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/><path d="M15 11a4 4 0 0 0 0-8"/><path d="M2 20c0-3.3 3.1-6 7-6s7 2.7 7 6"/><path d="M18 14c2.4.5 4 2.9 4 6"/></svg><span id="aud-title">Who you want to talk to</span></h3>
+          </div>
+          <div class="ps-field sf">
+            <div class="lab"><span id="sf-lab">Start from</span></div>
+            <div class="sf-wrap">
+              <button type="button" class="sf-trig" id="sf" aria-haspopup="listbox" aria-expanded="false" aria-controls="sf-menu" aria-labelledby="sf-lab sf-val"><span class="sf-ic" id="sf-ic" aria-hidden="true"></span><span class="sf-val" id="sf-val">New segment</span><span class="sf-meta" id="sf-meta"></span><svg class="sf-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+              <div class="sf-menu" id="sf-menu" role="listbox" aria-labelledby="sf-lab" hidden></div>
+            </div>
+          </div>
+
+        <!-- New segment: only who they are. Nothing is counted yet. -->
+        <div class="ps-tab ps-panel" id="tab-new" role="region" aria-labelledby="s-aud">
+          <section class="ps-grp" aria-labelledby="s-who">
+            <h3 id="s-who"><svg class="h-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/><path d="M15 11a4 4 0 0 0 0-8"/><path d="M2 20c0-3.3 3.1-6 7-6s7 2.7 7 6"/><path d="M18 14c2.4.5 4 2.9 4 6"/></svg><span>Who you want to talk to</span></h3>
+
+            <div class="ps-field">
+              <div class="lab t-row"><svg class="t-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c0-4 3.4-7 7.5-7s7.5 3 7.5 7"/></svg><label for="aud-desc">Who do you want to recruit?</label></div>
+              <textarea class="ps-area" id="aud-desc" rows="3" maxlength="500" placeholder="e.g. Parents of young kids who buy groceries online at least once a week"></textarea>
+            </div>
+
+            <div class="ps-field">
+              <div class="lab t-row"><svg class="t-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg><span id="cs-lab">Where they live</span></div>
+              <div class="cs" id="cs">
+                <button type="button" class="cs-trig" id="cs-trig" aria-haspopup="listbox" aria-expanded="false" aria-controls="cs-menu" aria-labelledby="cs-lab cs-val"><span class="cs-flags" id="cs-flags" aria-hidden="true"><svg class="cs-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg></span><span class="cs-val" id="cs-val">United States</span><svg class="cs-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+                <div class="cs-menu" id="cs-menu" hidden>
+                  <label class="cs-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="cs-q" type="search" placeholder="Search countries" aria-label="Search countries" autocomplete="off"></label>
+                  <div class="cs-list" id="cs-list" role="listbox" aria-multiselectable="true" aria-labelledby="cs-lab"></div>
+                </div>
+              </div>
+              <div class="ps-row" id="cty" hidden>
+                <button type="button" class="chip" aria-pressed="true" data-v="US"><svg class="tick" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg>United States</button>
+                <button type="button" class="chip" aria-pressed="false" data-v="UK"><svg class="tick" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg>United Kingdom</button>
+                <button type="button" class="chip" aria-pressed="false" data-v="CA"><svg class="tick" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg>Canada</button>
+                <button type="button" class="chip" aria-pressed="false" data-v="AU"><svg class="tick" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg>Australia</button>
+                <label class="chip chip-add"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 3.5v9M3.5 8h9"/></svg>More
+                  <select id="cty-more" aria-label="Add a country"><option value="">Add a country</option><option>Germany</option><option>France</option><option>Spain</option><option>Italy</option><option>Netherlands</option><option>Poland</option><option>Portugal</option><option>South Africa</option><option>Mexico</option><option>Ireland</option></select>
+                </label>
+              </div>
+            </div>
+
+            <div hidden>
+              <input id="age-lo" type="number" value="18"><input id="age-hi" type="number" value="100">
+              <div id="gender"><button type="button" role="radio" aria-checked="true" data-v="any">Any</button><button type="button" role="radio" aria-checked="false" data-v="women">Women</button><button type="button" role="radio" aria-checked="false" data-v="men">Men</button></div>
+            </div>
+
+            <input type="hidden" id="seg-name" value="">
+          </section>
+        </div>
+
+        <!-- Saved segments: pick one as it is -->
+        <div class="ps-tab ps-panel" id="tab-saved" role="region" aria-labelledby="s-aud" hidden>
+          <section class="ps-grp" aria-labelledby="s-seg">
+            <h3 id="s-seg"><svg class="h-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></svg><span>Your segments</span></h3>
+            <p class="made" id="made" hidden></p>
+            <div class="sl" id="segs" role="radiogroup" aria-labelledby="s-seg"></div>
+          </section>
+        </div>
+        </section>
+
+        <section class="ps-sec" id="sec-how" aria-labelledby="s-how" hidden>
+          <h3 id="s-how"><svg class="h-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.6 7.7L3 21l1.3-4.4A9 9 0 1 1 21 12Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg><span>How many interviews</span></h3>
+          <div class="ps-field">
+            <div class="ps-row">
+              <span class="pin-in"><button type="button" class="step" data-step="-5" aria-label="5 fewer"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3.5 8h9"/></svg></button><input id="n" type="number" inputmode="numeric" min="1" max="500" value="20" aria-label="Interviews"><button type="button" class="step" data-step="5" aria-label="5 more"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 3.5v9M3.5 8h9"/></svg></button></span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="ps-aside" aria-label="Summary">
+        <!-- people: never counted live; only after the segment exists -->
+        <div class="ppl" id="ppl" data-state="none" aria-live="polite">
+          <div class="sum-k t-row"><span>People in this segment</span></div>
+          <div class="ppl-none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg><span>We count them after you create the segment. It takes about a minute.</span></div>
+          <div class="ppl-wait"><div class="sum-n pw-row"><svg class="n-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><defs><mask id="ppl-cut-w" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><g fill="#000" stroke="#000" stroke-width="3" stroke-linejoin="round"><circle cx="9" cy="7.5" r="4"/><path d="M2 19.5c0-3.6 3.1-6.5 7-6.5s7 2.9 7 6.5c0 .83-.67 1.5-1.5 1.5h-11C2.67 21 2 20.33 2 19.5Z"/></g></mask></defs><g mask="url(#ppl-cut-w)"><circle cx="16.25" cy="7" r="3.5"/><path d="M10.5 18.5c0-3.2 2.6-5.75 5.75-5.75S22 15.3 22 18.5c0 .83-.67 1.5-1.5 1.5h-8.5c-.83 0-1.5-.67-1.5-1.5Z"/></g><circle cx="9" cy="7.5" r="4"/><path d="M2 19.5c0-3.6 3.1-6.5 7-6.5s7 2.9 7 6.5c0 .83-.67 1.5-1.5 1.5h-11C2.67 21 2 20.33 2 19.5Z"/></svg><small class="pw-step"><span id="pw-step">Reading your description</span><span class="pw-dots"><b></b><b></b><b></b></span></small></div><div class="pw-bar" aria-hidden="true"><i id="pw-fill"></i></div></div>
+          <div class="ppl-done"><div class="sum-n"><svg class="n-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><defs><mask id="ppl-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><g fill="#000" stroke="#000" stroke-width="3" stroke-linejoin="round"><circle cx="9" cy="7.5" r="4"/><path d="M2 19.5c0-3.6 3.1-6.5 7-6.5s7 2.9 7 6.5c0 .83-.67 1.5-1.5 1.5h-11C2.67 21 2 20.33 2 19.5Z"/></g></mask></defs><g mask="url(#ppl-cut)"><circle cx="16.25" cy="7" r="3.5"/><path d="M10.5 18.5c0-3.2 2.6-5.75 5.75-5.75S22 15.3 22 18.5c0 .83-.67 1.5-1.5 1.5h-8.5c-.83 0-1.5-.67-1.5-1.5Z"/></g><circle cx="9" cy="7.5" r="4"/><path d="M2 19.5c0-3.6 3.1-6.5 7-6.5s7 2.9 7 6.5c0 .83-.67 1.5-1.5 1.5h-11C2.67 21 2 20.33 2 19.5Z"/></svg><span id="cnt">0</span><small>people</small></div></div>
+        </div>
+
+        <ul id="who" class="tags"></ul>
+
+        <div class="ps-cred" id="cred">
+          <div class="sum-k t-row"><svg class="t-ico cred-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3c.5 5 3 8.5 9 9-6 .5-8.5 4-9 9-.5-5-3-8.5-9-9 6-.5 8.5-4 9-9z"/></svg><span>Credits</span></div>
+          <div class="sum-line" style="margin-top:12px"><span>Per interview</span><span id="c-per">5 credits</span></div>
+          <div class="sum-line"><span>Interviews</span><span id="c-l1">× 20</span></div>
+          <div class="sum-line tot"><span>Credits needed</span><span id="c-need">100 credits</span></div>
+          <p class="cred-note" id="c-note">140 credits left after this.</p>
+        </div>
+
+        <div class="cred-upg"><span class="upg-ic"><svg id="upg-glasses" viewBox="44 92 196 128" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path data-p="armL"/><path data-p="armR"/><path data-p="lensL"/><path data-p="lensR"/><path data-p="bridge"/><path data-p="lb"/><path data-p="rb"/></g></svg></span><div class="upg-t"><b id="upg-title">Not enough credits</b><span id="upg-sub">Top up to start recruiting</span></div><button type="button" class="nbtn" id="upg-btn">Buy credits</button></div>
+
+        <div class="ps-who">
+          <p class="who-desc" id="who-desc" hidden></p>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="ps-foot">
+      <div class="ft-sum"><b id="ft-need">100 credits</b><span id="ft-ppl">Not counted yet</span></div>
+      <span class="ft-hint" id="ft-hint" aria-live="polite"></span>
+      <span class="sp"></span>
+      <button type="button" class="nbtn nbtn-ghost" data-close>Cancel</button>
+      <button type="submit" class="nbtn nbtn-solid" id="go">Start recruiting<span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3335 7.99967H12.6668M8.00016 12.6663L12.6668 7.99967L8.00016 3.33301"/></svg></span></button>
+    </footer>
+  </form>
+</dialog>
+<div class="ps-toast" id="toast" role="status" aria-live="polite"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z"/><path d="M8 12.5L10.5 15L16 9"/></svg><span id="toastText"></span></div>
+
+<script>
+/* Panel modal. Two tabs that never mix: build a New segment, or pick a Saved one.
+   People are NOT counted while building: the segment is saved first (a Prolific filter set), then counted
+   (Prolific /eligibility-count), which takes time. Cost is shown in credits.
+   Mock values to confirm with the team: 5 credits per 15-min interview, a 240-credit balance, the counts. */
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const dlg = $("#ps"); if (!dlg) return;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const PER = 5, BALANCE = 60, POOL = 300000;   // demo: a paid user with 60 credits
+  if (new URLSearchParams(location.search).get("plan") === "free") document.documentElement.dataset.plan = "free";
+  const isFree = () => document.documentElement.dataset.plan === "free";
+  const fmt = n => n.toLocaleString("en-US");
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const tick = `<svg class="tick" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg>`;
+  const SHARE = { US: .38, UK: .33, CA: .05, AU: .03, Germany: .03, France: .02, Spain: .02, Italy: .02, Netherlands: .02, Poland: .02, Portugal: .02, "South Africa": .02, Mexico: .02, Ireland: .01 };
+  const NAMES = { US: "United States", UK: "United Kingdom", CA: "Canada", AU: "Australia" };
+  const FILTERS = [
+    { id: "job-position", g: "Work", t: "Job level", c: [["Executive or owner", .05], ["Director", .06], ["Manager", .18], ["Team member", .4]] },
+    { id: "industry", g: "Work", t: "Industry", c: [["Tech", .12], ["Finance", .08], ["Healthcare", .1], ["Retail", .09], ["Education", .09]] },
+    { id: "company-size", g: "Work", t: "Company size", c: [["1–9", .18], ["10–49", .17], ["50–249", .18], ["250–999", .15], ["1000+", .32]] },
+    { id: "employment-status", g: "Work", t: "Employment", c: [["Full-time", .45], ["Part-time", .17], ["Self-employed", .08]] },
+    { id: "ai-chatbots", g: "Tech", t: "AI chatbots they use", c: [["ChatGPT", .7], ["Claude", .2], ["Gemini", .35], ["Copilot", .25]] },
+    { id: "phone-operating-system", g: "Tech", t: "Phone", c: [["iPhone", .45], ["Android", .53]] },
+    { id: "online-shopping-frequency", g: "Life", t: "Shops online", c: [["Weekly", .3], ["Monthly", .4], ["Rarely", .25]] },
+    { id: "highest-education-level-completed", g: "Life", t: "Education", c: [["High school", .3], ["Undergraduate degree", .42], ["Graduate degree", .18]] },
+  ];
+  const F = Object.fromEntries(FILTERS.map(f => [f.id, f]));
+  const added = new Map();
+
+  /* ---------- saved segments ---------- */
+  const KEY = "frank-segments-v13b";
+  const SEED = [
+    { id: "s1", name: "US product managers", checked: "Counted 2 days ago", count: 1840, a: { cty: ["US"], lo: 25, hi: 55, g: "any", f: { "job-position": ["Manager", "Director"], "industry": ["Tech"] } } },
+    { id: "s2", name: "UK online shoppers", checked: "Counted Nov 28", count: 7320, a: { cty: ["UK"], lo: 25, hi: 45, g: "any", f: { "online-shopping-frequency": ["Weekly", "Monthly"] } } },
+    { id: "s3", name: "Small business owners", checked: "Counted Nov 14", count: 2110, a: { cty: ["US", "UK", "CA"], lo: 25, hi: 65, g: "any", f: { "job-position": ["Executive or owner"], "company-size": ["1–9", "10–49"] } } },
+    { id: "s4", name: "AI chatbot users", checked: "Counted Oct 30", count: 11480, a: { cty: ["US"], lo: 18, hi: 45, g: "any", f: { "ai-chatbots": ["ChatGPT", "Claude"] } } },
+  ];
+  let segs; try { segs = JSON.parse(localStorage.getItem(KEY)) || SEED; } catch (_) { segs = SEED; }
+  const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(segs)); } catch (_) {} };
+  let tab = "new", picked = null, timer;
+
+  /* ---------- the builder ---------- */
+  function audience() {
+    const f = {}; added.forEach((s, id) => { if (s.size) f[id] = [...s]; });
+    const lo = Math.max(18, Math.min(100, +$("#age-lo").value || 18)), hi = Math.max(lo, Math.min(100, +$("#age-hi").value || 100));
+    return { desc: $("#aud-desc").value.trim(), cty: $$("#cty .chip[data-v][aria-pressed=true]").map(b => b.dataset.v), lo, hi, g: $("#gender [aria-checked=true]").dataset.v, f };
+  }
+  function whoList(a) {
+    const w = [a.cty.length ? "Living in " + a.cty.map(c => NAMES[c] || c).join(", ") : "Living anywhere"];
+    Object.entries(a.f).forEach(([id, v]) => w.push(F[id].t + ": " + v.join(", ")));
+    return w;
+  }
+  function short(a) { return whoList(a).join(" · "); }
+  function countOf(a) {   // stand-in for Prolific's eligibility count
+    let s = a.cty.length ? a.cty.reduce((t, c) => t + (SHARE[c] || .01), 0) : 1;
+    s *= Math.max(.02, (Math.min(a.hi, 75) - a.lo + 1) / 58); if (a.g === "women") s *= .52; if (a.g === "men") s *= .47;
+    Object.entries(a.f).forEach(([id, v]) => { s *= Math.min(1, F[id].c.filter(c => v.includes(c[0])).reduce((t, c) => t + c[1], 0)); });
+    s *= .82 * .8 * .46 * .88; const r = POOL * s; return r < 5 ? 0 : r < 100 ? Math.round(r) : Math.round(r / 10) * 10;
+  }
+
+  function chipToggle(b) { b.addEventListener("click", () => { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"); update(); }); }
+  $$("#cty .chip[data-v]").forEach(chipToggle);
+  function countryChip(v) {
+    let b = $$("#cty .chip[data-v]").find(x => x.dataset.v === v); if (b) return b;
+    b = $("#cty .chip[data-v]").cloneNode(true); b.dataset.v = v; b.lastChild.textContent = v; chipToggle(b);
+    $("#cty .chip-add").before(b); [...$("#cty-more").options].find(o => o.value === v)?.remove(); return b;
+  }
+  $("#cty-more").addEventListener("change", e => { if (!e.target.value) return; countryChip(e.target.value).setAttribute("aria-pressed", "true"); e.target.value = ""; update(); });
+  $$("#gender [role=radio]").forEach(b => b.addEventListener("click", () => { $$("#gender [role=radio]").forEach(x => x.setAttribute("aria-checked", x === b)); update(); }));
+  $("#age-lo").addEventListener("input", update); $("#age-hi").addEventListener("input", update);
+
+  /* "Where they live": dropdown with search, several countries allowed */
+  const COUNTRIES = [["US", "United States"], ["UK", "United Kingdom"], ["CA", "Canada"], ["AU", "Australia"], ["Ireland"], ["New Zealand"], ["South Africa"],
+    ["Germany"], ["France"], ["Spain"], ["Italy"], ["Netherlands"], ["Belgium"], ["Portugal"], ["Poland"], ["Austria"], ["Switzerland"], ["Sweden"], ["Norway"],
+    ["Denmark"], ["Finland"], ["Greece"], ["Czech Republic"], ["Hungary"], ["Estonia"], ["Latvia"], ["Lithuania"], ["Slovenia"], ["Iceland"], ["Mexico"], ["Chile"],
+    ["Israel"], ["Japan"], ["South Korea"]].map(([v, n]) => ({ v, n: n || v }));
+  const csTrig = $("#cs-trig"), csMenu = $("#cs-menu"), csQ = $("#cs-q");
+  const picked_ = () => $$("#cty .chip[data-v][aria-pressed=true]").map(b => b.dataset.v);
+  const cname = v => (COUNTRIES.find(c => c.v === v) || { n: v }).n;
+  const ISO = { US: "US", UK: "GB", CA: "CA", AU: "AU", Ireland: "IE", "New Zealand": "NZ", "South Africa": "ZA", Germany: "DE", France: "FR", Spain: "ES", Italy: "IT",
+    Netherlands: "NL", Belgium: "BE", Portugal: "PT", Poland: "PL", Austria: "AT", Switzerland: "CH", Sweden: "SE", Norway: "NO", Denmark: "DK", Finland: "FI", Greece: "GR",
+    "Czech Republic": "CZ", Hungary: "HU", Estonia: "EE", Latvia: "LV", Lithuania: "LT", Slovenia: "SI", Iceland: "IS", Mexico: "MX", Chile: "CL", Israel: "IL", Japan: "JP", "South Korea": "KR" };
+  const flag = v => ISO[v] ? String.fromCodePoint(...[...ISO[v]].map(c => 127397 + c.charCodeAt(0))) : "";
+  const GLOBE = '<svg class="cs-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg>';
+  function renderCS() {
+    const on = picked_();
+    $("#cs-flags").innerHTML = on.length ? on.slice(0, 3).map(v => `<span class="cs-flag">${flag(v)}</span>`).join("") : GLOBE;
+    $("#cs-flags").classList.toggle("many", on.length > 1);
+    $("#cs-val").textContent = !on.length ? "Anywhere" : on.length <= 2 ? on.map(cname).join(", ") : `${on.slice(0, 2).map(cname).join(", ")} +${on.length - 2}`;
+    if (csMenu.hidden) return;
+    const q = csQ.value.trim().toLowerCase();
+    const list = COUNTRIES.filter(c => !q || c.n.toLowerCase().includes(q));
+    $("#cs-list").innerHTML = list.length ? list.map(c => `<button type="button" role="option" class="cs-opt" data-v="${c.v}" aria-selected="${on.includes(c.v)}" tabindex="-1"><span class="cs-box" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="cs-flag" aria-hidden="true">${flag(c.v)}</span><span>${esc(c.n)}</span></button>`).join("")
+      : `<p class="cs-none">No country matches “${esc(csQ.value.trim())}”.</p>`;
+    $$(".cs-opt", csMenu).forEach(b => b.addEventListener("click", () => toggleCountry(b.dataset.v)));
+  }
+  function toggleCountry(v) {
+    const had = $$("#cty .chip[data-v]").some(x => x.dataset.v === v);
+    const b = countryChip(v); b.setAttribute("aria-pressed", had ? b.getAttribute("aria-pressed") !== "true" : true);
+    const keepQ = csQ.value; renderCS(); csQ.value = keepQ;
+    $(`.cs-opt[data-v="${CSS.escape(v)}"]`, csMenu)?.focus(); update();
+  }
+  function openCS() { csMenu.hidden = false; csTrig.setAttribute("aria-expanded", "true"); csQ.value = ""; renderCS(); csQ.focus(); }
+  function closeCS(focus) { if (csMenu.hidden) return; csMenu.hidden = true; csTrig.setAttribute("aria-expanded", "false"); if (focus) csTrig.focus(); }
+  csTrig.addEventListener("click", () => csMenu.hidden ? openCS() : closeCS());
+  csTrig.addEventListener("keydown", e => { if (e.key === "ArrowDown") { e.preventDefault(); openCS(); } });
+  csQ.addEventListener("input", renderCS);
+  csQ.addEventListener("keydown", e => { if (e.key === "ArrowDown") { e.preventDefault(); $(".cs-opt", csMenu)?.focus(); } if (e.key === "Enter") { e.preventDefault(); const f = $(".cs-opt", csMenu); if (f) toggleCountry(f.dataset.v); } });
+  csMenu.addEventListener("keydown", e => {
+    const o = $$(".cs-opt", csMenu), i = o.indexOf(document.activeElement);
+    if (e.key === "ArrowDown" && i > -1) { e.preventDefault(); o[Math.min(o.length - 1, i + 1)].focus(); }
+    else if (e.key === "ArrowUp" && i > -1) { e.preventDefault(); i === 0 ? csQ.focus() : o[i - 1].focus(); }
+    else if (e.key === "Tab") closeCS();
+  });
+  dlg.addEventListener("pointerdown", e => { if (!csMenu.hidden && !e.target.closest(".cs")) closeCS(); });
+
+  function resetBuilder() {
+    $$("#cty .chip[data-v]").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === "US"));
+    $("#age-lo").value = 18; $("#age-hi").value = 100; $("#aud-desc").value = "";
+    $$("#gender [role=radio]").forEach(b => b.setAttribute("aria-checked", b.dataset.v === "any"));
+    added.clear(); $("#seg-name").value = ""; renderCS(); live.key = null;
+  }
+
+  /* ---------- tabs ---------- */
+  function setTab(t, focus) {
+    tab = t;
+    [["new", "#tab-new"], ["saved", "#tab-saved"]].forEach(([k, p]) => { $(p).hidden = k !== t; });
+    $("#sec-how").hidden = $("#cred").hidden = false;   // v2: interviews and credits sit on the description view
+    if (t === "new") $("#made").hidden = true;
+    renderSF();
+    $(".ps-form").scrollTop = 0; update();
+  }
+  /* "Start from": New segment, or one saved segment (shown read-only) */
+  const sf = $("#sf"), sfMenu = $("#sf-menu");
+  const IC_NEW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>';
+  const IC_SAVED = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></svg>';
+  const IC_TICK = '<svg class="sf-tick" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';
+  const cur = () => tab === "new" ? "new" : picked;
+  const ppl = g => g.count == null ? "Counting…" : fmt(g.count) + " people";
+  function renderSF() {
+    const g = segs.find(x => x.id === picked);
+    const isNew = tab === "new" || !g;
+    $("#sf-ic").innerHTML = isNew ? IC_NEW : IC_SAVED;
+    $("#sf-val").textContent = isNew ? "New segment" : g.name;
+    $("#sf-meta").textContent = isNew ? "" : ppl(g);
+    const opt = (v, ic, name, meta) => `<button type="button" role="option" class="sf-opt" data-v="${v}" aria-selected="${cur() === v}" tabindex="-1"><span class="sf-ic" aria-hidden="true">${ic}</span><span class="sf-name">${esc(name)}</span>${meta ? `<span class="sf-meta">${meta}</span>` : ""}${IC_TICK}</button>`;
+    sfMenu.innerHTML = opt("new", IC_NEW, "New segment", "")
+      + (segs.length ? `<div class="sf-sep" role="separator"></div><div class="sf-grp" role="presentation">Saved segments</div>` + segs.map(x => opt(x.id, IC_SAVED, x.name, ppl(x))).join("") : "");
+    $$(".sf-opt", sfMenu).forEach(b => b.addEventListener("click", () => choose(b.dataset.v)));
+  }
+  function choose(v) {
+    closeSF(true);
+    if (v === "new") { picked = null; renderSegs(); setTab("new"); }
+    else { if (v !== justMade) justMade = null; picked = v; renderSegs(); setTab("saved"); }
+  }
+  function openSF() {
+    renderSF(); sfMenu.hidden = false; sf.setAttribute("aria-expanded", "true");
+    (sfMenu.querySelector('[aria-selected="true"]') || sfMenu.querySelector(".sf-opt")).focus();
+  }
+  function closeSF(focus) { if (sfMenu.hidden) return; sfMenu.hidden = true; sf.setAttribute("aria-expanded", "false"); if (focus) sf.focus(); }
+  sf.addEventListener("click", () => sfMenu.hidden ? openSF() : closeSF());
+  sf.addEventListener("keydown", e => { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); openSF(); } });
+  sfMenu.addEventListener("keydown", e => {
+    const o = $$(".sf-opt", sfMenu), i = o.indexOf(document.activeElement);
+    if (e.key === "ArrowDown") { e.preventDefault(); o[Math.min(o.length - 1, i + 1)].focus(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); o[Math.max(0, i - 1)].focus(); }
+    else if (e.key === "Home") { e.preventDefault(); o[0].focus(); }
+    else if (e.key === "End") { e.preventDefault(); o[o.length - 1].focus(); }
+    else if (e.key === "Tab") closeSF();
+  });
+  dlg.addEventListener("pointerdown", e => { if (!sfMenu.hidden && !e.target.closest(".sf-wrap")) closeSF(); });
+
+  /* The chosen saved segment, shown read-only: one card, its status inside it (no separate notice). */
+  let justMade = null, editing = null;
+  const live = { key: null, count: null, t: null };   // the automatic count for the description view
+  const IC_SPIN = '<span class="sv-spin" aria-hidden="true"></span>';
+  const IC_OK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';
+  const IC_EDIT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>';
+  const IC_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>';
+  function renderSegs() {
+    renderSF();
+    const g = segs.find(x => x.id === picked);
+    if (!g) { $("#segs").innerHTML = ""; return; }
+    const counting = g.count == null;
+    const status = counting
+      ? `${IC_SPIN}<span class="sv-st-t"><b>Finding people who fit…</b><span>About a minute. You can close this and come back.</span></span>`
+      : `<span class="sv-ok">${IC_OK}</span><span class="sv-st-t"><b>${g.count ? fmt(g.count) : "Fewer than 5"} people match</b><span>${esc(g.checked || "Counted")}</span></span>`;
+    $("#segs").innerHTML = `<article class="sv${counting ? " is-wait" : ""}" aria-label="${esc(g.name)}">
+      <header class="sv-h"><b class="sv-name">${esc(g.name)}</b>${justMade === g.id ? `<span class="sv-new">Just saved</span>` : ""}<button type="button" class="sv-dup" id="sv-dup">${IC_EDIT}Edit</button></header>
+      ${g.a.desc ? `<p class="sv-desc">${esc(g.a.desc)}</p>` : ""}
+      <ul class="sv-tags">${whoList(g.a).map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+      <footer class="sv-f">${counting ? `<span class="sv-bar" aria-hidden="true"></span>` : ""}<p class="sv-st" role="status">${status}</p></footer>
+    </article>`;
+    $("#sv-dup").addEventListener("click", () => duplicate(g));
+  }
+  /* edit a copy; the saved segment never changes */
+  function duplicate(g) {
+    const a = g.a;
+    $$("#cty .chip[data-v]").forEach(b => b.setAttribute("aria-pressed", a.cty.includes(b.dataset.v)));
+    $("#age-lo").value = a.lo; $("#age-hi").value = a.hi;
+    $$("#gender [role=radio]").forEach(b => b.setAttribute("aria-checked", b.dataset.v === a.g));
+    $("#aud-desc").value = a.desc || "";
+    added.clear(); Object.entries(a.f || {}).forEach(([id, v]) => added.set(id, new Set(v)));
+    editing = g.id; renderCS();
+    picked = null; justMade = null; renderSegs(); setTab("new");
+    $("#aud-desc").focus();
+  }
+
+  /* ---------- summary: people, credits, who ---------- */
+  function update() {
+    const n = Math.max(1, Math.min(500, Math.round(+$("#n").value || 1)));
+    const seg = tab === "saved" ? segs.find(x => x.id === picked) : null;
+    const a = tab === "new" ? audience() : seg?.a;
+
+    // people
+    const ppl = $("#ppl");
+    let people = null;
+    let checked = seg?.checked;
+    // empty summary until there's a description: nothing to count or cost yet
+    const empty = tab === "new" && !(a.desc || "").trim();
+    $(".ps-aside").dataset.empty = empty;
+    if (empty) { clearTimeout(live.t); clearInterval(live.tick); live.key = null; live.count = null; }
+    else if (tab === "new") {
+      // count automatically a moment after the audience stops changing (stand-in for Prolific's eligibility count)
+      const key = JSON.stringify([a.cty, a.desc]);
+      if (key !== live.key) {
+        live.key = key; live.count = null; clearTimeout(live.t); clearInterval(live.tick);
+        // a visible process: three steps and a filling bar, then the number counts up
+        const T = reduce ? 600 : 3200, t0 = performance.now();
+        const steps = ["Reading your description", "Searching 300,000+ people", "Counting who matches"];
+        const tick = () => {
+          const k = Math.min(1, (performance.now() - t0) / T);
+          $("#pw-fill").style.width = Math.round((1 - Math.pow(1 - k, 2)) * 92) + "%";
+          $("#pw-step").textContent = steps[Math.min(2, Math.floor(k * 3))];
+        };
+        tick(); live.tick = setInterval(tick, 120);
+        live.t = setTimeout(() => {
+          clearInterval(live.tick); $("#pw-fill").style.width = "100%";
+          live.count = countOf(a);
+          live.anim = !reduce && dlg.open && live.count > 0;
+          if (live.anim) $("#cnt").textContent = "0";
+          update();
+          if (live.anim) {   // count up from 0, and always land on the real number
+            const end = live.count, c0 = performance.now(), el = $("#cnt");
+            const land = () => { if (live.count === end) { live.anim = false; el.textContent = fmt(end); } };
+            const step = () => { if (live.count !== end || !live.anim) return; const k = Math.max(0, Math.min(1, (performance.now() - c0) / 700)); el.textContent = fmt(Math.round(end * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); else land(); };
+            requestAnimationFrame(step); setTimeout(land, 800);
+          }
+        }, T);
+      }
+      checked = "Counted just now";
+    }
+    if (empty) { ppl.dataset.state = "none"; $(".ppl-none span").textContent = "We count them once you describe who you want to talk to."; }
+    else if (tab === "new" ? live.count == null : !seg) { ppl.dataset.state = tab === "new" ? "wait" : "none"; if (tab !== "new") $(".ppl-none span").textContent = "Pick a segment to see how many people are in it."; }
+    else if (tab !== "new" && seg.count == null) ppl.dataset.state = "wait";
+    else {
+      ppl.dataset.state = "done"; people = tab === "new" ? live.count : seg.count; if (!(tab === "new" && live.anim)) $("#cnt").textContent = people ? fmt(people) : "Fewer than 5";
+    }
+    $("#ft-ppl").textContent = empty ? "Not counted yet" : people == null ? "Counting people…" : fmt(people) + " people";
+
+    // credits
+    const need = n * PER, left = BALANCE - need;
+    $("#c-per").textContent = PER + " credits"; $("#c-l1").textContent = "× " + n;
+    $("#c-need").textContent = $("#ft-need").textContent = fmt(need) + " credits";
+    const note = $("#c-note"), short = left < 0, fit = Math.floor(BALANCE / PER);
+    $(".ps-aside").dataset.short = short;
+    note.className = "cred-note";
+    note.innerHTML = !short ? `${fmt(left)} of ${fmt(BALANCE)} credits left after this.`
+      : fit > 0 ? `Your ${fmt(BALANCE)} credits cover ${fit} interview${fit === 1 ? "" : "s"}. <button type="button" class="note-fit" data-n="${fit}">Do ${fit} instead</button>`
+      : "You have no credits yet.";
+    if (short) { $("#upg-title").textContent = `${fmt(-left)} credits short`; $("#upg-sub").textContent = `You have ${fmt(BALANCE)} credits`; }
+
+    // who
+    $("#who-desc").textContent = a?.desc ? "“" + a.desc + "”" : ""; $("#who-desc").hidden = !a?.desc;
+    // audience as tags: one per country, any filters, then what every panel member has
+    const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>';
+    // tags come from the description: gender, age, country, then who they are (a stand-in for the product's AI parsing)
+    const pd = parseDesc(a?.desc || "");
+    // anything in the description that maps to a Prolific filter becomes a tag (a stand-in for the product's AI parsing).
+    // Groups follow frank-panel/prolific-panel-settings.md: basics, work, income, family, product use. No ethnicity on purpose.
+    const LANGS = ["Spanish","French","German","Italian","Portuguese","Dutch","Polish","Russian","Arabic","Hindi","Chinese","Mandarin","Japanese","Korean","Turkish","Ukrainian"];
+    const WHO = [
+      // language
+      ...LANGS.map(l => [new RegExp(`\\b${l}[- ]speak(ing|ers?)\\b|\\b(speaks?|speaking|fluent in|native)\\s+${l}\\b`, "i"), "Speaks " + l]),
+      // education
+      [/\b(students?|undergrad(uate)?s?|at (uni|university|college))\b/i, "Students"],
+      [/\b(graduates?|degree holders?|(bachelor|master)'?s degree|university degree|college degree)\b/i, "Has a degree"],
+      [/\b(phd|doctorate|postgrad(uate)?s?)\b/i, "Postgraduate"],
+      // employment status
+      [/\bfull[- ]time\b/i, "Works full-time"], [/\bpart[- ]time\b/i, "Works part-time"],
+      [/\b(self[- ]employed|freelancers?|freelance|contractors?)\b/i, "Self-employed"],
+      [/\b(unemployed|job ?seekers?|looking for (a )?(job|work))\b/i, "Unemployed"], [/\b(retired|retirees?|pensioners?)\b/i, "Retired"],
+      [/\b(homemakers?|stay[- ]at[- ]home)\b/i, "Homemaker"],
+      // industry
+      [/\bI[Tt]\b|\b([Tt]ech|[Ss]oftware|[Dd]evelopers?|[Ee]ngineers?|[Pp]rogrammers?|SaaS)\b/, "Works in IT"],
+      [/\b(nurses?|doctors?|healthcare|health care|medical|clinicians?|pharma(cists?|ceutical)?)\b/i, "Works in healthcare"],
+      [/\b(teachers?|education sector|works? in education|lecturers?|professors?|school staff)\b/i, "Works in education"],
+      [/\b(finance|financial|banking|bankers?|accountants?|accounting|fintech)\b/i, "Works in finance"],
+      [/\b(retail|shop assistants?|cashiers?|store staff)\b/i, "Works in retail"],
+      [/\b(marketing|marketers?|advertising)\b/i, "Works in marketing"], [/\b(sales ?(people|reps?|teams?)|salespeople)\b/i, "Works in sales"],
+      [/\b(lawyers?|legal|attorneys?|solicitors?)\b/i, "Works in legal"], [/\b(hospitality|restaurants?|hotels?|chefs?|waiters?|waitresses?)\b/i, "Works in hospitality"],
+      [/\b(construction|builders?|architects?)\b/i, "Works in construction"], [/\b(manufacturing|factory)\b/i, "Works in manufacturing"],
+      [/\b(government|public sector|civil servants?)\b/i, "Works in government"], [/\b(real estate|realtors?|estate agents?)\b/i, "Works in real estate"],
+      [/\b(designers?|ux|ui|product managers?|PMs?)\b/i, "Works in product & design"], [/\b(hr|human resources|recruiters?)\b/i, "Works in HR"],
+      // seniority and company
+      [/\b(ceos?|cto|cfo|coo|c-level|executives?|founders?|owners? of (a )?(business|company)|senior leaders?|leadership|directors?|vps?|vice presidents?)\b/i, "Senior leaders"],
+      [/\b(managers?|team leads?|heads? of)\b/i, "Managers"], [/\b(decision[- ]makers?|make (buying|purchasing) decisions?|buyers?)\b/i, "Makes buying decisions"],
+      [/\b(small business(es)?|smbs?|sm(e|es)|startups?|start-ups?)\b/i, "Small companies"], [/\b(enterprise|large compan(y|ies)|corporations?|big compan(y|ies))\b/i, "Large companies"],
+      // income
+      [/\b(high[- ]income|high earners?|wealthy|affluent)\b/i, "High income"], [/\b(low[- ]income|low earners?|on a budget)\b/i, "Low income"],
+      // family and home
+      [/\b(parents?|mothers?|fathers?|mums?|moms?|dads?|with (kids|children)|have (kids|children))\b/i, "Parents"],
+      [/\b(young kids|toddlers?|babies|baby|newborns?|young children)\b/i, "Young children"],
+      [/\b(married|spouses?|husbands?|wives)\b/i, "Married"], [/\bsingles?\b/i, "Single"],
+      [/\b(homeowners?|own (a|their) home)\b/i, "Homeowners"], [/\b(renters?|rent (a|their) (home|flat|apartment))\b/i, "Renters"],
+      [/\b(dog|cat|pet) owners?\b|\bown (a )?(dog|cat|pets?)\b|\bhave (a )?(dog|cat|pets?)\b/i, "Pet owners"],
+      [/\b(drivers?|car owners?|own a car|drive (a car|to work))\b/i, "Drives a car"],
+      // product and tech use
+      [/\bshop(s|ping)? online\b|\bonline shop(pers?|ping)\b|\bbuy (things |groceries )?online\b|\be-?commerce\b/i, "Shops online"],
+      [/\b(groceries|grocery)\b/i, "Buys groceries"],
+      [/\b(iphone|ios)( users?)?\b/i, "iPhone users"], [/\b(android)( users?)?\b/i, "Android users"],
+      [/\b(mac|macbook|macos)( users?)?\b/i, "Mac users"], [/\bwindows( users?)?\b/i, "Windows users"],
+      [/\b(chatgpt|ai chatbots?|ai assistants?|claude|gemini|copilot|use ai)\b/i, "Uses AI chatbots"],
+      [/\b(netflix|streaming|spotify|disney\+?|hulu)\b/i, "Uses streaming services"],
+      [/\b(online banking|mobile banking|banking apps?|neobanks?|banks? online)\b/i, "Banks online"],
+      [/\b(gamers?|gaming|video games?)\b/i, "Gamers"], [/\b(travel(l)?ers?|travel(s)? (often|a lot)|frequent fl(y|i)ers?)\b/i, "Travels often"],
+      [/\b(social media|instagram|tiktok|facebook|linkedin)( users?)?\b/i, "Uses social media"],
+      [/\b(fitness|gym|runners?|athletes?|work ?out)\b/i, "Into fitness"], [/\b(vegans?|vegetarians?)\b/i, "Vegetarian or vegan"],
+      [/\b(smokers?|smoke)\b/i, "Smokers"], [/\b(investors?|invest(s|ing)? in|stocks?|crypto)\b/i, "Investors"]];
+    const tags = !a ? [] : [
+      ...(pd.g === "men" ? ["Men"] : pd.g === "women" ? ["Women"] : []),
+      ...(pd.age ? [pd.age[1] >= 100 ? `Aged ${pd.age[0]}+` : pd.age[0] <= 18 ? `Under ${pd.age[1]}` : `Aged ${pd.age[0]}–${pd.age[1]}`] : []),
+      ...(a.cty.length ? a.cty.map(c => PIN + esc(NAMES[c] || c)) : [PIN + "Anywhere"]),
+      ...[...new Set(WHO.filter(([re]) => re.test(a.desc || "")).map(([, t]) => t))]];
+    $("#who").className = "tags";
+    $("#who").innerHTML = a ? tags.map(t => `<li>${t}</li>`).join("") : `<li style="color:var(--muted-fg)">No segment picked yet</li>`;
+
+    // main button
+    const go = $("#go");
+    go.firstChild.textContent = "Start recruiting";
+    go.disabled = (tab !== "new" && !seg) || people == null || people < n || left < 0;
+    if (empty) { go.disabled = true; $("#ft-hint").textContent = "Describe who you want to recruit."; return; }
+    if (isFree()) { $("#upg-sub").textContent = people ? `Reach ${fmt(people)} people` : "Upgrade to reach them"; go.disabled = true; $("#ft-hint").textContent = "Upgrade to start recruiting."; return; }
+    $("#ft-hint").textContent = tab !== "new" && !seg ? "Pick a segment to start recruiting."
+      : people == null ? "Counting people who match…"
+      : people < n ? "Not enough people for this many interviews."
+      : left < 0 ? `Add ${fmt(-left)} credits to start recruiting.` : "";
+  }
+  $$(".step", dlg).forEach(b => b.addEventListener("click", () => { const i = $("#n"); i.value = Math.max(1, Math.min(500, (+i.value || 0) + +b.dataset.step)); update(); }));
+  $("#n").addEventListener("input", update);
+  $("#aud-desc").addEventListener("input", update);
+
+  /* Fill the fields below from the description (a stand-in for the product's AI parsing):
+     countries, an age range and a gender are picked up when the text names them. */
+  const CTY_WORDS = [
+    ["US", /\b(US|USA|U\.S\.A?\.?)\b/, /\bunited states\b|\bamerica(n|ns)?\b/],
+    ["UK", /\b(UK|U\.K\.)\b/, /\bunited kingdom\b|\bbritain\b|\bbritish\b|\bengland\b|\bscotland\b|\bwales\b/],
+    ["CA", null, /\bcanad(a|ian|ians)\b/], ["AU", null, /\baustralia(n|ns)?\b/],
+    ["Germany", null, /\bgerman(y|s)?\b/], ["France", null, /\bfrance\b|\bfrench\b/], ["Spain", null, /\bspain\b|\bspanish\b/],
+    ["Italy", null, /\bital(y|ian|ians)\b/], ["Netherlands", null, /\bnetherlands\b|\bdutch\b|\bholland\b/], ["Poland", null, /\bpoland\b|\bpolish\b/],
+    ["Portugal", null, /\bportugal\b|\bportuguese\b/], ["South Africa", null, /\bsouth africa(n|ns)?\b/], ["Mexico", null, /\bmexic(o|an|ans)\b/], ["Ireland", null, /\bireland\b|\birish\b/]
+  ];
+  const DECADES = { twenties: 20, thirties: 30, forties: 40, fifties: 50, sixties: 60, seventies: 70 };
+  function parseDesc(txt) {
+    const t = txt.toLowerCase(), out = {};
+    const noLang = txt.replace(/\b[A-Za-z]+[- ]speak(ing|ers?)\b|\b(speaks?|speaking|fluent in|native)\s+[A-Za-z]+\b/gi, " ");
+    const cty = CTY_WORDS.filter(([, up, low]) => (up && up.test(noLang)) || low.test(noLang.toLowerCase())).map(([v]) => v);
+    if (cty.length) out.cty = cty;
+    const ok = n => n >= 18 && n <= 100;
+    let m;
+    if ((m = t.match(/\b(\d{2})\s*(?:-|–|to|and)\s*(\d{2})\b/)) && ok(+m[1]) && ok(+m[2]) && +m[1] < +m[2]) out.age = [+m[1], +m[2]];
+    else if ((m = t.match(/in their (\d)0s\b/)) && ok(+m[1] * 10)) out.age = [+m[1] * 10, +m[1] * 10 + 9];
+    else if ((m = t.match(/in their (twenties|thirties|forties|fifties|sixties|seventies)\b/))) out.age = [DECADES[m[1]], DECADES[m[1]] + 9];
+    else {
+      const lo = t.match(/\b(?:over|above|older than|at least)\s*(\d{2})\b|\b(\d{2})\s*\+/), hi = t.match(/\b(?:under|below|younger than)\s*(\d{2})\b/);
+      const l = lo && +(lo[1] || lo[2]), h = hi && +hi[1];
+      if ((l && ok(l)) || (h && ok(h))) out.age = [l && ok(l) ? l : 18, h && ok(h) ? h : 100];
+    }
+    const w = /\b(women|woman|female|females|mothers|mums|moms|girls|ladies|wives)\b/.test(t), mn = /\b(men|man|male|males|fathers|dads|guys|husbands)\b/.test(t);
+    if (w !== mn) out.g = w ? "women" : "men";
+    else if (w && mn) out.g = "any";
+    return out;
+  }
+  let autoT;
+  function autoFill() {
+    const p = parseDesc($("#aud-desc").value), done = [];
+    if (p.cty) {
+      p.cty.forEach(v => countryChip(v));
+      $$("#cty .chip[data-v]").forEach(b => b.setAttribute("aria-pressed", p.cty.includes(b.dataset.v)));
+      done.push(["where they live", "#cs-trig"]); renderCS();
+    }
+
+
+    if (done.length) {
+      if (!reduce) done.forEach(([, sel]) => $(sel)?.animate([{ boxShadow: "0 0 0 4px rgb(209 248 153 / .9)" }, { boxShadow: "0 0 0 0 rgb(209 248 153 / 0)" }], { duration: 900, easing: "ease-out" }));
+      update();
+    }
+  }
+  $("#aud-desc").addEventListener("input", () => { clearTimeout(autoT); autoT = setTimeout(autoFill, 600); });
+
+  /* ---------- create the segment, then count it ---------- */
+  function countLater(seg) {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      seg.count = countOf(seg.a); seg.checked = "Counted just now"; keep(); renderSegs(); update();
+      if (!reduce && dlg.open) $("#ppl").animate([{ opacity: .3 }, { opacity: 1 }], { duration: 300 });
+    }, reduce ? 800 : 4000);   // the real count takes about a minute
+  }
+  function createSegment() {
+    const a = audience();
+    const words = a.desc ? a.desc.split(/\s+/).slice(0, 5).join(" ").replace(/[.,;:]$/, "") : "";
+    const name = (words || (a.cty.length === 1 ? (NAMES[a.cty[0]] || a.cty[0]) + " audience" : a.cty.length ? "Your audience" : "Anywhere")).slice(0, 40);
+    if (editing) segs = segs.filter(x => x.id !== editing);   // editing replaces the audience; no history is kept
+    const seg = { id: "s" + Date.now(), name, checked: "", count: null, a };
+    segs.unshift(seg); keep(); picked = seg.id; editing = null; renderSegs(); resetBuilder();
+    setTab("saved");
+
+    countLater(seg);
+  }
+  $("#c-note").addEventListener("click", e => { const b = e.target.closest(".note-fit"); if (!b) return; $("#n").value = b.dataset.n; update(); });
+  $("#upg-btn").addEventListener("click", () => { const t = $("#toast"); $("#toastText").textContent = "Opening credits…"; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2400); });
+  /* ---------- Frank's glasses: the same engine as the landing page (FrankGlasses, V21.22) ----------
+     A 3D-projected drawing that eases between poses, turns toward the pointer, drifts a few px with it,
+     blinks now and then (a slow blink on touch) and can nod. Reduced motion: still. */
+  const glasses = (() => {
+    const B = 39.5;
+    const P = {
+      Ready:     { v: [68.5,108,120.5,108,0, 162,108,214,108,0, 0,0,0,1, 0,B,B,B, 0,B,B,B, 0,0], f: 16, idle: [13,0.006,4000] },
+      Welcome:   { v: [68,98,121,98,-7, 162,98,215,98,-7, 0,0,-3,1, -1,B,B,33, -1,B,B,33, 0,6], f: 12 },
+      Curious:   { v: [61.5,119.2,105.3,93.4,0, 162.5,112.3,214.1,111.9,0, 0,0,0,1, 0,B,42,B, 0,B,38,B, 0,0], f: 12 },
+      Grateful:  { v: [70,108,120,108,-5, 162,108,212,108,-5, 0,0,4,0.98, 0,B,38,30, 0,B,38,30, 0,-12], f: 20 },
+    };
+    const f = n => Math.round(n * 100) / 100;
+    const K = 0.5523, CY = 164.37, OX = 141.44, OY = 164.37, D = 700, CURV = 0.0016, BROW_Z = -16, DEG = Math.PI / 180, W = 10;   /* thicker lines: drawn at 24px here */
+    const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+    const lensPts = (cx, cy, rx, t, b) => [[cx-rx,cy],[cx-rx,cy-K*t],[cx-K*rx,cy-t],[cx,cy-t],[cx+K*rx,cy-t],[cx+rx,cy-K*t],[cx+rx,cy],[cx+rx,cy+K*b],[cx+K*rx,cy+b],[cx,cy+b],[cx-K*rx,cy+b],[cx-rx,cy+K*b],[cx-rx,cy]];
+    const curvePts = (x1, y1, x2, y2, pk) => { const o = pk*4/3, dx = x2-x1, dy = y2-y1; return [[x1,y1],[x1+dx/3,y1+dy/3+o],[x1+2*dx/3,y1+2*dy/3+o],[x2,y2]]; };
+    const toD = (Q, close) => { let s = `M${f(Q[0][0])},${f(Q[0][1])}`; for (let i = 1; i < Q.length; i += 3) s += `C${f(Q[i][0])},${f(Q[i][1])} ${f(Q[i+1][0])},${f(Q[i+1][1])} ${f(Q[i+2][0])},${f(Q[i+2][1])}`; return close ? s + "Z" : s; };
+    const shape = v => {
+      const yaw = v[22]*DEG, pitch = v[23]*DEG, roll = v[10]*DEG, tz = D*(1 - 1/v[13]);
+      const cr = Math.cos(roll), sr = Math.sin(roll), cyw = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+      const pr = (X, Y, Z) => {
+        let x = X - OX, y = Y - OY, z = Z;
+        let y0 = y - 40; [x, y0] = [x*cr - y0*sr, x*sr + y0*cr]; y = y0 + 40;
+        let z0 = z + 100; [x, z0] = [x*cyw + z0*syw, -x*syw + z0*cyw]; z = z0 - 100;
+        let y1 = y - 120, z1 = z + 120; [y1, z1] = [y1*cp - z1*sp, y1*sp + z1*cp]; y = y1 + 120; z = z1 - 120;
+        z += tz; const s = D / (D - z);
+        return [OX + x*s + v[11], OY + y*s + v[12], s];
+      };
+      const zc = X => -CURV*(X - OX)*(X - OX);
+      const onFace = (pts, zo) => pts.map(([x, y]) => pr(x, y, zo + zc(x)));
+      const [ldy, lrx, lt, lbt, rdy, rrx, rt, rbt] = v.slice(14, 22);
+      const lx = 94.5, rx = 188.38, ly = CY + ldy, ry = CY + rdy;
+      const arm = (hx, hy, sg) => {
+        const zh = zc(hx);
+        const pts = [[hx, hy, zh], [hx+sg*4, hy, zh-2], [hx+sg*10, hy, zh-40], [hx+sg*13, hy+1, zh-70]];
+        const h = pr(...pts[0]), e = pr(...pts[3]);
+        const k = clamp(sg*(e[0] - h[0]) / 4, 0, 1);
+        const Q = pts.map(p => pr(p[0] + (p[0]-pts[0][0])*(k-1), p[1] + (p[1]-pts[0][1])*(k-1), p[2] + (p[2]-pts[0][2])*(k-1)));
+        return { d: k < 0.01 ? "" : toD(Q), w: f(W*(h[2]+e[2])/2), o: f(clamp(k*2.5, 0, 1)) };
+      };
+      const aL = arm(lx - lrx, ly, -1), aR = arm(rx + rrx, ry, 1);
+      const cw = (x, y, z) => f(W * pr(x, y, z + zc(x))[2]);
+      return {
+        lensL: [toD(onFace(lensPts(lx, ly, lrx, lt, lbt), 0), true), cw(lx, ly, 0)],
+        lensR: [toD(onFace(lensPts(rx, ry, rrx, rt, rbt), 0), true), cw(rx, ry, 0)],
+        bridge: [toD(onFace(curvePts(lx+lrx, ly, rx-rrx, ry, -2), 0)), cw(OX, CY, 0)],
+        lb: [toD(onFace(curvePts(v[0], v[1], v[2], v[3], v[4]), BROW_Z)), cw((v[0]+v[2])/2, (v[1]+v[3])/2, BROW_Z)],
+        rb: [toD(onFace(curvePts(v[5], v[6], v[7], v[8], v[9]), BROW_Z)), cw((v[5]+v[7])/2, (v[6]+v[8])/2, BROW_Z)],
+        armL: [aL.d, aL.w, aL.o], armR: [aR.d, aR.w, aR.o],
+      };
+    };
+    const bez = (x1, y1, x2, y2) => t => {
+      const cx = s => 3*x1*s*(1-s)*(1-s) + 3*x2*s*s*(1-s) + s*s*s, cy = s => 3*y1*s*(1-s)*(1-s) + 3*y2*s*s*(1-s) + s*s*s;
+      let lo = 0, hi = 1, s = t; for (let i = 0; i < 22; i++) { s = (lo + hi) / 2; if (cx(s) < t) lo = s; else hi = s; } return cy(s);
+    };
+    const ez = bez(0.65, 0, 0.35, 1);
+
+    const el = $("#upg-glasses"), paths = {};
+    $$("path[data-p]", el).forEach(p => paths[p.dataset.p] = p);
+    const touch = matchMedia("(hover: none), (pointer: coarse)").matches;
+    let name = "Welcome", from = P.Welcome.v.slice(), last = from.slice(), t0 = performance.now();
+    let off = [0, 0], mouse = null, nextBlink = 0, b0 = 0, r0 = 0;
+    addEventListener("mousemove", e => { mouse = [e.clientX, e.clientY]; }, { passive: true });
+
+    function draw(vv) {
+      const s = shape(vv);
+      for (const k of ["lensL", "lensR", "bridge", "lb", "rb"]) { paths[k].setAttribute("d", s[k][0]); paths[k].setAttribute("stroke-width", s[k][1]); }
+      for (const k of ["armL", "armR"]) { paths[k].setAttribute("d", s[k][0]); paths[k].setAttribute("stroke-width", s[k][1]); paths[k].setAttribute("stroke-opacity", s[k][2]); }
+    }
+    function frame(now) {
+      const pp = P[name];
+      const e = ez(Math.min(1, (now - t0) / (pp.f * 1000 / 30)));
+      const v = pp.v.map((x, i) => from[i] + (x - from[i]) * e);
+      if (pp.idle) { const [i, amp, per] = pp.idle; v[i] += amp * Math.sin((now - t0) * 2 * Math.PI / per) * e; }
+      last = v.slice();
+      let tgt = [0, 0];
+      if (!touch && mouse) {
+        const r = el.getBoundingClientRect();
+        const dx = (mouse[0] - (r.left + r.width / 2)) / innerWidth, dy = (mouse[1] - (r.top + r.height / 2)) / innerHeight;
+        tgt = [clamp(dx * 2, -1, 1) * 16, -clamp(dy * 2, -1, 1) * 9];
+      }
+      off = [off[0] + (tgt[0] - off[0]) * 0.08, off[1] + (tgt[1] - off[1]) * 0.08];
+      const vv = v.slice(); vv[22] += off[0]; vv[23] += off[1];
+      if (!touch) { vv[11] += off[0] * 0.55; vv[12] -= off[1] * 0.6; }
+      if (!nextBlink) nextBlink = now + 1800 + Math.random() * 2500;
+      if (!b0 && now >= nextBlink) b0 = now;
+      if (b0) {
+        const t = (now - b0) / (touch ? 520 : 170);
+        if (t >= 1) { b0 = 0; nextBlink = now + 2800 + Math.random() * 3700; }
+        else { const b = Math.sin(Math.PI * ez(t)); [16, 17, 20, 21].forEach(i => { vv[i] *= 1 - 0.86 * b; }); [1, 3, 6, 8].forEach(i => { vv[i] += 5 * b; }); }
+      }
+      if (r0) {
+        const t = (now - r0) / 1050;
+        if (t >= 1) r0 = 0;
+        else { const n = Math.sin(t * Math.PI * 4) * (1 - t), env = Math.sin(Math.PI * ez(t)); vv[23] -= 11 * n; vv[12] += 4 * Math.max(0, n); [17, 21].forEach(i => vv[i] -= 6 * env); [4, 9].forEach(i => vv[i] -= 3 * env); }
+      }
+      draw(vv);
+      requestAnimationFrame(frame);
+    }
+    const pose = p => { if (reduce || p === name) return; from = last.slice(); name = p; t0 = performance.now(); };
+    const nod = () => { if (!reduce) r0 = performance.now(); };
+    if (reduce) { name = "Ready"; draw(P.Ready.v); } else requestAnimationFrame(frame);
+    return { pose, nod };
+  })();
+  /* the banner's glasses: settle into Ready, look curious while the banner is hovered, nod when Upgrade is pressed */
+  setTimeout(() => glasses.pose("Ready"), 900);
+  $(".cred-upg").addEventListener("pointerenter", () => glasses.pose("Curious"));
+  $(".cred-upg").addEventListener("pointerleave", () => glasses.pose("Ready"));
+  $("#upg-btn").addEventListener("click", () => glasses.nod());
+  $("#ps-form").addEventListener("submit", e => {
+    e.preventDefault();
+    if ($("#go").disabled) return;
+    if (tab === "new") {
+      const a = audience(), n = Math.round(+$("#n").value);
+      const words = a.desc ? a.desc.split(/\s+/).slice(0, 5).join(" ").replace(/[.,;:]$/, "") : "";
+      const name = (words || (a.cty.length === 1 ? (NAMES[a.cty[0]] || a.cty[0]) + " audience" : "your audience")).slice(0, 40);
+      close();
+      setTimeout(() => { const t = $("#toast"); $("#toastText").textContent = `Recruiting ${n} people from “${name}”. ${fmt(n * PER)} credits reserved.`; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 3400); }, 250);
+      return;
+    }
+    const seg = segs.find(x => x.id === picked); if (!seg) return;
+    const n = Math.round(+$("#n").value);
+    segs = [seg, ...segs.filter(x => x !== seg)]; keep();
+    close();
+    setTimeout(() => { const t = $("#toast"); $("#toastText").textContent = `Recruiting ${n} people from “${seg.name}”. ${fmt(n * PER)} credits reserved.`; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 3400); }, 250);
+  });
+
+  /* ---------- open / close ---------- */
+  let opener = null;
+  function open(o) {
+    if (dlg.open) return; opener = o || document.activeElement;
+    segs.filter(s => s.count == null).forEach(countLater);
+    picked = null; renderSegs(); setTab("new");
+    dlg.showModal(); document.documentElement.style.overflow = "hidden";
+    requestAnimationFrame(() => requestAnimationFrame(() => dlg.classList.add("in")));
+  }
+  function close() {
+    if (!dlg.open) return; dlg.classList.remove("in");
+    setTimeout(() => { dlg.close(); document.documentElement.style.overflow = "";  opener?.focus?.(); }, reduce ? 150 : innerWidth <= 760 ? 340 : 200);
+  }
+  dlg.addEventListener("cancel", e => { e.preventDefault(); if (!sfMenu.hidden) closeSF(true); else if (!csMenu.hidden) closeCS(true); else close(); });
+  dlg.addEventListener("click", e => { if (e.target === dlg) close(); });
+  $$("[data-close]", dlg).forEach(b => b.addEventListener("click", close));
+  $$('a[href="#find-people"]').forEach(a => a.addEventListener("click", e => { e.preventDefault(); history.replaceState(null, "", "#find-people"); open(a); }));
+  setTimeout(() => open(), 1000);   // let the interviews list show first, so the jump from Research share options reads as "you are now on the list"
+  /* closing shows a "Find people" button that opens the modal again */
+  const behind = document.getElementById("behind"), reopenBtn = document.getElementById("reopen");
+  dlg.addEventListener("close", () => { behind.removeAttribute("aria-hidden"); reopenBtn.hidden = false; reopenBtn.focus(); });
+  renderCS();   // flags on the country dropdown from the start
+  reopenBtn.addEventListener("click", e => { e.preventDefault(); reopenBtn.hidden = true; behind.setAttribute("aria-hidden", "true"); open(reopenBtn); });
+})();
+</script>
+
+</body>
+</html>
