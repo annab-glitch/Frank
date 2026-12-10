@@ -1535,3 +1535,14 @@ body { font-size: 14px; }
   requestAnimationFrame(placeAll);
 })();
 </script>
+
+<!-- Embed mode (?embed): opened as a modal over the interviews list. The page is transparent, the skeleton app
+     behind is hidden, and closing (X or Esc) tells the parent page to remove the modal. -->
+<style>html.emb,html.emb body{background:transparent!important}html.emb #behind{display:none!important}</style>
+<script>
+(()=>{if(!new URLSearchParams(location.search).has("embed"))return;
+  document.documentElement.classList.add("emb");
+  const o=document.getElementById("overlay");
+  new MutationObserver(()=>{if(o.hidden)parent.postMessage({frank:"widget-closed"},"*")}).observe(o,{attributes:true,attributeFilter:["hidden"]});
+})();
+</script>
