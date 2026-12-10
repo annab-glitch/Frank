@@ -798,7 +798,8 @@ tr:hover .who .play{opacity:1}
 .head .title h1{font:600 20px/28px "Figtree",var(--font-sans)!important;letter-spacing:-.01em!important}
 /* selection: the header row turns into a selection bar (count, Download All, Clear, more) */
 .bulk{display:none!important}
-.tbl thead tr.selbar th{height:45px;padding:0 12px!important;background:var(--custom-greige-50,#f9f8f6)!important;text-align:left}
+.tbl thead tr.cols th{padding-top:9.5px!important;padding-bottom:9.5px!important}   /* header row 40px, same as the selection bar */
+.tbl thead tr.selbar th{height:40px;padding:0 12px!important;background:var(--muted,#f5f5f5)!important;text-align:left}
 .sb{display:flex;align-items:center;gap:4px;font:500 14px/20px var(--font-sans);color:var(--foreground)}
 .sb-n{min-width:22px;height:22px;padding:0 6px;display:inline-grid;place-items:center;border-radius:9999px;background:var(--custom-blue-700,#2a5be9);color:#fff;font:600 12px/1 var(--font-sans);font-variant-numeric:tabular-nums}
 .sb-l{margin-left:6px;font-weight:400;color:var(--foreground)}
@@ -807,6 +808,11 @@ tr:hover .who .play{opacity:1}
 .sb-btn:hover{background:var(--custom-greige-100,#f3f1ef)}
 .sb-btn svg{width:16px;height:16px}
 .sb-ic{width:32px;padding:0;justify-content:center}
+/* checkboxes: Frank primary (olive) when checked, with a centred white tick; never black */
+#rows .box,thead .box{width:16px;height:16px;border:1px solid #D6D4CE;border-radius:4px;background:#fff;position:relative;transition:background-color .12s ease,border-color .12s ease}
+#rows .box:hover{border-color:#a59f98}
+#rows tr.sel .box,.box.on{background:#474739!important;border-color:#474739!important}
+#rows tr.sel .box::after,.box.on::after{content:""!important;position:absolute;inset:0;background:center/12px 12px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E");font-size:0}
 /* metrics strip: five figures on an even grid */
 .kpis{margin-bottom:8px!important}   /* 28px from the metrics to the table toolbar (20px padding + 8px), so the toolbar reads as part of the table */
 .kpis{display:grid!important;grid-template-columns:repeat(5,minmax(104px,152px));gap:0!important}
