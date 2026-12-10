@@ -523,7 +523,7 @@
   letter-spacing: 0;
 }
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0}
 body{font:var(--text-body-sm);font-family:var(--font-sans);background:var(--custom-greige-100);color:var(--foreground);padding:6px;-webkit-font-smoothing:antialiased}
@@ -632,8 +632,8 @@ tr.sim td{background:var(--custom-greige-25)}
 .play{width:28px;height:28px;border-radius:50%;border:0;background:var(--primary);color:var(--primary-foreground);font-size:10px;cursor:pointer;opacity:0;transition:opacity .15s}
 tr:hover .play{opacity:1}
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
-/* media type next to the participant, like the Frank app: camera = video, microphone = voice only (custom-blue-100 / custom-blue-700) */
-.media{display:inline-grid;place-items:center;width:28px;height:28px;flex:none;border-radius:9999px;background:#ecf1fc;color:#2a5be9}
+/* media type next to the participant, like the Frank app: camera = video, microphone = voice only (brand-secondary violet: custom-violet-100 / custom-violet-700) */
+.media{display:inline-grid;place-items:center;width:28px;height:28px;flex:none;border-radius:9999px;background:#f3eefc;color:#8931da}
 .media svg{width:16px;height:16px}
 th.md,td.md{width:44px;padding-left:0;padding-right:4px}
 /* on hover (or while playing) the play button takes the place of the voice/video icon */
@@ -779,6 +779,32 @@ tr:hover .who .play{opacity:1}
 .meta{gap:8px!important}
 .kpis strong{font-size:24px!important;line-height:32px!important}
 .kpis{gap:48px!important}
+/* Recruited: how far the panel order has got against its limit */
+/* simulations banner: heading-5 title, body-sm description, violet AI badge, original white button */
+#simintro{justify-content:flex-start;gap:14px;margin:16px 0 4px!important;padding:16px!important;border-radius:12px!important;background:#fff!important;border:1px solid #EAEAEA!important;box-shadow:0 1px 1.5px rgb(23 23 23 / .04)}
+#simintro .si-ic{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:9999px;background:#ecfeff;color:#06b6d4;font-size:16px;line-height:1}
+#simintro .si-t{flex:1;min-width:0}
+/* simulated = ✦ in light cyan (cyan-500 on cyan-50); violet stays for voice/video */
+.sim-spark{color:#06b6d4!important}
+#simintro h5{font:600 16px/24px "Figtree",var(--font-sans);letter-spacing:0;color:var(--foreground)}
+#simintro p{margin-top:2px;font:400 14px/20px var(--font-sans);color:var(--muted-foreground)}
+/* study title: design system heading-4 (Figtree 20/28, semibold, -0.01em) */
+.head .title h1{font:600 20px/28px "Figtree",var(--font-sans)!important;letter-spacing:-.01em!important}
+/* metrics strip: five figures on an even grid */
+.kpis{margin-bottom:8px!important}   /* 28px from the metrics to the table toolbar (20px padding + 8px), so the toolbar reads as part of the table */
+.kpis{display:grid!important;grid-template-columns:repeat(5,minmax(104px,152px));gap:0!important}
+@media (max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px!important}}
+.kpis>.kpi-rec{min-width:0}
+.kpis .unit{font-size:16px;line-height:1;font-weight:500;color:var(--muted-foreground);letter-spacing:0}
+.kpis .unit:not(:first-child){margin-left:1px}
+.kpi-rec .of{margin-left:4px;font-size:16px;line-height:1;font-weight:500;color:var(--muted-foreground);letter-spacing:0}
+.kpi-rec{cursor:default}
+.kpi-rec strong{display:flex!important;align-items:baseline}
+.rec-ring{width:22px;height:22px;margin-right:8px;flex:none;align-self:center;transform:rotate(-90deg)}
+.rec-ring circle{fill:none;stroke:var(--custom-greige-200,#ebe8e3);stroke-width:3.5}
+.rec-ring .fill{stroke:var(--custom-lime-500,#a0d05f);stroke-linecap:round}
+@media (prefers-reduced-motion:no-preference){.rec-ring .fill{animation:rec-fill .9s cubic-bezier(.16,1,.3,1) .2s both}}
+@keyframes rec-fill{from{stroke-dasharray:0 100}}
 .pg.dis{color:#B5B3AE;cursor:default}
 .tbl td,.tbl th{white-space:nowrap}
 .tbl td:last-child,.tbl th:last-child{padding-right:0;text-align:right}
@@ -817,7 +843,11 @@ tr:has(.play.on) td{background:#FBFBFA}
 .tbl{border:0!important;border-radius:0!important;overflow:visible!important;margin-top:0!important}
 .tbl th:first-child,.tbl td:first-child{padding-left:0}
 .tbl thead th{border-bottom:1px solid var(--border)}
-.pager{border-top:1px solid #F0EFEC!important;padding:12px 0 0!important}   /* divider between the last row and the pager, same colour as the row lines */
+.pager{border-top:1px solid #F0EFEC!important;padding:12px 0!important;position:sticky;bottom:-24px;z-index:3;background:#fff;margin-bottom:-12px}
+.pgs{display:inline-flex;align-items:center;gap:4px}
+.pg{font:inherit;background:none}
+.pg.gap{cursor:default}
+button.pg:not(.dis):not(.cur):hover{background:var(--custom-greige-50,#f9f8f6)}   /* divider between the last row and the pager, same colour as the row lines */
 .simintro{border:0!important;background:var(--muted);}
 /* reference-style table */
 @keyframes rin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -831,6 +861,8 @@ tr:has(.play.on) td{background:#FBFBFA}
 .tbl thead th{padding-top:12px!important;padding-bottom:12px!important}
 #rows td:first-child{padding-left:12px!important}
 #rows td:last-child{padding-right:12px!important}
+/* hovered row: one step darker than selected/playing (custom-greige-50) */
+table #rows tr:hover td{background:var(--custom-greige-50,#f9f8f6)!important}
 /* rounded corners only on the hovered row */
 #rows tr:hover td:first-child{border-radius:10px 0 0 10px}
 #rows tr:hover td:last-child{border-radius:0 10px 10px 0}
@@ -890,12 +922,12 @@ tr:has(.play.on) td{background:#FBFBFA}
    <div class="tabs"><span class="on"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></svg>Interviews</span><span class=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7"/></svg>Performance</span><span class=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 2 2 3-3M3 13l2 2 3-3M11 7h10M11 14h10M11 20h10"/></svg>Action Items</span><span class=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>Clips</span><span class=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.2L4 20.5l1.3-4.6A8 8 0 1 1 21 12z"/><path d="M12 8.5l.9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z"/></svg>Analytics Chat</span></div>
   </div>
   <div class="body">
-   <div class="kpis"><div><small>Interviews</small><strong>78</strong></div><div><small>Completion rate</small><strong>82%</strong></div><div><small>Avg. length</small><strong>05:12</strong></div><div><small>Avg. rating</small><strong>4.1</strong></div></div>
-      <div class="simintro hidden" id="simintro"><div><b>Test interviews with AI personas</b><div class="sub2">Check your guide before real participants see it. These never count toward your results.</div></div><button class="btn"><span class="spark">✦</span>Run test interview</button></div>
+   <div class="kpis"><div><small>Interviews</small><strong>78</strong></div><div><small>Completion rate</small><strong>82%</strong></div><div><small>Avg. length</small><strong>5<span class="unit">m</span> 12<span class="unit">s</span></strong></div><div><small>Avg. rating</small><strong>4.1<span class="unit"> / 5</span></strong></div><div class="kpi-rec" title="12 of 20 recruited · 8 left"><small>Recruited</small><strong><svg class="rec-ring" viewBox="0 0 22 22" role="progressbar" aria-label="Recruited from the panel" aria-valuenow="12" aria-valuemin="0" aria-valuemax="20"><circle cx="11" cy="11" r="8.5"/><circle class="fill" cx="11" cy="11" r="8.5" pathLength="100" stroke-dasharray="60 100"/></svg>12<span class="of"> / 20</span></strong></div></div>
+      
    <div class="tbl">
     <div class="tbar"><div class="tseg"><button class="on" data-f="all">All <span class="count">84</span></button><button data-f="real">Participants <span class="count">78</span></button><button data-f="panel">Recruited <span class="count">12</span></button><button data-f="sim">Simulations <span class="count">6</span></button></div><div class="tright"><div class="srch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> Search</div><button class="tb"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg> Filter</button><button class="tb ic" title="Columns" aria-label="Columns"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg></button></div></div>
-    <table><thead><tr><th class="cb"><span class="box"></span></th><th class="md"><span class="sr">Media</span></th><th>Participant</th><th>Date <span class="so"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></svg></span></th><th>Engagement <span class="so"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></svg></span></th><th>Status <span class="so"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></svg></span></th><th>Rating <span class="so"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></svg></span></th><th>Country</th><th>Source</th><th class="acts-h"><span class="sr">Actions</span></th></tr></thead><tbody id="rows"></tbody></table>
-    <div class="pager"><span class="showing" id="showing"></span><span style="flex:1"></span><span class="pg dis">Previous</span><span class="pg cur">1</span><span class="pg">2</span><span class="pg">3</span><span class="pg">…</span><span class="pg">Next</span></div>
+    <div class="simintro hidden" id="simintro"><span class="si-ic" aria-hidden="true">✦</span><div class="si-t"><h5>Test interviews with AI personas</h5><p>Check your guide before real participants see it. These never count toward your results.</p></div><button class="btn"><span class="spark sim-spark">✦</span>Run test interview</button></div><table><thead><tr><th class="cb"><span class="box"></span></th><th class="md"><span class="sr">Media</span></th><th>Participant</th><th>Date <span class="so"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></svg></span></th><th>Engagement <span class="so"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></svg></span></th><th>Status <span class="so"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></svg></span></th><th>Rating <span class="so"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></svg></span></th><th>Country</th><th>Source</th><th class="acts-h"><span class="sr">Actions</span></th></tr></thead><tbody id="rows"></tbody></table>
+    <div class="pager"><span class="showing" id="showing"></span><span style="flex:1"></span><span class="pgs" id="pgs"></span></div>
    </div>
   </div>
  </div>
@@ -912,13 +944,38 @@ const D=[
 {i:"6A",n:"Participant 6A91",panel:1,m:"v",sub:"Prolific ID 6a91f2c8 · United Kingdom · Panel",t:"12:40 PM",len:"08:12",st:["Completed","--custom-lime-500"],r:"4.6",s:"Compares it with a Roomba; the map editor won her over.",sum:"Recruited from the panel. Owned a Roomba before switching. Finds the map editor and no-go zones much easier, but misses the Roomba's self-emptying base.",q:[["02:30","Drawing no-go zones on the map is so much easier here."],["05:10","I do miss the self-emptying dock."]],th:["Map editor","Competitor comparison"]},
 {i:"C2",n:"Participant C24E",panel:1,sub:"Prolific ID c24e7b10 · USA · Panel",t:"12:05 PM",len:"06:48",st:["Completed","--custom-lime-500"],r:"4.1",s:"Pet owner; hair tangles in the brush every few days.",sum:"Recruited from the panel. Has two dogs. Suction handles pet hair well, but long hair wraps around the main brush and needs cutting out twice a week.",q:[["01:45","Two huskies, so hair is the whole story for me."],["04:02","I cut hair off the brush twice a week."]],th:["Pet hair","Brush maintenance"]},
 {i:"RK",n:"Riley Kim",sh:1,sub:"riley.kim@example.com · Korea · Email",t:"1:15 PM",len:"05:40",st:["Completed","--custom-lime-500"],r:"3.8",s:"Wants better obstacle detection around cables.",sum:"Riley's main complaint is the robot getting stuck on charging cables. Likes scheduling and the map view.",q:[["01:50","It eats my phone charger at least once a week."]],th:["Obstacle detection","Map view"]}];
+/* demo data: fill up to the counts the tabs show (78 participants incl. 12 recruited, 6 simulations = 84) */
+(()=>{
+  const FN=["Jordan","Sam","Morgan","Avery","Quinn","Harper","Rowan","Elliot","Skyler","Reese","Parker","Dakota","Hayden","Emerson","Finley","Sage","River","Blake","Drew","Jamie","Kendall","Logan","Micah","Noah","Olivia","Priya","Ravi","Sofia","Tomás","Uma","Victor","Wen","Yara","Zoe","Lena","Marco","Nadia","Oscar","Paula","Rafael","Sara","Theo","Ines","Kai","Lucia","Mateo","Nora","Omar","Pia","Rui","Selin","Tara","Udo","Vera","Will","Xin","Yusuf","Zara","Anya","Bruno","Chloe","Dev"];
+  const LN=["Lee","Patel","Garcia","Novak","Silva","Kowalski","Okafor","Nguyen","Rossi","Schmidt","Haddad","Kim","Moreau","Costa","Jensen","Ali","Tanaka","Berg","Ivanova","Mendes"];
+  const CT=["USA","United Kingdom","Germany","Canada","Spain","France","Netherlands","Poland","Armenia","Korea","Australia","Brazil"];
+  const SRC=["Hosted link","Widget","Email","Hosted link"];
+  const PER=[["Price-sensitive shopper","Skeptical, asks for numbers"],["Small-flat renter","Short answers"],["Smart-home fan","Detailed, technical"]];
+  const real=D.filter(d=>!d.sim&&!d.panel), panel=D.filter(d=>d.panel), sim=D.filter(d=>d.sim);
+  const mm=k=>String(Math.floor(k/60)).padStart(2,"0")+":"+String(k%60).padStart(2,"0");
+  const time=k=>{const h=12-Math.floor(k/6)%12||12, m=(55-(k*7)%60+60)%60;return `${h}:${String(m).padStart(2,"0")} ${k%11<6?"AM":"PM"}`};
+  let k=0;
+  const add=(base,o)=>{D.push(Object.assign({},base,{sh:undefined,note:undefined},o));k++};
+  for(let i=0;i<62;i++){const n=FN[i%FN.length]+" "+LN[(i*7)%LN.length];const c=CT[i%CT.length];
+    add(real[i%real.length],{i:(n[0]+n.split(" ")[1][0]).toUpperCase(),n,m:i%5===0?"v":undefined,
+      sub:`${n.toLowerCase().replace(/[^a-z ]/g,"").replace(" ",".")}@example.com · ${c} · ${SRC[i%SRC.length]}`,
+      t:time(k),len:mm(120+((i*37)%420)),r:(3+((i*13)%20)/10).toFixed(1),sh:i%9===4?1:undefined})}
+  for(let i=0;i<10;i++){const id=((0x7a10+i*4111)%0xffff).toString(16).padStart(4,"0").toUpperCase();
+    add(panel[i%panel.length],{i:id.slice(0,2),n:"Participant "+id,m:i%3===0?"v":undefined,
+      sub:`Prolific ID ${id.toLowerCase()}${(i*97%1000).toString(16).padStart(4,"0")} · ${CT[(i*5)%CT.length]} · Panel`,
+      t:time(k),len:mm(240+((i*53)%300)),r:(3.4+((i*7)%15)/10).toFixed(1)})}
+  for(let i=0;i<3;i++){const n=["Mia Lopez","Ben Walsh","Ana Petrova"][i];
+    add(sim[i%sim.length],{i:(n[0]+n.split(" ")[1][0]),n,sub:`Persona · ${PER[i][0]} · ${PER[i][1]}`,t:time(k),len:mm(200+i*61),r:(3.6+i*.3).toFixed(1)})}
+})();
+
 let f="all";function togglePlay(b){const on=!b.classList.contains("on");document.querySelectorAll(".play.on").forEach(x=>x.classList.remove("on"));b.classList.toggle("on",on)}const S=new Set();function clearSel(){S.clear();render()}const rows=document.getElementById("rows");
 const MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>';
 const CAM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="M15.5 10.5l5-3v9l-5-3"/></svg>';
 const media=d=>d.m==="v"?`<span class="media" title="Video">${CAM}<span class="sr">Video</span></span>`:`<span class="media" title="Voice only">${MIC}<span class="sr">Voice only</span></span>`;
 const country=d=>d.sim?'<span class="dash">—</span>':d.sub.split(" · ")[1];
-const src=d=>`<span class="badge sec">${d.sim?'<span class="spark">✦</span>Simulated':d.sub.split(" · ").pop()}</span>`;   // every source in the same pill; Simulated keeps its ✦
-function render(){rows.innerHTML=D.filter(d=>f==="all"||(f==="panel"?!!d.panel:(f==="sim")===!!d.sim)).map(d=>{const st=d.st[0]==="Stopped"?["Dropped","--custom-red-300,#f2a7a7",1]:d.st;return `<tr class="${d.sim?"sim":""}${S.has(d.n)?" sel":""}" data-n="${d.n}"><td class="cb"><span class="box"></span></td><td class="md"><div class="who mdc">${media(d)}<button class="play" aria-label="${d.m==="v"?"Play video":"Play audio"}" title="${d.m==="v"?"Play video":"Play audio"} · ${d.len}" onclick="togglePlay(this)"><svg class="ip" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 5.6v12.8a1 1 0 0 0 1.52.85l10.1-6.4a1 1 0 0 0 0-1.7l-10.1-6.4a1 1 0 0 0-1.52.85z"/></svg><svg class="ipa" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg><svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16.5"/></svg></button></div></td><td><div class="who"><div class="av${d.sim?" p":""}"><span class="ini">${d.i}</span></div><div>${d.n}<div class="sub2">${d.sim?d.sub.split(" · ")[1]:d.sub.split(" · ")[0]}</div></div></div></td><td class="num">${d.t}<div class="sub2">Dec 3, 2026</div></td><td class="num">${d.len}</td><td><span class="badge st ${st[2]?"dr":"ok"}"><i></i>${st[0]}</span></td><td class="num">${d.r}</td><td>${country(d)}</td><td>${src(d)}</td><td class="acts"><div class="acts-w">${d.sh?`<span class="ra ra-p" role="img" aria-label="Shared with ${d.sh} ${d.sh===1?"person":"people"}" title="Shared with ${d.sh} ${d.sh===1?"person":"people"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/><path d="M15 11a4 4 0 0 0 0-8"/><path d="M2 20c0-3.3 3.1-6 7-6s7 2.7 7 6"/><path d="M18 14c2.4.5 4 2.9 4 6"/></svg></span>`:`<span class="ra ra-gap" aria-hidden="true"></span>`}<button class="ra" aria-label="Share" title="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg></button><button class="ra ra-m" aria-label="More actions" title="More actions" aria-haspopup="menu"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg></button></div></td></tr>`}).join("");
-document.querySelectorAll(".tseg button").forEach(b=>b.classList.toggle("on",b.dataset.f===f));document.getElementById("simintro").classList.toggle("hidden",f!=="sim");rows.querySelectorAll(".box").forEach(b=>b.onclick=()=>{const n=b.closest("tr").dataset.n;S.has(n)?S.delete(n):S.add(n);render()});const c=rows.children.length;document.getElementById("showing").innerHTML=`Showing <b>1–${c}</b> of <b>${f==="sim"?6:f==="panel"?12:f==="real"?78:84}</b> entries`;document.getElementById("bn").textContent=S.size;document.getElementById("bulk").classList.toggle("hidden",!S.size);}
-document.querySelectorAll(".tseg button").forEach(b=>b.onclick=()=>{f=b.dataset.f;render()});render();
+const src=d=>`<span class="badge sec">${d.sim?'<span class="spark sim-spark">✦</span>Simulated':d.sub.split(" · ").pop()}</span>`;   // every source in the same pill; Simulated has the cyan ✦
+let pg=1;const PS=10;
+function render(){const L=D.filter(d=>f==="all"||(f==="panel"?!!d.panel:f==="real"?!d.sim:(f==="sim")===!!d.sim));const pages=Math.max(1,Math.ceil(L.length/PS));if(pg>pages)pg=pages;const V=L.slice((pg-1)*PS,pg*PS);rows.innerHTML=V.map(d=>{const st=d.st[0]==="Stopped"?["Dropped","--custom-red-300,#f2a7a7",1]:d.st;return `<tr class="${d.sim?"sim":""}${S.has(d.n)?" sel":""}" data-n="${d.n}"><td class="cb"><span class="box"></span></td><td class="md"><div class="who mdc">${media(d)}<button class="play" aria-label="${d.m==="v"?"Play video":"Play audio"}" title="${d.m==="v"?"Play video":"Play audio"} · ${d.len}" onclick="togglePlay(this)"><svg class="ip" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 5.6v12.8a1 1 0 0 0 1.52.85l10.1-6.4a1 1 0 0 0 0-1.7l-10.1-6.4a1 1 0 0 0-1.52.85z"/></svg><svg class="ipa" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg><svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16.5"/></svg></button></div></td><td><div class="who"><div class="av${d.sim?" p":""}"><span class="ini">${d.i}</span></div><div>${d.n}<div class="sub2">${d.sim?d.sub.split(" · ")[1]:d.sub.split(" · ")[0]}</div></div></div></td><td class="num">${d.t}<div class="sub2">Dec 3, 2026</div></td><td class="num">${d.len}</td><td><span class="badge st ${st[2]?"dr":"ok"}"><i></i>${st[0]}</span></td><td class="num">${d.r}</td><td>${country(d)}</td><td>${src(d)}</td><td class="acts"><div class="acts-w">${d.sh?`<span class="ra ra-p" role="img" aria-label="Shared with ${d.sh} ${d.sh===1?"person":"people"}" title="Shared with ${d.sh} ${d.sh===1?"person":"people"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/><path d="M15 11a4 4 0 0 0 0-8"/><path d="M2 20c0-3.3 3.1-6 7-6s7 2.7 7 6"/><path d="M18 14c2.4.5 4 2.9 4 6"/></svg></span>`:`<span class="ra ra-gap" aria-hidden="true"></span>`}<button class="ra" aria-label="Share" title="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg></button><button class="ra ra-m" aria-label="More actions" title="More actions" aria-haspopup="menu"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg></button></div></td></tr>`}).join("");
+document.querySelectorAll(".tseg button").forEach(b=>b.classList.toggle("on",b.dataset.f===f));document.getElementById("simintro").classList.toggle("hidden",f!=="sim");rows.querySelectorAll(".box").forEach(b=>b.onclick=()=>{const n=b.closest("tr").dataset.n;S.has(n)?S.delete(n):S.add(n);render()});const a=L.length?(pg-1)*PS+1:0,b=(pg-1)*PS+V.length;document.getElementById("showing").innerHTML=`Showing <b>${a}–${b}</b> of <b>${L.length}</b> entries`;const nums=[...new Set([1,pg-1,pg,pg+1,pages])].filter(n=>n>=1&&n<=pages).sort((x,y)=>x-y);let ph="",last=0;nums.forEach(n=>{if(n-last>1)ph+=`<span class="pg gap">…</span>`;ph+=`<button type="button" class="pg${n===pg?" cur":""}" data-p="${n}"${n===pg?' aria-current="page"':""}>${n}</button>`;last=n});document.getElementById("pgs").innerHTML=`<button type="button" class="pg${pg===1?" dis":""}" data-p="${pg-1}"${pg===1?" disabled":""}>Previous</button>${ph}<button type="button" class="pg${pg===pages?" dis":""}" data-p="${pg+1}"${pg===pages?" disabled":""}>Next</button>`;document.getElementById("bn").textContent=S.size;document.getElementById("bulk").classList.toggle("hidden",!S.size);}
+document.querySelectorAll(".tseg button").forEach(b=>b.onclick=()=>{f=b.dataset.f;pg=1;render()});document.getElementById("pgs").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(!b||b.disabled)return;pg=+b.dataset.p;render();document.querySelector(".tbl").scrollIntoView({block:"start",behavior:"smooth"})});render();
 </script></body></html>
