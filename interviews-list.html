@@ -799,11 +799,14 @@ tr:hover .who .play{opacity:1}
 /* selection: the header row turns into a selection bar (count, Download All, Clear, more) */
 .bulk{display:none!important}
 .tbl thead tr.cols th{padding-top:9.5px!important;padding-bottom:9.5px!important}   /* header row 40px, same as the selection bar */
-.tbl thead tr.selbar th{height:40px;padding:0 12px!important;background:var(--muted,#f5f5f5)!important;text-align:left}
+.tbl thead tr.selbar th{height:40px;padding:0 12px!important;background:var(--muted,#f5f5f5)!important;border-radius:10px!important;border-bottom:0!important;text-align:left}
 .sb{display:flex;align-items:center;gap:4px;font:500 14px/20px var(--font-sans);color:var(--foreground)}
-.sb-n{min-width:22px;height:22px;padding:0 6px;display:inline-grid;place-items:center;border-radius:9999px;background:var(--custom-blue-700,#2a5be9);color:#fff;font:600 12px/1 var(--font-sans);font-variant-numeric:tabular-nums}
+.sb-n{min-width:22px;height:22px;padding:0 6px;display:inline-grid;place-items:center;border-radius:9999px;background:#474739;color:#f4f4f0;font:600 12px/1 var(--font-sans);font-variant-numeric:tabular-nums}
 .sb-l{margin-left:6px;font-weight:400;color:var(--foreground)}
-.sb-div{width:1px;height:20px;margin:0 10px 0 12px;background:var(--border,#e5e5e5)}
+.sb-div{display:none}
+.sb-l{margin-right:12px}
+/* while rows are selected: no line above the rounded selection bar */
+.tbl.has-sel .tbar{border-bottom-color:transparent!important}
 .sb-btn{height:32px;display:inline-flex;align-items:center;gap:6px;padding:0 10px;border:0;border-radius:8px;background:none;color:var(--foreground);font:500 14px/20px var(--font-sans);cursor:pointer}
 .sb-btn:hover{background:var(--custom-greige-100,#f3f1ef)}
 .sb-btn svg{width:16px;height:16px}
@@ -888,8 +891,11 @@ button.pg:not(.dis):not(.cur):hover{background:var(--custom-greige-50,#f9f8f6)} 
 .tbl thead th{padding-top:12px!important;padding-bottom:12px!important}
 #rows td:first-child{padding-left:12px!important}
 #rows td:last-child{padding-right:12px!important}
-/* hovered row: one step darker than selected/playing (custom-greige-50) */
-table #rows tr:hover td{background:var(--custom-greige-50,#f9f8f6)!important}
+/* rows: hover and playing share one light neutral (neutral-50), one step lighter than the muted bars; no warm greige mixed in */
+table #rows tr:is(:hover,:has(.play.on)) td{background:#fafafa!important}
+/* selected rows keep a plain background (the ticked checkbox shows the selection) and their dividers */
+table #rows tr.sel:not(:hover):not(:has(.play.on)) td{background:transparent!important;border-bottom-color:#F0EFEC!important}
+table #rows tr:has(+ tr.sel:not(:hover)):not(:hover):not(:has(.play.on)) td{border-bottom-color:#F0EFEC!important}
 /* rounded corners only on the hovered row */
 #rows tr:hover td:first-child{border-radius:10px 0 0 10px}
 #rows tr:hover td:last-child{border-radius:0 10px 10px 0}
@@ -934,6 +940,93 @@ table #rows tr:hover td{background:var(--custom-greige-50,#f9f8f6)!important}
 .btn.primary{background:#3a3a33!important;border-color:#3a3a33!important;color:#fff!important}
 .btn.primary:hover{background:var(--primary-hover)!important;border-color:var(--primary-hover)!important;color:var(--primary-hover-foreground)!important}
 .title .btn.icon{border-color:transparent!important;background:none}
+
+/* ── one warm "creamy" grey family from the design system (custom-greige), three steps only ──
+   25  #fcfcfb  hovered / playing rows
+   50  #f9f8f6  tab track, selection bar, source pills, avatars, hovers on white
+   100 #f3f1ef  hovers on top of a greige-50 surface */
+:root{--cr-50:#fafafa;--cr-100:#f5f5f5;--cr-200:#e5e5e5}   /* neutral grey: neutral-50 / muted / neutral-200 */
+.tbar .tseg{background:var(--custom-greige-100,#f3f1ef)!important}   /* tabs: beige like the sidebar and the panel pages */
+.tbl thead tr.selbar th{background:var(--custom-greige-50,#f9f8f6)!important}   /* selection bar: light beige (greige 50) */
+.sb-btn:hover{background:var(--custom-greige-100,#f3f1ef)!important}
+.tseg button:not(.on):hover{background:var(--custom-greige-200,#ebe8e3)}
+table #rows tr:is(:hover,:has(.play.on)) td{background:var(--cr-50)!important}
+#rows tr.sim td{background:transparent}
+.badge.sec{background:var(--cr-100)!important}
+.who .av:not(.p){background:var(--cr-100)!important}
+.ra:hover,button.pg:not(.dis):not(.cur):hover,.btn:hover,.tb:hover{background:var(--cr-100)!important}
+
+/* ── sidebar: the design system's sidebar-* tokens ── */
+:root{--sb:#f9f8f6;--sb-fg:#404040;--sb-accent:#ebe8e3;--sb-accent-fg:#171717;--sb-border:#ebe8e3;--sb-muted:#737373}
+.side{background:var(--sb)!important;color:var(--sb-fg)}
+.side .prod{border-bottom-color:var(--sb-border)!important;color:var(--sb-accent-fg)}
+.side .prod svg{color:var(--sb-muted)!important}
+.side .ss{border-color:var(--sb-border)!important;color:var(--sb-muted)}
+.side nav a{color:var(--sb-fg)!important}
+.side nav a svg{color:var(--sb-fg)!important}
+.side nav a:hover{background:var(--sb-accent)!important;color:var(--sb-accent-fg)!important}
+.side nav a.on{background:var(--sb-accent)!important;color:var(--sb-accent-fg)!important;font-weight:500!important}
+.side nav a.on svg{color:var(--sb-accent-fg)!important}
+.side nav .va,.si em{color:var(--sb-muted)!important}
+.side hr{border-top-color:var(--sb-border)!important}
+.subs{border-left-color:var(--sb-border)!important}
+/* status dots: system success, amber and greige instead of hand-picked hues */
+.si i[style*="#8ac43f"]{background:#86ad43!important}
+.si i[style*="#e8833a"]{background:#f59e0b!important}
+.si i[style*="#b5b3ae"]{background:#a59f98!important}
+
+/* ── Share & Embed popover: the "Way option" component from Figma (✦ Frank Design 9919:110), all three shown, no accordion ── */
+.shr{position:relative}
+.sp{position:absolute;right:0;top:calc(100% + 8px);z-index:20;width:420px;padding:2px 16px;background:#fff;border:1px solid #EAEAEA;border-radius:14px;box-shadow:0 12px 32px -12px rgba(26,23,20,.16),0 2px 6px -2px rgba(26,23,20,.05);text-align:left;transform-origin:top right;animation:sp-in .14s ease-out}
+.sp[hidden]{display:none}
+@keyframes sp-in{from{opacity:0;transform:translateY(-4px) scale(.98)}}
+@media (prefers-reduced-motion:reduce){.sp{animation:none}}
+.wo+.wo{border-top:1px solid #ECEBE7}
+.wo-head{display:grid;grid-template-columns:40px 1fr;align-items:center;gap:14px;padding:14px 2px 12px;color:#0a0a0a}
+.wo-ic{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;color:#737373;box-shadow:inset 0 0 0 1px #ECEBE7;transition:background-color .2s ease,color .2s ease,box-shadow .2s ease}
+.wo-ic svg{width:22px;height:22px}
+.wo-t{display:flex;flex-direction:column;min-width:0}
+.wo-t strong{font:600 16px/24px var(--font-sans)}
+.wo-t span{font:400 13px/18px var(--font-sans);color:#737373}
+.wo-in{padding:0 2px 16px 56px}
+/* Share a link: no icon tile, so title and link field start at the left edge */
+.c-link .wo-head{grid-template-columns:1fr}
+.c-link .wo-in{padding-left:2px}
+.wo-field{display:flex;align-items:center;gap:10px;height:48px;padding:6px 6px 6px 14px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px #a0d05f}
+.wo-fic{width:20px;height:20px;flex:none;color:#737373}
+.wo-url{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:400 13px/20px "Geist Mono",ui-monospace,monospace;color:#0a0a0a}
+.wo-pill{flex:none;height:36px;display:inline-flex;align-items:center;gap:10px;padding:0 4px 0 18px;border:0;border-radius:999px;background:#474739;color:#f4f4f0;font:500 14px/20px var(--font-sans);text-decoration:none;cursor:pointer;transition:background-color .15s ease,color .15s ease}
+.wo-orb{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.12);transition:background-color .15s ease}
+.wo-orb svg{width:16px;height:16px}
+.wo-pill:hover{background:#d1f899;color:#2a321e}
+.wo-pill:hover .wo-orb{background:rgba(42,50,30,.12)}
+/* website and panel rows: the whole row is the link, with an arrow on the right (no Guide link or button) */
+.wo-link{display:block;color:inherit;text-decoration:none}
+.wo-link .wo-head{grid-template-columns:40px 1fr 16px;padding:14px 2px}
+.wo-arr{width:16px;height:16px;color:#a3a3a3;transition:color .2s ease}
+.wo-link:is(:hover,:focus-visible) .wo-arr{color:#262626}
+/* hover = the share page's: no row fill; the icon tile takes its own colour pair and parts of the icon act */
+.c-link{--tpl-fg:#86b648;--tpl-bg:#e7f9cc}
+.c-widget{--tpl-fg:#a855f7;--tpl-bg:#f5f3ff}
+.c-panel{--tpl-fg:#0284c7;--tpl-bg:#e0f2fe}
+.wo:is(:hover,:focus-visible) .wo-ic{background:var(--tpl-bg);color:var(--tpl-fg);box-shadow:none}
+.sp .ti-draw{stroke-dasharray:1}
+.sp .ti-out-l,.sp .ti-out-r{transition:transform .2s cubic-bezier(.23,1,.32,1)}
+.sp .ti-spark path{stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
+@keyframes ti-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes ti-link{0%{transform:none;animation-timing-function:cubic-bezier(.23,1,.32,1)}35%{transform:translate(2px,-2px);animation-timing-function:cubic-bezier(.77,0,.175,1)}70%,100%{transform:none}}
+@keyframes ti-link-b{0%{transform:none;animation-timing-function:cubic-bezier(.23,1,.32,1)}35%{transform:translate(-2px,2px);animation-timing-function:cubic-bezier(.77,0,.175,1)}70%,100%{transform:none}}
+@keyframes ti-spark{0%,66%{stroke-dashoffset:1;opacity:1}85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@media (prefers-reduced-motion:no-preference){
+  .wo:is(:hover,:focus-visible) .ti-draw{animation:ti-draw .45s cubic-bezier(.23,1,.32,1) both}
+  .wo:is(:hover,:focus-visible) .ti-late{animation-delay:.12s}
+  .wo:is(:hover,:focus-visible) .ti-later{animation-delay:.24s}
+  .wo:is(:hover,:focus-visible) .ti-link{animation:ti-link .6s both}
+  .wo:is(:hover,:focus-visible) .ti-link-b{animation:ti-link-b .6s both}
+  .wo:is(:hover,:focus-visible) .ti-spark path{animation:ti-spark .6s cubic-bezier(.23,1,.32,1) both}
+  .wo:is(:hover,:focus-visible) .ti-out-l{transform:translateX(-2px)}
+  .wo:is(:hover,:focus-visible) .ti-out-r{transform:translateX(2px)}
+}
 </style></head><body>
 <div class="app">
  <div class="rail"><div class="logo">F</div><a class="ri on"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></a><div class="rsp"></div><a class="ri"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18M12 9v11M12 9S10.5 4 8 5s1 4 4 4c3 0 6.5-3 4-4s-4 4-4 4"/></svg></a><a class="ri"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a><a class="ri"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></a><div class="me">AB</div></div>
@@ -945,7 +1038,7 @@ table #rows tr:hover td{background:var(--custom-greige-50,#f9f8f6)!important}
   <div class="head">
    <div class="title"><div><h1>Study Name</h1>
     <div class="meta"><span><i></i>Live</span><span class="sep">·</span><a class="act">Stop interviews</a></div></div>
-    <div style="display:flex;gap:8px"><button class="btn primary">Share & Embed</button><div class="more"><button class="btn icon" aria-label="More actions" onclick="this.parentNode.classList.toggle('open')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button><div class="menu"><a>Export interviews</a><a>Duplicate study</a><a>Study settings</a><hr><a class="danger">Delete study</a></div></div></div></div>
+    <div style="display:flex;gap:8px"><div class="shr"><button class="btn primary" id="shr-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="shr-pop">Share & Embed</button><div class="sp" id="shr-pop" role="dialog" aria-label="Share and embed" hidden><div class="wos"><div class="wo c-link"><div class="wo-head"><span class="wo-t"><strong>Share a link</strong><span>Send it to people directly</span></span></div><div class="wo-body"><div class="wo-in"><div class="wo-field"><svg class="wo-fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path class="ti-link-b" d="M10.9703 18.14L10.2565 18.8828C8.82526 20.3724 6.50471 20.3724 5.07345 18.8828C3.64218 17.3932 3.64218 14.9782 5.07345 13.4886L8.31287 10.1172C9.74413 8.62761 12.0647 8.6276 13.4959 10.1172C13.6904 10.3195 13.8584 10.539 14 10.7708"/><path class="ti-link" d="M10 13.229C10.1416 13.4609 10.3097 13.6804 10.5042 13.8828C11.7117 15.1395 13.5522 15.336 14.9576 14.4722C15.218 14.3121 15.4634 14.1157 15.6872 13.8828L18.9266 10.5114C20.3578 9.02184 20.3578 6.60676 18.9266 5.11718C17.4953 3.6276 15.1748 3.62761 13.7435 5.11718L13.03 5.85978"/><g class="ti-spark"><path pathLength="1" d="M8.3 8.3 6.8 6.8"/><path pathLength="1" d="M10.6 7.2 10.2 5.6"/><path pathLength="1" d="M7.2 10.6 5.6 10.2"/><path pathLength="1" d="M15.7 15.7 17.2 17.2"/><path pathLength="1" d="M13.4 16.8 13.8 18.4"/><path pathLength="1" d="M16.8 13.4 18.4 13.8"/></g></svg><span class="wo-url" id="sp-url">app.hifrank.ai/study/qz4p</span><button type="button" class="wo-pill" id="sp-copy"><span class="sp-cl">Copy link</span><span class="wo-orb"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 14.5C7.5 11.2002 7.5 9.55025 8.52513 8.52513C9.55025 7.5 11.2002 7.5 14.5 7.5C17.7998 7.5 19.4497 7.5 20.4749 8.52513C21.5 9.55025 21.5 11.2002 21.5 14.5C21.5 17.7998 21.5 19.4497 20.4749 20.4749C19.4497 21.5 17.7998 21.5 14.5 21.5C11.2002 21.5 9.55025 21.5 8.52513 20.4749C7.5 19.4497 7.5 17.7998 7.5 14.5Z"/><path d="M7.5 16.5C6.10355 16.5 5.40533 16.5 4.84402 16.3036C3.83866 15.9518 3.0482 15.1613 2.69641 14.156C2.5 13.5947 2.5 12.8964 2.5 11.5V9.5C2.5 6.20017 2.5 4.55025 3.52513 3.52513C4.55025 2.5 6.20017 2.5 9.5 2.5H11.5C12.8964 2.5 13.5947 2.5 14.156 2.69641C15.1613 3.0482 15.9518 3.83866 16.3036 4.84402C16.5 5.40533 16.5 6.10355 16.5 7.5"/></svg></span></button></div></div></div></div><a class="wo wo-link c-widget" href="widget-setup.html"><div class="wo-head"><span class="wo-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path class="ti-out-l" d="m6 8-4 4 4 4"/><path class="ti-draw" pathLength="1" d="m14.5 4-5 16"/><path class="ti-out-r" d="m18 16 4-4-4-4"/></svg></span><span class="wo-t"><strong>Add to your website</strong><span>Visitors join from a pop-up</span></span><svg class="wo-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></div></a><a class="wo wo-link c-panel" href="panel-setup-v2.html?v=20261210-1"><div class="wo-head"><span class="wo-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 7C13.5 9.20914 11.7091 11 9.5 11C7.29086 11 5.5 9.20914 5.5 7C5.5 4.79086 7.29086 3 9.5 3C11.7091 3 13.5 4.79086 13.5 7Z"/><path d="M5.08069 15.2964C3.86241 16.0335 0.668175 17.5386 2.61368 19.422C3.56404 20.342 4.62251 21 5.95325 21H13.5468C14.8775 21 15.936 20.342 16.8863 19.422C18.8318 17.5386 15.6376 16.0335 14.4193 15.2964C11.5625 13.5679 7.93752 13.5679 5.08069 15.2964Z"/><path class="ti-draw" pathLength="1" d="M17 5L22 5"/><path class="ti-draw ti-late" pathLength="1" d="M17 8L22 8"/><path class="ti-draw ti-later" pathLength="1" d="M20 11L22 11"/></svg></span><span class="wo-t"><strong>Recruit from a panel</strong><span>We find participants for you</span></span><svg class="wo-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></div></a></div></div></div><div class="more"><button class="btn icon" aria-label="More actions" onclick="this.parentNode.classList.toggle('open')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button><div class="menu"><a>Export interviews</a><a>Duplicate study</a><a>Study settings</a><hr><a class="danger">Delete study</a></div></div></div></div>
    <div class="tabs"><span class="on"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></svg>Interviews</span><span class=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7"/></svg>Performance</span><span class=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 2 2 3-3M3 13l2 2 3-3M11 7h10M11 14h10M11 20h10"/></svg>Action Items</span><span class=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>Clips</span><span class=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.2L4 20.5l1.3-4.6A8 8 0 1 1 21 12z"/><path d="M12 8.5l.9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z"/></svg>Analytics Chat</span></div>
   </div>
   <div class="body">
@@ -1003,6 +1096,18 @@ const country=d=>d.sim?'<span class="dash">—</span>':d.sub.split(" · ")[1];
 const src=d=>`<span class="badge sec">${d.sim?'<span class="spark sim-spark">✦</span>Simulated':d.sub.split(" · ").pop()}</span>`;   // every source in the same pill; Simulated has the cyan ✦
 let pg=1;const PS=10;
 function render(){const L=D.filter(d=>f==="all"||(f==="panel"?!!d.panel:f==="real"?!d.sim:(f==="sim")===!!d.sim));const pages=Math.max(1,Math.ceil(L.length/PS));if(pg>pages)pg=pages;const V=L.slice((pg-1)*PS,pg*PS);rows.innerHTML=V.map(d=>{const st=d.st[0]==="Stopped"?["Dropped","--custom-red-300,#f2a7a7",1]:d.st;return `<tr class="${d.sim?"sim":""}${S.has(d.n)?" sel":""}" data-n="${d.n}"><td class="cb"><span class="box"></span></td><td class="md"><div class="who mdc">${media(d)}<button class="play" aria-label="${d.m==="v"?"Play video":"Play audio"}" title="${d.m==="v"?"Play video":"Play audio"} · ${d.len}" onclick="togglePlay(this)"><svg class="ip" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 5.6v12.8a1 1 0 0 0 1.52.85l10.1-6.4a1 1 0 0 0 0-1.7l-10.1-6.4a1 1 0 0 0-1.52.85z"/></svg><svg class="ipa" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg><svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16.5"/></svg></button></div></td><td><div class="who"><div class="av${d.sim?" p":""}"><span class="ini">${d.i}</span></div><div>${d.n}<div class="sub2">${d.sim?d.sub.split(" · ")[1]:d.sub.split(" · ")[0]}</div></div></div></td><td class="num">${d.t}<div class="sub2">Dec 3, 2026</div></td><td class="num">${d.len}</td><td><span class="badge st ${st[2]?"dr":"ok"}"><i></i>${st[0]}</span></td><td class="num">${d.r}</td><td>${country(d)}</td><td>${src(d)}</td><td class="acts"><div class="acts-w">${d.sh?`<span class="ra ra-p" role="img" tabindex="0" aria-label="Shared with ${d.sh} ${d.sh===1?"person":"people"}" data-tip="Shared with ${d.sh} ${d.sh===1?"person":"people"}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><defs><mask id="sh-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><g fill="#000" stroke="#000" stroke-width="3" stroke-linejoin="round"><circle cx="9" cy="7.5" r="4"/><path d="M2 19.5c0-3.6 3.1-6.5 7-6.5s7 2.9 7 6.5c0 .83-.67 1.5-1.5 1.5h-11C2.67 21 2 20.33 2 19.5Z"/></g></mask></defs><g mask="url(#sh-cut)"><circle cx="16.25" cy="7" r="3.5"/><path d="M10.5 18.5c0-3.2 2.6-5.75 5.75-5.75S22 15.3 22 18.5c0 .83-.67 1.5-1.5 1.5h-8.5c-.83 0-1.5-.67-1.5-1.5Z"/></g><circle cx="9" cy="7.5" r="4"/><path d="M2 19.5c0-3.6 3.1-6.5 7-6.5s7 2.9 7 6.5c0 .83-.67 1.5-1.5 1.5h-11C2.67 21 2 20.33 2 19.5Z"/></svg></span>`:`<span class="ra ra-gap" aria-hidden="true"></span>`}<button class="ra" aria-label="Share" title="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg></button><button class="ra ra-m" aria-label="More actions" title="More actions" aria-haspopup="menu"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg></button></div></td></tr>`}).join("");
-document.querySelectorAll(".tseg button").forEach(b=>b.classList.toggle("on",b.dataset.f===f));document.getElementById("simintro").classList.toggle("hidden",f!=="sim");rows.querySelectorAll(".box").forEach(b=>b.onclick=()=>{const n=b.closest("tr").dataset.n;S.has(n)?S.delete(n):S.add(n);render()});const a=L.length?(pg-1)*PS+1:0,b=(pg-1)*PS+V.length;document.getElementById("showing").innerHTML=`Showing <b>${a}–${b}</b> of <b>${L.length}</b> entries`;const nums=[...new Set([1,pg-1,pg,pg+1,pages])].filter(n=>n>=1&&n<=pages).sort((x,y)=>x-y);let ph="",last=0;nums.forEach(n=>{if(n-last>1)ph+=`<span class="pg gap">…</span>`;ph+=`<button type="button" class="pg${n===pg?" cur":""}" data-p="${n}"${n===pg?' aria-current="page"':""}>${n}</button>`;last=n});document.getElementById("pgs").innerHTML=`<button type="button" class="pg${pg===1?" dis":""}" data-p="${pg-1}"${pg===1?" disabled":""}>Previous</button>${ph}<button type="button" class="pg${pg===pages?" dis":""}" data-p="${pg+1}"${pg===pages?" disabled":""}>Next</button>`;document.getElementById("bn").textContent=S.size;document.querySelector("thead tr.cols").hidden=!!S.size;document.querySelector("thead tr.selbar").hidden=!S.size;document.getElementById("sbn").textContent=S.size;}
+document.querySelectorAll(".tseg button").forEach(b=>b.classList.toggle("on",b.dataset.f===f));document.getElementById("simintro").classList.toggle("hidden",f!=="sim");rows.querySelectorAll(".box").forEach(b=>b.onclick=()=>{const n=b.closest("tr").dataset.n;S.has(n)?S.delete(n):S.add(n);render()});const a=L.length?(pg-1)*PS+1:0,b=(pg-1)*PS+V.length;document.getElementById("showing").innerHTML=`Showing <b>${a}–${b}</b> of <b>${L.length}</b> entries`;const nums=[...new Set([1,pg-1,pg,pg+1,pages])].filter(n=>n>=1&&n<=pages).sort((x,y)=>x-y);let ph="",last=0;nums.forEach(n=>{if(n-last>1)ph+=`<span class="pg gap">…</span>`;ph+=`<button type="button" class="pg${n===pg?" cur":""}" data-p="${n}"${n===pg?' aria-current="page"':""}>${n}</button>`;last=n});document.getElementById("pgs").innerHTML=`<button type="button" class="pg${pg===1?" dis":""}" data-p="${pg-1}"${pg===1?" disabled":""}>Previous</button>${ph}<button type="button" class="pg${pg===pages?" dis":""}" data-p="${pg+1}"${pg===pages?" disabled":""}>Next</button>`;document.getElementById("bn").textContent=S.size;document.querySelector("thead tr.cols").hidden=!!S.size;document.querySelector("thead tr.selbar").hidden=!S.size;document.getElementById("sbn").textContent=S.size;document.querySelector(".tbl").classList.toggle("has-sel",!!S.size);}
 document.querySelectorAll(".tseg button").forEach(b=>b.onclick=()=>{f=b.dataset.f;pg=1;render()});document.getElementById("pgs").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(!b||b.disabled)return;pg=+b.dataset.p;render();document.querySelector(".tbl").scrollIntoView({block:"start",behavior:"smooth"})});render();
-</script></body></html>
+</script>
+<script>
+/* Share & Embed popover: toggle, close on outside click / Esc, copy the link */
+(()=>{const b=document.getElementById("shr-btn"),p=document.getElementById("shr-pop"),c=document.getElementById("sp-copy");
+const set=o=>{p.hidden=!o;b.setAttribute("aria-expanded",o);if(o){document.querySelector(".more.open")?.classList.remove("open")}};
+b.onclick=e=>{e.stopPropagation();set(p.hidden)};
+document.addEventListener("click",e=>{if(!p.hidden&&!p.contains(e.target))set(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!p.hidden){set(false);b.focus()}});
+c.onclick=()=>{navigator.clipboard?.writeText("https://"+document.getElementById("sp-url").textContent).catch(()=>{});
+c.querySelector(".sp-cl").textContent="Copied";clearTimeout(c._t);
+c._t=setTimeout(()=>{c.querySelector(".sp-cl").textContent="Copy link"},1600)};})();
+</script>
+</body></html>
