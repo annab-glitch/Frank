@@ -637,7 +637,6 @@ button{font-family:inherit}
 </head>
 <body>
 <iframe class="behind" id="behind" src="interviews-list.html" title="Interviews list" aria-hidden="true" tabindex="-1"></iframe>
-<button type="button" class="reopen" id="reopen" hidden>Find people<span class="nub" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3335 7.99967H12.6668M8.00016 12.6663L12.6668 7.99967L8.00016 3.33301"/></svg></span></button>
 
 <dialog class="ps" id="ps" aria-labelledby="ps-title" aria-describedby="ps-desc">
   <form class="ps-shell" method="dialog" id="ps-form">
@@ -1075,9 +1074,8 @@ button{font-family:inherit}
   $$('a[href="#find-people"]').forEach(a => a.addEventListener("click", e => { e.preventDefault(); history.replaceState(null, "", "#find-people"); open(a); }));
   setTimeout(() => open(), 1000);   // let the interviews list show first, so the jump from Research share options reads as "you are now on the list"
   /* closing shows a "Find people" button that opens the modal again */
-  const behind = document.getElementById("behind"), reopenBtn = document.getElementById("reopen");
-  dlg.addEventListener("close", () => { behind.removeAttribute("aria-hidden"); reopenBtn.hidden = false; reopenBtn.focus(); });
-  reopenBtn.addEventListener("click", e => { e.preventDefault(); reopenBtn.hidden = true; behind.setAttribute("aria-hidden", "true"); open(reopenBtn); });
+  const behind = document.getElementById("behind");
+  dlg.addEventListener("close", () => { behind.removeAttribute("aria-hidden"); });   // closing leaves you on the interviews list
 })();
 </script>
 
