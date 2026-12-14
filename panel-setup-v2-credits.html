@@ -750,7 +750,20 @@ button{font-family:inherit}
 /* Not enough credits: a red line in the Credits card says how many more are needed (no separate box) */
 html:not([data-plan="free"]) .ps-aside[data-short="true"] .cred-upg{display:none}
 .cred-note .need-more{display:block;margin-bottom:4px;color:#c4320a;font-weight:500}
-.cred-note .note-buy{font:inherit;padding:0;border:0;background:none;cursor:pointer;color:inherit;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.cred-note .note-buy{font:inherit;padding:0;border:0;background:none;cursor:pointer;color:var(--foreground);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+
+/* "Your N credits cover X interviews." sits under the Credits card */
+.cover-note{margin:8px 2px 0;font-size:13px;line-height:18px;color:var(--muted-fg)}
+.cover-note[hidden]{display:none}
+.cred-note .need-more{margin-bottom:0}
+
+/* No one matches: grey 0 and an info box asking to loosen the criteria */
+.ppl-zero{display:none}
+.ppl[data-zero="true"] .ppl-zero{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:12px 14px;border-radius:12px;background:#fdf6e7;box-shadow:inset 0 0 0 1px #f3dfb0;color:#5c3d00}
+.ppl-zero svg{width:18px;height:18px;flex:none;margin-top:1px;color:#b7791f}
+.ppl-zero b{display:block;font-size:14px;line-height:20px;font-weight:500;color:#5c3d00}
+.ppl-zero span{display:block;margin-top:2px;font-size:13px;line-height:18px;color:#7a4b00}
+.ppl[data-zero="true"] .sum-n,.ppl[data-zero="true"] .sum-n .n-ico{color:var(--muted-fg)}
 </style>
 </head>
 <body>
@@ -848,6 +861,10 @@ html:not([data-plan="free"]) .ps-aside[data-short="true"] .cred-upg{display:none
           <div class="ppl-none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg><span>We count them after you create the segment. It takes about a minute.</span></div>
           <div class="ppl-wait"><div class="sum-n pw-row"><svg class="n-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><defs><mask id="ppl-cut-w" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><g fill="#000" stroke="#000" stroke-width="3" stroke-linejoin="round"><circle cx="9" cy="7.5" r="4"/><path d="M2 19.5c0-3.6 3.1-6.5 7-6.5s7 2.9 7 6.5c0 .83-.67 1.5-1.5 1.5h-11C2.67 21 2 20.33 2 19.5Z"/></g></mask></defs><g mask="url(#ppl-cut-w)"><circle cx="16.25" cy="7" r="3.5"/><path d="M10.5 18.5c0-3.2 2.6-5.75 5.75-5.75S22 15.3 22 18.5c0 .83-.67 1.5-1.5 1.5h-8.5c-.83 0-1.5-.67-1.5-1.5Z"/></g><circle cx="9" cy="7.5" r="4"/><path d="M2 19.5c0-3.6 3.1-6.5 7-6.5s7 2.9 7 6.5c0 .83-.67 1.5-1.5 1.5h-11C2.67 21 2 20.33 2 19.5Z"/></svg><small class="pw-step"><span id="pw-step">Reading your description</span><span class="pw-dots"><b></b><b></b><b></b></span></small></div><div class="pw-bar" aria-hidden="true"><i id="pw-fill"></i></div></div>
           <div class="ppl-done"><div class="sum-n"><svg class="n-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><defs><mask id="ppl-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><g fill="#000" stroke="#000" stroke-width="3" stroke-linejoin="round"><circle cx="9" cy="7.5" r="4"/><path d="M2 19.5c0-3.6 3.1-6.5 7-6.5s7 2.9 7 6.5c0 .83-.67 1.5-1.5 1.5h-11C2.67 21 2 20.33 2 19.5Z"/></g></mask></defs><g mask="url(#ppl-cut)"><circle cx="16.25" cy="7" r="3.5"/><path d="M10.5 18.5c0-3.2 2.6-5.75 5.75-5.75S22 15.3 22 18.5c0 .83-.67 1.5-1.5 1.5h-8.5c-.83 0-1.5-.67-1.5-1.5Z"/></g><circle cx="9" cy="7.5" r="4"/><path d="M2 19.5c0-3.6 3.1-6.5 7-6.5s7 2.9 7 6.5c0 .83-.67 1.5-1.5 1.5h-11C2.67 21 2 20.33 2 19.5Z"/></svg><span id="cnt">0</span><small>people</small></div></div>
+          <div class="ppl-zero" role="status">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4-2v-4.5Z"/></svg>
+            <div><b>No one matches all of these</b><span>Your audience is too narrow. Remove a few details from the description or pick more countries, and we'll count again.</span></div>
+          </div>
         </div>
 
         <ul id="who" class="tags"></ul>
@@ -859,6 +876,7 @@ html:not([data-plan="free"]) .ps-aside[data-short="true"] .cred-upg{display:none
           <div class="sum-line tot"><span>Credits needed</span><span id="c-need">100 credits</span></div>
           <p class="cred-note" id="c-note">140 credits left after this.</p>
         </div>
+        <p class="cover-note" id="c-cover" hidden></p>
 
         <div class="cred-upg"><span class="upg-ic"><svg class="upg-spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3c.5 5 3 8.5 9 9-6 .5-8.5 4-9 9-.5-5-3-8.5-9-9 6-.5 8.5-4 9-9z"/></svg></span><div class="upg-t"><b id="upg-title">Not enough credits</b><span id="upg-sub">Top up to start recruiting</span></div><button type="button" class="nbtn" id="upg-btn">Buy credits</button></div>
 
@@ -1136,8 +1154,9 @@ html:not([data-plan="free"]) .ps-aside[data-short="true"] .cred-upg{display:none
     else if (tab === "new" ? live.count == null : !seg) { ppl.dataset.state = tab === "new" ? "wait" : "none"; if (tab !== "new") $(".ppl-none span").textContent = "Pick a segment to see how many people are in it."; }
     else if (tab !== "new" && seg.count == null) ppl.dataset.state = "wait";
     else {
-      ppl.dataset.state = "done"; people = tab === "new" ? live.count : seg.count; if (!(tab === "new" && live.anim)) $("#cnt").textContent = people ? fmt(people) : "Fewer than 5";
+      ppl.dataset.state = "done"; people = tab === "new" ? live.count : seg.count; if (!(tab === "new" && live.anim)) $("#cnt").textContent = fmt(people || 0);
     }
+    ppl.dataset.zero = ppl.dataset.state === "done" && !people;
     $("#ft-ppl").textContent = empty ? "Not counted yet" : people == null ? "Counting people…" : fmt(people) + " people";
 
     // credits
@@ -1148,8 +1167,11 @@ html:not([data-plan="free"]) .ps-aside[data-short="true"] .cred-upg{display:none
     $(".ps-aside").dataset.short = short;
     note.className = "cred-note";
     note.innerHTML = !short ? `${fmt(left)} of ${fmt(BALANCE)} credits left after this.`
-      : `<span class="need-more">You need ${fmt(-left)} more credits. <button type="button" class="note-buy">Buy credits</button></span>`
-        + (fit > 0 ? `Your ${fmt(BALANCE)} credits cover ${fit} interview${fit === 1 ? "" : "s"}.` : "You have no credits yet.");
+      : `<span class="need-more">You need ${fmt(-left)} more credits. <button type="button" class="note-buy">Buy credits</button></span>`;
+    // what their credits do cover sits under the card, outside it
+    const cover = $("#c-cover");
+    cover.textContent = fit > 0 ? `Your ${fmt(BALANCE)} credits cover ${fit} interview${fit === 1 ? "" : "s"}.` : "You have no credits yet.";
+    cover.hidden = !short || isFree();
     if (short) { $("#upg-title").textContent = `${fmt(-left)} credits short`; $("#upg-sub").textContent = `You have ${fmt(BALANCE)} credits`; }
 
     // who
@@ -1225,6 +1247,7 @@ html:not([data-plan="free"]) .ps-aside[data-short="true"] .cred-upg{display:none
     if (isFree()) { $("#upg-sub").textContent = people ? `Reach ${fmt(people)} people` : "Upgrade to reach them"; go.disabled = true; $("#ft-hint").textContent = "Upgrade to start recruiting."; return; }
     $("#ft-hint").textContent = tab !== "new" && !seg ? "Pick a segment to start recruiting."
       : people == null ? "Counting people who match…"
+      : people === 0 ? "Change who you want to recruit to find people."
       : people < n ? "Not enough people for this many interviews."
       : left < 0 ? `Add ${fmt(-left)} credits to start recruiting.` : "";
   }

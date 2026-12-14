@@ -733,6 +733,14 @@ button{font-family:inherit}
 .ps-form{padding-right:24px;border-right:1px solid var(--hair)}
 .ps-aside{margin-left:20px}
 @media (max-width:760px){.ps-form{border-right:0}.ps-aside{margin-left:16px}}
+
+/* No one matches: grey 0 and an info box asking to loosen the criteria */
+.ppl-zero{display:none}
+.ppl[data-zero="true"] .ppl-zero{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:12px 14px;border-radius:12px;background:#fdf6e7;box-shadow:inset 0 0 0 1px #f3dfb0;color:#5c3d00}
+.ppl-zero svg{width:18px;height:18px;flex:none;margin-top:1px;color:#b7791f}
+.ppl-zero b{display:block;font-size:14px;line-height:20px;font-weight:500;color:#5c3d00}
+.ppl-zero span{display:block;margin-top:2px;font-size:13px;line-height:18px;color:#7a4b00}
+.ppl[data-zero="true"] .sum-n,.ppl[data-zero="true"] .sum-n .n-ico{color:var(--muted-fg)}
 </style>
 </head>
 <body>
@@ -830,6 +838,10 @@ button{font-family:inherit}
           <div class="ppl-none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg><span>We count them after you create the segment. It takes about a minute.</span></div>
           <div class="ppl-wait"><div class="sum-n pw-row"><svg class="n-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><defs><mask id="ppl-cut-w" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><g fill="#000" stroke="#000" stroke-width="3" stroke-linejoin="round"><circle cx="9" cy="7.5" r="4"/><path d="M2 19.5c0-3.6 3.1-6.5 7-6.5s7 2.9 7 6.5c0 .83-.67 1.5-1.5 1.5h-11C2.67 21 2 20.33 2 19.5Z"/></g></mask></defs><g mask="url(#ppl-cut-w)"><circle cx="16.25" cy="7" r="3.5"/><path d="M10.5 18.5c0-3.2 2.6-5.75 5.75-5.75S22 15.3 22 18.5c0 .83-.67 1.5-1.5 1.5h-8.5c-.83 0-1.5-.67-1.5-1.5Z"/></g><circle cx="9" cy="7.5" r="4"/><path d="M2 19.5c0-3.6 3.1-6.5 7-6.5s7 2.9 7 6.5c0 .83-.67 1.5-1.5 1.5h-11C2.67 21 2 20.33 2 19.5Z"/></svg><small class="pw-step"><span id="pw-step">Reading your description</span><span class="pw-dots"><b></b><b></b><b></b></span></small></div><div class="pw-bar" aria-hidden="true"><i id="pw-fill"></i></div></div>
           <div class="ppl-done"><div class="sum-n"><svg class="n-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><defs><mask id="ppl-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><g fill="#000" stroke="#000" stroke-width="3" stroke-linejoin="round"><circle cx="9" cy="7.5" r="4"/><path d="M2 19.5c0-3.6 3.1-6.5 7-6.5s7 2.9 7 6.5c0 .83-.67 1.5-1.5 1.5h-11C2.67 21 2 20.33 2 19.5Z"/></g></mask></defs><g mask="url(#ppl-cut)"><circle cx="16.25" cy="7" r="3.5"/><path d="M10.5 18.5c0-3.2 2.6-5.75 5.75-5.75S22 15.3 22 18.5c0 .83-.67 1.5-1.5 1.5h-8.5c-.83 0-1.5-.67-1.5-1.5Z"/></g><circle cx="9" cy="7.5" r="4"/><path d="M2 19.5c0-3.6 3.1-6.5 7-6.5s7 2.9 7 6.5c0 .83-.67 1.5-1.5 1.5h-11C2.67 21 2 20.33 2 19.5Z"/></svg><span id="cnt">0</span><small>people</small></div></div>
+          <div class="ppl-zero" role="status">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4-2v-4.5Z"/></svg>
+            <div><b>No one matches all of these</b><span>Your audience is too narrow. Remove a few details from the description or pick more countries, and we'll count again.</span></div>
+          </div>
         </div>
 
         <ul id="who" class="tags"></ul>
@@ -1117,8 +1129,9 @@ button{font-family:inherit}
     else if (tab === "new" ? live.count == null : !seg) { ppl.dataset.state = tab === "new" ? "wait" : "none"; if (tab !== "new") $(".ppl-none span").textContent = "Pick a segment to see how many people are in it."; }
     else if (tab !== "new" && seg.count == null) ppl.dataset.state = "wait";
     else {
-      ppl.dataset.state = "done"; people = tab === "new" ? live.count : seg.count; if (!(tab === "new" && live.anim)) $("#cnt").textContent = people ? fmt(people) : "Fewer than 5";
+      ppl.dataset.state = "done"; people = tab === "new" ? live.count : seg.count; if (!(tab === "new" && live.anim)) $("#cnt").textContent = fmt(people || 0);
     }
+    ppl.dataset.zero = ppl.dataset.state === "done" && !people;
     $("#ft-ppl").textContent = empty ? "Not counted yet" : people == null ? "Counting people…" : fmt(people) + " people";
 
     // credits
@@ -1202,6 +1215,7 @@ button{font-family:inherit}
     if (isFree()) { go.disabled = true; $("#ft-hint").textContent = "Upgrade to start recruiting."; return; }
     $("#ft-hint").textContent = tab !== "new" && !seg ? "Pick a segment to start recruiting."
       : people == null ? "Counting people who match…"
+      : people === 0 ? "Change who you want to recruit to find people."
       : people < n ? "Not enough people for this many interviews."
       : left < 0 ? "Add credits to start recruiting." : "";
   }
