@@ -746,6 +746,11 @@ button{font-family:inherit}
 .ps-form{padding-right:24px;border-right:1px solid var(--hair)}
 .ps-aside{margin-left:20px}
 @media (max-width:760px){.ps-form{border-right:0}.ps-aside{margin-left:16px}}
+
+/* Not enough credits: a red line in the Credits card says how many more are needed (no separate box) */
+html:not([data-plan="free"]) .ps-aside[data-short="true"] .cred-upg{display:none}
+.cred-note .need-more{display:block;margin-bottom:4px;color:#c4320a;font-weight:500}
+.cred-note .note-buy{font:inherit;padding:0;border:0;background:none;cursor:pointer;color:inherit;font-weight:500;text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -1143,8 +1148,8 @@ button{font-family:inherit}
     $(".ps-aside").dataset.short = short;
     note.className = "cred-note";
     note.innerHTML = !short ? `${fmt(left)} of ${fmt(BALANCE)} credits left after this.`
-      : fit > 0 ? `Your ${fmt(BALANCE)} credits cover ${fit} interview${fit === 1 ? "" : "s"}. <button type="button" class="note-fit" data-n="${fit}">Do ${fit} instead</button>`
-      : "You have no credits yet.";
+      : `<span class="need-more">You need ${fmt(-left)} more credits. <button type="button" class="note-buy">Buy credits</button></span>`
+        + (fit > 0 ? `Your ${fmt(BALANCE)} credits cover ${fit} interview${fit === 1 ? "" : "s"}.` : "You have no credits yet.");
     if (short) { $("#upg-title").textContent = `${fmt(-left)} credits short`; $("#upg-sub").textContent = `You have ${fmt(BALANCE)} credits`; }
 
     // who
@@ -1295,6 +1300,7 @@ button{font-family:inherit}
     countLater(seg);
   }
   $("#c-note").addEventListener("click", e => { const b = e.target.closest(".note-fit"); if (!b) return; $("#n").value = b.dataset.n; update(); });
+  $("#c-note").addEventListener("click", e => { if (e.target.closest(".note-buy")) $("#upg-btn").click(); });
   $("#upg-btn").addEventListener("click", () => { const t = $("#toast"); $("#toastText").textContent = "Opening credits…"; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2400); });
   $("#ps-form").addEventListener("submit", e => {
     e.preventDefault();
