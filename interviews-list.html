@@ -1200,8 +1200,8 @@ table #rows tr:is(:hover,:has(.play.on)) td{background:var(--cr-50)!important}
 .fchips[hidden]{display:none}
 .fchip{height:28px;display:inline-flex;align-items:center;gap:6px;padding:0 4px 0 12px;border:1px solid #EAEAEA;border-radius:999px;background:var(--background,#fff);font:400 13px/1 var(--font-sans);color:var(--foreground);white-space:nowrap}
 .fchip button{width:20px;height:20px;display:grid;place-items:center;border:0;border-radius:999px;background:transparent;color:var(--muted-foreground);cursor:pointer;padding:0}
-.fchip button:hover{background:#474739;color:#d1f899}
-.fchip button svg{width:12px;height:12px}
+.fchip button:hover{background:var(--custom-greige-100,#f3f1ef);color:var(--foreground)}
+.fchip button svg{width:10px;height:10px}
 .fchips .fc-clear{border:0;background:none;padding:0 4px;font:500 13px/28px var(--font-sans);color:var(--foreground);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 </style></head><body>
 <div class="app">
@@ -1321,7 +1321,7 @@ fp.addEventListener("click",e=>{e.stopPropagation();const t=e.target.closest("bu
 fp.addEventListener("input",e=>{if(e.target.dataset.q===undefined)return;fq=e.target.value;const pos=e.target.selectionStart;drawFP();const q=fp.querySelector("[data-q]");q.focus();q.setSelectionRange(pos,pos)});
 document.addEventListener("click",()=>{if(!fp.hidden)openFP(false)});
 {const _render=render;render=function(){_render();if(!rows.children.length&&fActive()){const n=document.querySelectorAll("table thead th").length||10;rows.innerHTML=`<tr class="fp-none"><td colspan="${n}">No interviews match these filters. <button type="button" onclick="FD.forEach(g=>FS[g.k].clear());pg=1;render();if(!fp.hidden)drawFP()">Clear filters</button></td></tr>`}}}
-{const _r2=render;const XI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';const fc=document.getElementById("fchips");
+{const _r2=render;const XI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';const fc=document.getElementById("fchips");
 render=function(){_r2();const ch=[];FD.forEach(g=>FS[g.k].forEach(v=>ch.push(`<span class="fchip">${esc(v)}<button type="button" data-rk="${g.k}" data-rv="${esc(v)}" aria-label="Remove ${g.label} ${esc(v)}">${XI}</button></span>`)));
  fc.innerHTML=ch.join("")+(ch.length>1?`<button type="button" class="fc-clear" data-rall>Clear all</button>`:"");fc.hidden=!ch.length;const n=fActive();fcount.textContent=n;fcount.hidden=!n};
 fc.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.hasAttribute("data-rall"))FD.forEach(g=>FS[g.k].clear());else FS[b.dataset.rk].delete(b.dataset.rv);pg=1;render();if(!fp.hidden)drawFP()});}
