@@ -1155,6 +1155,63 @@ table #rows tr:is(:hover,:has(.play.on)) td{background:var(--cr-50)!important}
 .rp-pz svg,.pc-stop[data-pause] svg{width:12px;height:12px}
 .rp-pz:hover{background:var(--custom-greige-50,#f9f8f6);color:#0a0a0a;border-color:#e0ded9}
 .rp li.paused .bar i{background:#c9c5bf}
+.rec-st .rp{width:360px}
+.rp li{position:relative;padding-right:24px}
+.rp-open{position:absolute;inset:0 -16px;z-index:0;width:calc(100% + 32px);border:0;background:transparent;cursor:pointer;border-radius:0}
+.rp-open:hover{background:var(--custom-greige-50,#f9f8f6)}
+.rp-open:focus-visible{outline:2px solid #474739;outline-offset:-2px}
+.rp li .rp-r,.rp li .rp-b,.rp li .rp-nr{position:relative;z-index:1;pointer-events:none}
+.rp li .rp-pz{pointer-events:none}
+.rp li:hover .rp-s .rp-pz,.rp li:focus-within .rp-s .rp-pz{pointer-events:auto}
+.rp-chev{position:absolute;right:0;top:14px;z-index:1;display:flex;color:#a3a3a3;pointer-events:none;transition:color .12s ease,transform .18s ease}
+.rp-chev svg{width:16px;height:16px}
+.rp li:hover .rp-chev{color:#0a0a0a}
+.rp li.open .rp-chev{color:#0a0a0a;transform:translateX(2px)}
+.rp li.open .rp-open{background:var(--custom-greige-100,#f3f1ef)}
+.rp-side{animation:rp-side-in .16s ease-out}
+@keyframes rp-side-in{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:none}}
+.rp-sx{flex:none;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;background:transparent;color:#737373;cursor:pointer}
+.rp-sx svg{width:16px;height:16px}
+.rp-sx:hover{background:var(--custom-greige-100,#f3f1ef);color:#0a0a0a}
+@media (prefers-reduced-motion:reduce){.rp-side{animation:none}}
+.rp-xs span{display:inline-flex;align-items:center;gap:6px}
+.rp-xs b{font-weight:600;color:#0a0a0a;font-variant-numeric:tabular-nums}
+.rp-xs i{width:6px;height:6px;border-radius:50%}
+.rp-xs i.c{background:#86b648}.rp-xs i.g{background:#4e7ff9}.rp-xs i.d{background:var(--custom-red-300,#f2a7a7)}
+.rp-xc{display:flex;flex-wrap:wrap;gap:4px}
+.rp-xc span{height:22px;display:inline-flex;align-items:center;padding:0 8px;border-radius:999px;background:var(--custom-greige-100,#f3f1ef);font:400 12px/16px var(--font-sans);color:#0a0a0a}
+.rp-xm{font:400 12px/16px var(--font-sans);color:#737373}
+.rp-side .rp-pz{pointer-events:auto}
+.rp-sh{display:flex;align-items:center;gap:6px;padding:6px 16px 10px 8px;border-bottom:1px solid #F0EFEC}
+.rp-sn{flex:1;min-width:0;font:600 14px/20px var(--font-sans);color:#0a0a0a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rp-xd{margin:0;font:400 13px/19px var(--font-sans);color:#525252}
+.rp-x{padding:12px 16px 16px}
+.rp-pg{margin-top:16px}
+.rp-pt{display:flex;align-items:baseline;gap:6px;margin-bottom:8px}
+.rp-big{font:400 14px/24px var(--font-sans);color:#737373;font-variant-numeric:tabular-nums}
+.rp-big b{font:600 20px/24px var(--font-sans);color:#0a0a0a;margin-right:3px}
+.rp-pl{font:400 13px/18px var(--font-sans);color:#737373}
+.rp-pp{margin-left:auto;font:500 12px/16px var(--font-sans);color:#525252;font-variant-numeric:tabular-nums}
+.rp-seg{display:flex;gap:2px;height:6px;border-radius:99px;background:var(--custom-greige-200,#ebe8e3);overflow:hidden}
+.rp-seg i{display:block;height:100%}
+.rp-seg i.c{background:#a0d05f;border-radius:99px 0 0 99px}
+.rp-seg i.g{background:#b9cdfc}
+.rp-seg.off i.c{background:#c9c5bf}
+.rp-xs{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 0;font:400 12px/16px var(--font-sans);color:#737373}
+.rp-xs i.g{background:#b9cdfc!important}
+.rp-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.rp-tiles>div{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;background:var(--custom-greige-50,#f9f8f6);min-width:0}
+.rp-tl{font:400 12px/16px var(--font-sans);color:#737373}
+.rp-tv{font:400 13px/20px var(--font-sans);color:#0a0a0a;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rp-tv b{font-weight:600}
+.rp-aud{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.rp-xa{display:flex;align-items:center;gap:8px;padding:12px 16px 14px;border-top:1px solid #F0EFEC}
+.rp-xa .rp-pz-l{flex:1;height:32px;font-size:13px;padding:0 12px}
+.rp-xa .rp-xgo{flex:1;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:#474739;color:#f4f4f0;text-decoration:none;transition:background-color .15s ease,color .15s ease}
+.rp-xa .rp-xgo:hover{background:#d1f899;color:#2a321e}
+.rp-xa .rp-xgo:only-child{flex:1}
+.rp-nr{display:flex;justify-content:flex-end;margin-top:6px;padding-right:58px}
+.rp-near{font:500 12px/16px var(--font-sans);color:#737373}
 .pc-acts{display:inline-flex;gap:6px}
 /* filters popover (Filter button) */
 .fwrap{position:relative;display:inline-flex}
@@ -1266,8 +1323,8 @@ const D=[
 
 /* demo: two panels ran on this study. 8 + 4 people so far = the 12 recruited rows */
 const PNL=[
-  {name:"US parents, 25–40",short:"US parents",tags:["Ages 25–40","USA","Parents"],got:8,want:8,state:"done",date:"Dec 2"},
-  {name:"Smart-home owners, UK",short:"UK smart home",tags:["Ages 30–55","United Kingdom","Smart speaker"],got:4,want:12,state:"live",date:"Dec 9"}];
+  {name:"US parents, 25–40",short:"US parents",tags:["Ages 25–40","USA","Parents"],got:8,want:8,state:"done",date:"Dec 2",desc:"Parents of young children in the US who shop for home devices online.",countries:["United States"],criteria:["Ages 25–40","Parents"],screened:14,started:"Dec 2, 2026, 10:15 AM",finished:"Dec 4, 2026, 4:40 PM",price:90,prog:0,drop:2},
+  {name:"Smart-home owners, UK",short:"UK smart home",tags:["Ages 30–55","United Kingdom","Smart speaker"],got:4,want:12,state:"live",date:"Dec 9",desc:"UK adults who own a smart speaker or robot vacuum and use it every week.",countries:["United Kingdom"],criteria:["Ages 30–55","Smart speaker"],screened:9,started:"Dec 9, 2026, 9:30 AM",price:100,prog:2,drop:1}];
 D.filter(d=>d.panel).forEach((d,i)=>d.pn=i<8?0:1);
 let f="all";function togglePlay(b){const on=!b.classList.contains("on");document.querySelectorAll(".play.on").forEach(x=>x.classList.remove("on"));b.classList.toggle("on",on)}const S=new Set();function clearSel(){S.clear();render()}const rows=document.getElementById("rows");
 const MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>';
@@ -1366,14 +1423,34 @@ c._t=setTimeout(()=>{c.querySelector(".sp-cl").textContent="Copy link"},1600)};}
   const find=`<a class="pill-s" href="panel-setup-v2.html?v=20261210-5">Find people<span class="o"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.33 8h9.34M8 12.67 12.67 8 8 3.33"/></svg></span></a>`;
   const pop=document.getElementById("rec-pop"),btn=document.getElementById("rec-btn");
   const pzi=(p,k)=>p.state==="live"||p.state==="paused"?`<button type="button" class="rp-pz" data-pause="${k}" aria-label="${p.state==="live"?"Pause":"Resume"} recruiting for ${p.name}" >${p.state==="live"?PA+"Pause":PL+"Resume"}</button>`:"";
-  const drawRP=()=>{pop.innerHTML=`<header class="rp-h"><b>Recruited</b><span>${got}<em> / ${want}</em></span></header><ul>${PNL.map((p,k)=>`<li class="${p.state==="paused"?"paused":""}"><span class="rp-r"><span class="rp-n">${p.name}</span><span class="rp-s">${st(p)}${pzi(p,k)}</span></span><span class="rp-b">${bar(p)}<span class="rp-c"><b>${p.got}</b> / ${p.want}</span></span></li>`).join("")}</ul><footer class="rp-f"><button type="button" class="rp-go">Show recruited interviews</button>${find}</footer>`;pop.querySelector(".rp-go").onclick=goRec};
+  let EXP=null;
+  const CHD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>',CHL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>';
+  const near=p=>p.state!=="done"&&p.got/p.want>=.9?'<span class="rp-near">Nearly full</span>':"";
+  const num=n=>n.toLocaleString("en-US");
+  const more=(p,k)=>{const on=p.state==="live"||p.state==="paused",used=p.got*p.price,cap=p.want*p.price,pct=Math.round(p.got/p.want*100),w=n=>(n/p.want*100).toFixed(1);
+    const d=x=>x.replace(/, \d{4}.*/,"");
+    const runV=p.finished?`${d(p.started)} – ${d(p.finished)}`:`Since ${d(p.started)}`,runS=p.finished?"Finished":p.state==="paused"?"Paused":"Still running";
+    return `<section class="rp-side" id="rp-x-${k}" role="dialog" aria-label="${p.name} details">`
+    +`<header class="rp-sh"><button type="button" class="rp-sx" data-close aria-label="Back to all panels">${CHL}</button><b class="rp-sn">${p.name}</b>${st(p)}</header>`
+    +`<div class="rp-x"><p class="rp-xd">${p.desc}</p>`
+    +`<div class="rp-pg"><div class="rp-pt"><span class="rp-big"><b>${p.got}</b>/ ${p.want}</span><span class="rp-pl">interviews done</span><span class="rp-pp">${pct}%</span></div>`
+    +`<span class="rp-seg${p.state==="paused"?" off":""}" role="img" aria-label="${p.got} completed, ${p.prog} in progress, ${p.want-p.got-p.prog} open"><i class="c" style="width:${w(p.got)}%"></i><i class="g" style="width:${w(p.prog)}%"></i></span>`
+    +`<p class="rp-xs"><span><i class="c"></i>${p.got} completed</span>${p.prog?`<span><i class="g"></i>${p.prog} in progress</span>`:""}<span><i class="d"></i>${p.drop} dropped</span></p></div>`
+    +`<div class="rp-tiles"><div><span class="rp-tl">Credits used</span><span class="rp-tv"><b>${num(used)}</b> / ${num(cap)}</span><span class="rp-xm">${p.price} per interview</span></div><div><span class="rp-tl">Running</span><span class="rp-tv">${runV}</span><span class="rp-xm">${runS}</span></div></div>`
+    +`<div class="rp-aud"><span class="rp-tl">Audience <span class="rp-xm">· ${p.screened} screened out</span></span><span class="rp-xc">${p.countries.concat(p.criteria).map(c=>`<span>${c}</span>`).join("")}</span></div></div>`
+    +`<footer class="rp-xa">${on?pz(p,k,"rp-pz rp-pz-l"):""}<button type="button" class="rp-go rp-xgo">View interviews</button></footer></section>`};
+  const list=()=>`<header class="rp-h"><b>Recruited</b><span>${got}<em> / ${want}</em></span></header><ul>${PNL.map((p,k)=>`<li class="${p.state==="paused"?"paused":""}${EXP===k?" open":""}"><button type="button" class="rp-open" data-open="${k}" aria-expanded="${EXP===k}" aria-controls="rp-x-${k}" aria-label="${p.name}, details"></button><span class="rp-r"><span class="rp-n">${p.name}</span><span class="rp-s">${st(p)}${pzi(p,k)}</span></span><span class="rp-b">${bar(p)}<span class="rp-c"><b>${p.got}</b> / ${p.want}</span></span>${near(p)?`<span class="rp-nr">${near(p)}</span>`:""}<span class="rp-chev">${CHD}</span></li>`).join("")}</ul><footer class="rp-f"><button type="button" class="rp-go rp-all">Show recruited interviews</button>${find}</footer>`;
+  const drawRP=()=>{pop.innerHTML=EXP===null?list():more(PNL[EXP],EXP);pop.querySelectorAll(".rp-go").forEach(b=>b.onclick=goRec)};
   const goRec=()=>{set(false);document.querySelector('.tseg button[data-f="panel"]').click();document.querySelector(".tbl").scrollIntoView({block:"start",behavior:"smooth"})};
   drawRP();
-  pop.addEventListener("click",e=>{const b=e.target.closest("[data-pause]");if(!b)return;e.stopPropagation();const k=+b.dataset.pause;PNL[k].state=PNL[k].state==="live"?"paused":"live";drawRP();drawP();pop.querySelector(`[data-pause="${k}"]`)?.focus()});
-  const set=o=>{pop.hidden=!o;btn.setAttribute("aria-expanded",o)};
+  pop.addEventListener("click",e=>{e.stopPropagation();
+    const o=e.target.closest("[data-open]");if(o){const k=+o.dataset.open;EXP=k;drawRP();(EXP===null?pop.querySelector(`[data-open="${k}"]`):pop.querySelector("[data-close]")).focus();return}
+    if(e.target.closest("[data-close]")){const k=EXP;EXP=null;drawRP();pop.querySelector(`[data-open="${k}"]`)?.focus();return}
+    const b=e.target.closest("[data-pause]");if(!b)return;const k=+b.dataset.pause;PNL[k].state=PNL[k].state==="live"?"paused":"live";drawRP();drawP();pop.querySelector(`[data-pause="${k}"]`)?.focus()});
+  const set=o=>{if(o&&EXP!==null){EXP=null;drawRP()}pop.hidden=!o;btn.setAttribute("aria-expanded",o)};
   btn.onclick=e=>{e.stopPropagation();set(pop.hidden)};
   document.addEventListener("click",e=>{if(!pop.hidden&&!pop.contains(e.target))set(false)});
-  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!pop.hidden){set(false);btn.focus()}});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!pop.hidden){if(EXP!==null){const k=EXP;EXP=null;drawRP();pop.querySelector(`[data-open="${k}"]`)?.focus();return}set(false);btn.focus()}});
   const pn=document.getElementById("pnls");
   const OPEN=new Set();
   const card=(p,k)=>`<li class="pcard${OPEN.has(k)?" open":""}" data-k="${k}"><div class="pc-top"><button type="button" class="pc-tg" data-tg="${k}" aria-expanded="${OPEN.has(k)}" aria-controls="pc-tags-${k}"><b>${p.name}</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>${st(p)}</div>`
