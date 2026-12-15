@@ -1146,10 +1146,14 @@ table #rows tr:is(:hover,:has(.play.on)) td{background:var(--cr-50)!important}
 .pst.off i{background:#a59f98}
 
 .rp-s{display:inline-flex;align-items:center;gap:8px}
-.rp-pz{height:24px;min-width:80px;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:0 10px 0 8px;border:1px solid #EAEAEA;border-radius:999px;background:#fff;color:#525252;font:500 12px/16px var(--font-sans);cursor:pointer;white-space:nowrap;transition:background-color .15s ease,color .15s ease,border-color .15s ease}
+.rp-s{position:relative;display:inline-flex;align-items:center;justify-content:flex-end}
+.rp-s .rp-pz{position:absolute;right:-1px;top:50%;transform:translateY(-50%);opacity:0;pointer-events:none;transition:opacity .12s ease}
+.rp li:hover .rp-s .rp-pz,.rp li:focus-within .rp-s .rp-pz{opacity:1;pointer-events:auto}
+.rp li:hover .rp-s:has(.rp-pz) .pst,.rp li:focus-within .rp-s:has(.rp-pz) .pst{opacity:0}
+.rp-s .pst{transition:opacity .12s ease}
+.rp-pz{height:24px;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:0 10px 0 8px;border:1px solid #EAEAEA;border-radius:999px;background:#fff;color:#525252;font:500 12px/16px var(--font-sans);cursor:pointer;white-space:nowrap;transition:background-color .15s ease,color .15s ease,border-color .15s ease}
 .rp-pz svg,.pc-stop[data-pause] svg{width:12px;height:12px}
 .rp-pz:hover{background:var(--custom-greige-50,#f9f8f6);color:#0a0a0a;border-color:#e0ded9}
-.rp-pz-x{visibility:hidden}
 .rp li.paused .bar i{background:#c9c5bf}
 .pc-acts{display:inline-flex;gap:6px}
 /* filters popover (Filter button) */
@@ -1361,8 +1365,8 @@ c._t=setTimeout(()=>{c.querySelector(".sp-cl").textContent="Copy link"},1600)};}
   const bar=p=>`<span class="bar"><i style="width:${Math.round(p.got/p.want*100)}%"></i></span>`;
   const find=`<a class="pill-s" href="panel-setup-v2.html?v=20261210-5">Find people<span class="o"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.33 8h9.34M8 12.67 12.67 8 8 3.33"/></svg></span></a>`;
   const pop=document.getElementById("rec-pop"),btn=document.getElementById("rec-btn");
-  const pzi=(p,k)=>p.state==="live"||p.state==="paused"?`<button type="button" class="rp-pz" data-pause="${k}" aria-label="${p.state==="live"?"Pause":"Resume"} recruiting for ${p.name}" >${p.state==="live"?PA+"Pause":PL+"Resume"}</button>`:'<span class="rp-pz rp-pz-x" aria-hidden="true"></span>';
-  const drawRP=()=>{pop.innerHTML=`<header class="rp-h"><b>Recruited</b><span>${got}<em> / ${want}</em></span></header><ul>${PNL.map((p,k)=>`<li class="${p.state==="paused"?"paused":""}"><span class="rp-r"><span class="rp-n">${p.name}</span>${st(p)}</span><span class="rp-b">${bar(p)}<span class="rp-c"><b>${p.got}</b> / ${p.want}</span>${pzi(p,k)}</span></li>`).join("")}</ul><footer class="rp-f"><button type="button" class="rp-go">Show recruited interviews</button>${find}</footer>`;pop.querySelector(".rp-go").onclick=goRec};
+  const pzi=(p,k)=>p.state==="live"||p.state==="paused"?`<button type="button" class="rp-pz" data-pause="${k}" aria-label="${p.state==="live"?"Pause":"Resume"} recruiting for ${p.name}" >${p.state==="live"?PA+"Pause":PL+"Resume"}</button>`:"";
+  const drawRP=()=>{pop.innerHTML=`<header class="rp-h"><b>Recruited</b><span>${got}<em> / ${want}</em></span></header><ul>${PNL.map((p,k)=>`<li class="${p.state==="paused"?"paused":""}"><span class="rp-r"><span class="rp-n">${p.name}</span><span class="rp-s">${st(p)}${pzi(p,k)}</span></span><span class="rp-b">${bar(p)}<span class="rp-c"><b>${p.got}</b> / ${p.want}</span></span></li>`).join("")}</ul><footer class="rp-f"><button type="button" class="rp-go">Show recruited interviews</button>${find}</footer>`;pop.querySelector(".rp-go").onclick=goRec};
   const goRec=()=>{set(false);document.querySelector('.tseg button[data-f="panel"]').click();document.querySelector(".tbl").scrollIntoView({block:"start",behavior:"smooth"})};
   drawRP();
   pop.addEventListener("click",e=>{const b=e.target.closest("[data-pause]");if(!b)return;e.stopPropagation();const k=+b.dataset.pause;PNL[k].state=PNL[k].state==="live"?"paused":"live";drawRP();drawP();pop.querySelector(`[data-pause="${k}"]`)?.focus()});
