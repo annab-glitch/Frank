@@ -889,8 +889,8 @@ button.pg:not(.dis):not(.cur):hover{background:var(--custom-greige-50,#f9f8f6)} 
 @keyframes prog{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){.ring circle{animation:none;stroke-dashoffset:70}}
 .tbl thead th{padding-top:12px!important;padding-bottom:12px!important}
-#rows td:first-child{padding-left:12px!important}
-#rows td:last-child{padding-right:12px!important}
+#rows td:first-child{padding-left:8px!important}
+#rows td:last-child{padding-right:8px!important}
 /* rows: hover and playing share one light neutral (neutral-50), one step lighter than the muted bars; no warm greige mixed in */
 table #rows tr:is(:hover,:has(.play.on)) td{background:#fafafa!important}
 /* selected rows keep a plain background (the ticked checkbox shows the selection) and their dividers */
@@ -899,7 +899,7 @@ table #rows tr:has(+ tr.sel:not(:hover)):not(:hover):not(:has(.play.on)) td{bord
 /* rounded corners only on the hovered row */
 #rows tr:hover td:first-child{border-radius:10px 0 0 10px}
 #rows tr:hover td:last-child{border-radius:0 10px 10px 0}
-.tbl thead th:first-child{padding-left:12px!important}.tbl thead th:last-child{padding-right:12px!important}
+.tbl thead th:first-child{padding-left:8px!important}.tbl thead th:last-child{padding-right:8px!important}
 #rows tr:hover td,#rows tr.sel td,#rows tr:has(.play.on) td{background:var(--custom-greige-25)!important}
 .tbl table{border-collapse:separate;border-spacing:0}
 #rows tr:is(:hover,.sel,:has(.play.on)) td,#rows tr:has(+ tr:is(:hover,.sel,:has(.play.on))) td{border-bottom-color:transparent!important}
