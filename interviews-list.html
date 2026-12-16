@@ -1311,9 +1311,12 @@ table #rows tr:is(:hover,:has(.play.on)) td{background:var(--cr-50)!important}
  .kpis{grid-template-columns:repeat(3,minmax(0,1fr))!important;row-gap:16px!important;column-gap:12px!important;padding-bottom:16px!important}
  .kpis>div{padding:0!important}
  .tbar{padding:0 0 12px!important;border-bottom:0!important;row-gap:10px}
- .tbar .tseg{flex:1 1 100%;max-width:100%;width:auto;height:32px;padding:2px;gap:2px;overflow-x:auto;scrollbar-width:none}
+ .tbar .tseg{width:auto;max-width:calc(100% + 32px);margin:0 -16px;padding:2px;overflow-x:auto;scrollbar-width:none;flex:1 1 100%;background:none!important;gap:6px;height:auto}
  .tbar .tseg::-webkit-scrollbar{display:none}
- .tbar .tseg button{flex:none;height:28px;padding:0 10px}
+ .tbar .tseg button{flex:none;height:32px;padding:0 12px;border:1px solid #EAEAEA;background:var(--background,#fff)}
+ .tbar .tseg button:first-child{margin-left:14px}.tbar .tseg button:last-child{margin-right:14px}
+ .tbar .tseg button.on{background:var(--custom-greige-100,#f3f1ef)!important;color:var(--foreground,#1a1714);border-color:var(--custom-greige-300,#d9d4cc);box-shadow:none}
+ .tbar .tseg button.on .count{color:var(--muted-foreground)}
  .tright{width:100%}
  .tright .srch{flex:1;width:auto!important;height:40px}
  .tright .tb{height:40px}
