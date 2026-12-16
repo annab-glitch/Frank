@@ -1298,7 +1298,7 @@ table #rows tr:is(:hover,:has(.play.on)) td{background:var(--cr-50)!important}
  .head .title>div:last-child{grid-column:2;grid-row:1;gap:4px!important}
  .head .title>div:last-child #shr-btn{height:32px;padding:0 14px;font-size:13px;gap:6px;background:#474739!important;border-color:#474739!important;color:#fff!important}
  .head .title>div:last-child #shr-btn:hover{background:#d1f899!important;border-color:#d1f899!important;color:#1a1714!important}
- .head .title h1{font-size:20px!important;line-height:28px!important}
+ .head .title h1{font-size:18px!important;line-height:26px!important}
  .meta{font-size:12px;column-gap:6px!important}
  .meta .rec-st{flex-basis:100%}
  .meta .rec-st+.sep,.meta .sep:has(+.rec-st){display:none}
@@ -1315,8 +1315,8 @@ table #rows tr:is(:hover,:has(.play.on)) td{background:var(--cr-50)!important}
  .tbar .tseg::-webkit-scrollbar{display:none}
  .tbar .tseg button{flex:none;height:32px;padding:0 12px;border:1px solid #EAEAEA;background:var(--background,#fff)}
  .tbar .tseg button:first-child{margin-left:14px}.tbar .tseg button:last-child{margin-right:14px}
- .tbar .tseg button.on{background:var(--foreground,#1a1714);color:var(--background,#fff);border-color:transparent;box-shadow:none}
- .tbar .tseg button.on .count{color:inherit;opacity:.7}
+ .tbar .tseg button.on{background:var(--custom-greige-100,#f3f1ef)!important;color:var(--foreground,#1a1714);border-color:var(--custom-greige-300,#d9d4cc);box-shadow:none}
+ .tbar .tseg button.on .count{color:var(--muted-foreground)}
  .tright{width:100%}
  .tright .srch{flex:1;width:auto!important;height:40px}
  .tright .tb{height:40px}
@@ -1324,25 +1324,50 @@ table #rows tr:is(:hover,:has(.play.on)) td{background:var(--cr-50)!important}
  .fp{position:fixed!important;left:8px!important;right:8px!important;top:auto!important;bottom:8px!important;width:auto!important;max-height:75vh}
  .tbl table{display:none}
  .mlist{display:block;list-style:none;margin:0;padding:0;border-top:1px solid #F0EFEC}
- .mc{position:relative;display:grid;grid-template-columns:1fr auto;gap:10px 12px;padding:14px 0;border-bottom:1px solid #F0EFEC}
- .mc-open{position:absolute;inset:0;border:0;background:none;cursor:pointer;border-radius:12px}
+ .mc{position:relative;display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #F0EFEC}
+ .mc-open{position:absolute;inset:0;border:0;background:none;cursor:pointer;border-radius:10px}
  .mc-open:focus-visible{outline:2px solid var(--ring,#a3a3a3);outline-offset:2px}
- .mc .who{min-width:0}
- .mc .who>div:last-child{min-width:0}
- .mc .nm{font:500 14px/20px var(--font-sans);color:var(--foreground);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
- .mc .sub2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
- .mc .badge.st{align-self:start;margin-top:2px}
- .mc-meta{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin-left:42px;font:400 13px/20px var(--font-sans);color:var(--muted-foreground);font-variant-numeric:tabular-nums}
- .mc-meta .dot{width:3px;height:3px;border-radius:50%;background:#C9C7C2}
- .mc-meta .rt{color:var(--foreground)}
- .mc-meta .rt svg{width:12px;height:12px;color:#f59e0b;vertical-align:-1px;margin-right:3px}
- .mc-foot{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin-left:42px}
- .mc-foot .mp{position:relative;z-index:1;height:28px;display:inline-flex;align-items:center;gap:6px;padding:0 10px 0 8px;border:1px solid #EAEAEA;border-radius:999px;background:var(--background,#fff);font:500 12px/1 var(--font-sans);color:var(--foreground);font-variant-numeric:tabular-nums;cursor:pointer}
- .mc-foot .mp svg{width:12px;height:12px}
- .mc-foot .mp:hover{background:var(--custom-greige-100,#f3f1ef)}
- .mc-foot .mc-sp{flex:1}
- .mc-foot .ra{position:relative;z-index:1;width:32px;height:32px}
+ .mc:active{background:var(--custom-greige-50,#f9f8f6)}
+ .mc>.av{width:32px;height:32px}
+ .mc-b{flex:1;min-width:0}
+ .mc-l1{display:flex;align-items:center;gap:8px;min-height:22px}
+ .mc .nm{flex:1;min-width:0;font:500 14px/20px var(--font-sans);color:var(--foreground);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .mc-l1 .nm{flex:0 1 auto}
+ .mc>.badge.st{flex:none}
+ .mc .mc-pl{position:relative;z-index:1;flex:none;width:32px;height:32px}
+ .mc .mc-pl .play{opacity:1!important;transform:none!important}
+ .mc-meta{display:flex;align-items:center;gap:6px;margin-top:2px;overflow:hidden;font:400 12px/16px var(--font-sans);color:var(--muted-foreground);font-variant-numeric:tabular-nums;white-space:nowrap}
+ .mc-meta .mc-dot{width:3px;height:3px;border-radius:50%;background:#C9C7C2;flex:none}
+ .mc-meta .rt svg{width:11px;height:11px;color:#f59e0b;vertical-align:-1px;margin-right:3px}
  .mc.sim .av{background:var(--custom-violet-100,#ede9fe)}
+ .mcf{position:relative;display:grid;grid-template-columns:1fr auto;gap:10px 12px;padding:14px 0;border-bottom:1px solid #F0EFEC}
+ .mcf-open{position:absolute;inset:0;border:0;background:none;cursor:pointer;border-radius:12px}
+ .mcf-open:focus-visible{outline:2px solid var(--ring,#a3a3a3);outline-offset:2px}
+ .mcf .who{min-width:0}
+ .mcf .who>div:last-child{min-width:0}
+ .mcf .nm{font:500 14px/20px var(--font-sans);color:var(--foreground);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .mcf .sub2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .mcf .badge.st{align-self:start;margin-top:2px}
+ .mcf-meta{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin-left:42px;font:400 13px/20px var(--font-sans);color:var(--muted-foreground);font-variant-numeric:tabular-nums}
+ .mcf-meta .dot{width:3px;height:3px;border-radius:50%;background:#C9C7C2}
+ .mcf-meta .rt{color:var(--foreground)}
+ .mcf-meta .rt svg{width:12px;height:12px;color:#f59e0b;vertical-align:-1px;margin-right:3px}
+ .mcf-foot{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin-left:42px}
+ .mcf-foot .mp{position:relative;z-index:1;height:28px;display:inline-flex;align-items:center;gap:6px;padding:0 10px 0 8px;border:1px solid #EAEAEA;border-radius:999px;background:var(--background,#fff);font:500 12px/1 var(--font-sans);color:var(--foreground);font-variant-numeric:tabular-nums;cursor:pointer}
+ .mcf-foot .mp svg{width:12px;height:12px}
+ .mcf-foot .mp:hover{background:var(--custom-greige-100,#f3f1ef)}
+ .mcf-foot .mcf-sp{flex:1}
+ .mcf-foot .ra{position:relative;z-index:1;width:32px;height:32px}
+ .mcf.sim .av{background:var(--custom-violet-100,#ede9fe)}
+ .mcf{animation:mcx .2s cubic-bezier(.16,1,.3,1);}
+ @keyframes mcx{from{opacity:.4}to{opacity:1}}
+ .mcf-foot .mcf-go{position:relative;z-index:1;flex:1;height:32px;justify-content:center;gap:6px;background:var(--background,#fff)!important;border:1px solid #EAEAEA!important;color:var(--foreground)!important;font-size:13px}
+ .mcf-foot .mcf-go svg{width:12px;height:12px}
+ .mcf-foot .mcf-go:hover{background:var(--custom-greige-100,#f3f1ef)!important}
+ .mcf-meta .badge{font-size:12px}
+ .mcf-meta{row-gap:6px!important;column-gap:6px!important;font-size:12px!important;line-height:18px!important}
+ .mcf-meta .rt svg{width:11px!important;height:11px!important}
+ .mcf .mcf-foot{margin-top:8px!important}
  .mlist .fp-none{padding:48px 0;text-align:center;color:var(--muted-foreground)}
  .main>.pager{padding:12px 16px 20px!important;flex-direction:column;align-items:stretch;gap:12px}
  .main>.pager>span[style]{display:none}
@@ -1560,7 +1585,7 @@ c._t=setTimeout(()=>{c.querySelector(".sp-cl").textContent="Copy link"},1600)};}
 <script>
 /* Mobile: interview cards from the rows the table just rendered */
 (function(){
- const mrows=document.getElementById("mrows"),app=document.querySelector(".app");
+ const mrows=document.getElementById("mrows"),app=document.querySelector(".app"),OPEN=new Set();
  const STAR='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>';
  const PLAY='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.89 12.85c-.35 1.34-2.02 2.29-5.36 4.19-3.23 1.83-4.85 2.75-6.15 2.38a3.2 3.2 0 0 1-1.42-.84C5 17.61 5 15.74 5 12s0-5.61.96-6.58c.4-.4.89-.69 1.42-.84 1.3-.37 2.92.55 6.15 2.38 3.34 1.9 5.01 2.85 5.36 4.19.15.56.15 1.14 0 1.7Z"/></svg>';
  const MORE='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg>';
@@ -1571,13 +1596,20 @@ c._t=setTimeout(()=>{c.querySelector(".sp-cl").textContent="Copy link"},1600)};}
   mrows.innerHTML=trs.map(tr=>{const d=D.find(x=>x.n===tr.dataset.n);if(!d)return"";
    const st=d.st[0]==="Stopped"?["Dropped","",1]:d.st;const sub=d.sim?d.sub.split(" · ")[1]:d.sub.split(" · ")[0];
    const ctry=d.sim?"":d.sub.split(" · ")[1];
-   return `<li class="mc${d.sim?" sim":""}"><button type="button" class="mc-open" aria-label="Open interview with ${d.n}"></button>
+   if(OPEN.has(d.n))return `<li class="mcf${d.sim?" sim":""}" data-n="${d.n}"><button type="button" class="mcf-open" aria-expanded="true" aria-label="${d.n}, collapse"></button>
     <div class="who"><div class="av${d.sim?" p":""}"><span class="ini">${d.i}</span></div><div><div class="nm">${d.n}</div><div class="sub2">${sub}</div></div></div>
     <span class="badge st ${st[2]?"dr":"ok"}"><i></i>${st[0]}</span>
-    <div class="mc-meta"><span>Dec 3, ${d.t}</span><span class="dot"></span>${/\d/.test(d.r)?`<span class="rt">${STAR}${d.r}</span>`:`<span>No rating</span>`}${ctry?`<span class="dot"></span><span>${ctry}</span>`:""}</div>
-    <div class="mc-foot"><button type="button" class="mp" aria-label="${d.m==="v"?"Play video":"Play audio"}">${PLAY}${d.len}</button>${src(d)}<span class="mc-sp"></span><button class="ra" aria-label="Share">${SHARE}</button><button class="ra ra-m" aria-label="More actions" aria-haspopup="menu">${MORE}</button></div></li>`}).join("");
+    <div class="mcf-meta"><span>Dec 3, ${d.t}</span><span class="dot"></span>${/\d/.test(d.r)?`<span class="rt">${STAR}${d.r}</span>`:`<span>No rating</span>`}${ctry?`<span class="dot"></span><span>${ctry}</span>`:""}<span class="dot"></span>${src(d)}</div>
+    <div class="mcf-foot"><button type="button" class="btn mcf-go">${PLAY}View interview</button><button class="ra" aria-label="Share">${SHARE}</button><button class="ra ra-m" aria-label="More actions" aria-haspopup="menu">${MORE}</button></div></li>`;
+   return `<li class="mc${d.sim?" sim":""}" data-n="${d.n}"><button type="button" class="mc-open" aria-expanded="false" aria-label="${d.n}, details"></button>
+    <div class="av${d.sim?" p":""}"><span class="ini">${d.i}</span></div>
+    <div class="mc-b"><div class="mc-l1"><span class="nm">${d.n}</span></div>
+    <div class="mc-meta"><span title="Dec 3, ${d.t}">Dec 3</span><span class="mc-dot"></span><span>${d.len}</span>${/\d/.test(d.r)?`<span class="mc-dot"></span><span class="rt">${STAR}${d.r}</span>`:""}</div></div>
+    <span class="badge st ${st[2]?"dr":"ok"}"><i></i>${st[0]}</span>
+    <div class="who mc-pl"><button class="play" aria-label="${d.m==="v"?"Play video":"Play audio"}" title="${d.m==="v"?"Play video":"Play audio"} · ${d.len}" onclick="togglePlay(this)"><svg class="ip" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M18.89 12.85c-.35 1.34-2.02 2.29-5.36 4.19-3.23 1.83-4.85 2.75-6.15 2.38a3.2 3.2 0 0 1-1.42-.84C5 17.61 5 15.74 5 12s0-5.61.96-6.58c.4-.4.89-.69 1.42-.84 1.3-.37 2.92.55 6.15 2.38 3.34 1.9 5.01 2.85 5.36 4.19.15.56.15 1.14 0 1.7Z"/></svg><svg class="ipa" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg><svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16.5"/></svg></button></div></li>`}).join("");
  }
  const _r=render;render=function(){_r.apply(this,arguments);draw()};draw();
+ mrows.addEventListener("click",e=>{const b=e.target.closest(".mc-open,.mcf-open");if(!b)return;const n=b.closest("li").dataset.n,o=!OPEN.has(n);OPEN.clear();if(o)OPEN.add(n);draw();const f=[...mrows.querySelectorAll("li")].find(l=>l.dataset.n===n);f&&f.querySelector(".mc-open,.mcf-open").focus({preventScroll:true})});
  const nav=document.getElementById("mnav"),scrim=document.getElementById("mscrim");
  const setNav=o=>{app.classList.toggle("nav-open",o);nav.setAttribute("aria-expanded",o)};
  nav.onclick=()=>setNav(!app.classList.contains("nav-open"));scrim.onclick=()=>setNav(false);
