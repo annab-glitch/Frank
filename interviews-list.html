@@ -819,7 +819,7 @@ tr:hover .who .play{opacity:1}
 /* metrics strip: five figures on an even grid */
 .kpis{margin-bottom:8px!important}   /* 28px from the metrics to the table toolbar (20px padding + 8px), so the toolbar reads as part of the table */
 .kpis{display:grid!important;grid-template-columns:repeat(5,minmax(104px,152px));gap:0!important}
-@media (max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px!important}}
+@media (max-width:760px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px!important}}
 .kpis>.kpi-rec{min-width:0}
 .kpis .unit{font-size:16px;line-height:1;font-weight:500;color:var(--muted-foreground);letter-spacing:0}
 .kpis .unit:not(:first-child){margin-left:1px}
@@ -1299,7 +1299,7 @@ table #rows tr:is(:hover,:has(.play.on)) td{background:var(--cr-50)!important}
  .tabs::-webkit-scrollbar{display:none}
  .tabs span{flex:none;white-space:nowrap}
  .body{padding:16px!important;overflow:visible!important}
- .kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:16px!important;column-gap:12px!important;padding-bottom:16px!important}
+ .kpis{grid-template-columns:repeat(3,minmax(0,1fr))!important;row-gap:16px!important;column-gap:12px!important;padding-bottom:16px!important}
  .kpis>div{padding:0!important}
  .tbar{padding:0 0 12px!important;border-bottom:0!important;row-gap:10px}
  .tbar .tseg{width:auto;max-width:calc(100% + 32px);margin:0 -16px;padding:2px;overflow-x:auto;scrollbar-width:none;flex:1 1 100%;background:none!important;gap:6px;height:auto}
@@ -1358,7 +1358,7 @@ table #rows tr:is(:hover,:has(.play.on)) td{background:var(--cr-50)!important}
    <div class="tabs"><span class="on"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></svg>Interviews</span><span class=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7"/></svg>Performance</span><span class=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 2 2 3-3M3 13l2 2 3-3M11 7h10M11 14h10M11 20h10"/></svg>Action Items</span><span class=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>Clips</span><span class=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.2L4 20.5l1.3-4.6A8 8 0 1 1 21 12z"/><path d="M12 8.5l.9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z"/></svg>Analytics Chat</span></div>
   </div>
   <div class="body">
-   <div class="kpis"><div><small>Interviews</small><strong>78</strong></div><div><small>Completion rate</small><strong>82%</strong></div><div><small>Avg. length</small><strong>5<span class="unit">m</span> 12<span class="unit">s</span></strong></div><div><small>Avg. rating</small><strong>4.1<span class="unit"> / 5</span></strong></div></div>
+   <div class="kpis"><div><small>Completed</small><strong>64</strong></div><div><small>Avg. length</small><strong>5<span class="unit">m</span> 12<span class="unit">s</span></strong></div><div><small>Total time</small><strong>5<span class="unit">h</span> 33<span class="unit">m</span></strong></div></div>
       
    <div class="tbl">
     <div class="tbar"><div class="tseg"><button class="on" data-f="all">All <span class="count">84</span></button><button data-f="link">Shared link <span class="count"></span></button><button data-f="widget">Widget <span class="count"></span></button><button data-f="panel">Panels <span class="count">12</span></button><button data-f="sim">Simulations <span class="count">6</span></button></div><div class="tright"><div class="srch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> Search</div><div class="fwrap"><button class="tb" id="fbtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="fp"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg> Filter<span class="fcount" id="fcount" hidden></span></button><div class="fp" id="fp" role="dialog" aria-label="Filter interviews" hidden></div></div><button class="tb ic" title="Columns" aria-label="Columns"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg></button></div><div class="fchips" id="fchips" aria-label="Active filters" hidden></div></div>
