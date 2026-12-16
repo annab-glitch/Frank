@@ -1267,13 +1267,89 @@ table #rows tr:is(:hover,:has(.play.on)) td{background:var(--cr-50)!important}
 .fchip button:hover{background:var(--custom-greige-100,#f3f1ef);color:var(--foreground)}
 .fchip button svg{width:13px;height:13px}
 .fchips .fc-clear{border:0;background:none;padding:0 4px;font:500 13px/28px var(--font-sans);color:var(--foreground);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+
+/* ---------- Mobile (≤640px): app bar, stacked header, interview cards instead of the table ---------- */
+.mtop,.mlist,.side-scrim{display:none}
+@media (max-width:640px){
+ body{padding:0!important;background:var(--card,#fff)}
+ .app{display:block!important;height:auto!important;min-height:100vh;gap:0}
+ .rail{display:none!important}
+ .side{position:fixed;inset:0 auto 0 0;z-index:60;width:280px!important;border-radius:0 14px 14px 0!important;transform:translateX(-105%);transition:transform .25s cubic-bezier(.16,1,.3,1);overflow:auto}
+ .app.nav-open .side{transform:none;box-shadow:0 10px 40px rgba(26,23,20,.18)}
+ .side-scrim{display:block;position:fixed;inset:0;z-index:55;background:rgba(26,23,20,.28);opacity:0;pointer-events:none;transition:opacity .2s}
+ .app.nav-open .side-scrim{opacity:1;pointer-events:auto}
+ .main{border:0!important;border-radius:0!important;overflow:visible!important;min-height:100vh}
+ .top{display:none!important}
+ .mtop{display:flex;align-items:center;gap:8px;height:56px;padding:0 12px 0 8px;border-bottom:1px solid #F0EFEC;position:sticky;top:0;z-index:20;background:var(--card,#fff)}
+ .mtop .mi{width:40px;height:40px;display:grid;place-items:center;border:0;background:none;border-radius:999px;color:var(--foreground);cursor:pointer}
+ .mtop .mi:hover{background:var(--custom-greige-100,#f3f1ef)}
+ .mtop .mi svg{width:20px;height:20px}
+ .mtop .mc-crumb{flex:1;min-width:0;display:flex;flex-direction:column}
+ .mtop .mc-crumb small{font:400 12px/16px var(--font-sans);color:var(--muted-foreground);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .mtop .mc-crumb b{font:500 14px/20px var(--font-sans);color:var(--foreground);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .mtop .mcred{height:32px;display:flex;align-items:center;gap:6px;padding:0 12px;border:1px solid #EAEAEA;border-radius:999px;font:500 13px/1 var(--font-sans);color:var(--foreground);font-variant-numeric:tabular-nums}
+ .mtop .mcred span{color:#f59e0b}
+ .head{padding:16px 16px 0!important}
+ .head .title{flex-direction:column;align-items:stretch!important;gap:12px}
+ .head .title>div:last-child{width:100%}
+ .head .title>div:last-child .shr{flex:1}
+ .head .title>div:last-child #shr-btn{width:100%;height:40px;justify-content:center}
+ .meta{flex-wrap:wrap;row-gap:4px}
+ .tabs{gap:20px!important;overflow-x:auto;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding:0 16px}
+ .tabs::-webkit-scrollbar{display:none}
+ .tabs span{flex:none;white-space:nowrap}
+ .body{padding:16px!important;overflow:visible!important}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:16px!important;column-gap:12px!important;padding-bottom:16px!important}
+ .kpis>div{padding:0!important}
+ .tbar{padding:0 0 12px!important;border-bottom:0!important;row-gap:10px}
+ .tbar .tseg{width:auto;max-width:calc(100% + 32px);margin:0 -16px;padding:2px;overflow-x:auto;scrollbar-width:none;flex:1 1 100%;background:none!important;gap:6px;height:auto}
+ .tbar .tseg::-webkit-scrollbar{display:none}
+ .tbar .tseg button{flex:none;height:32px;padding:0 12px;border:1px solid #EAEAEA;background:var(--background,#fff)}
+ .tbar .tseg button:first-child{margin-left:14px}.tbar .tseg button:last-child{margin-right:14px}
+ .tbar .tseg button.on{background:var(--foreground,#1a1714);color:var(--background,#fff);border-color:transparent;box-shadow:none}
+ .tbar .tseg button.on .count{color:inherit;opacity:.7}
+ .tright{width:100%}
+ .tright .srch{flex:1;width:auto!important;height:40px}
+ .tright .tb{height:40px}
+ .tright .tb.ic{display:none}
+ .fp{position:fixed!important;left:8px!important;right:8px!important;top:auto!important;bottom:8px!important;width:auto!important;max-height:75vh}
+ .tbl table{display:none}
+ .mlist{display:block;list-style:none;margin:0;padding:0;border-top:1px solid #F0EFEC}
+ .mc{position:relative;display:grid;grid-template-columns:1fr auto;gap:10px 12px;padding:14px 0;border-bottom:1px solid #F0EFEC}
+ .mc-open{position:absolute;inset:0;border:0;background:none;cursor:pointer;border-radius:12px}
+ .mc-open:focus-visible{outline:2px solid var(--ring,#a3a3a3);outline-offset:2px}
+ .mc .who{min-width:0}
+ .mc .who>div:last-child{min-width:0}
+ .mc .nm{font:500 14px/20px var(--font-sans);color:var(--foreground);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .mc .sub2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .mc .badge.st{align-self:start;margin-top:2px}
+ .mc-meta{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin-left:42px;font:400 13px/20px var(--font-sans);color:var(--muted-foreground);font-variant-numeric:tabular-nums}
+ .mc-meta .dot{width:3px;height:3px;border-radius:50%;background:#C9C7C2}
+ .mc-meta .rt{color:var(--foreground)}
+ .mc-meta .rt svg{width:12px;height:12px;color:#f59e0b;vertical-align:-1px;margin-right:3px}
+ .mc-foot{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin-left:42px}
+ .mc-foot .mp{position:relative;z-index:1;height:28px;display:inline-flex;align-items:center;gap:6px;padding:0 10px 0 8px;border:1px solid #EAEAEA;border-radius:999px;background:var(--background,#fff);font:500 12px/1 var(--font-sans);color:var(--foreground);font-variant-numeric:tabular-nums;cursor:pointer}
+ .mc-foot .mp svg{width:12px;height:12px}
+ .mc-foot .mp:hover{background:var(--custom-greige-100,#f3f1ef)}
+ .mc-foot .mc-sp{flex:1}
+ .mc-foot .ra{position:relative;z-index:1;width:32px;height:32px}
+ .mc.sim .av{background:var(--custom-violet-100,#ede9fe)}
+ .mlist .fp-none{padding:48px 0;text-align:center;color:var(--muted-foreground)}
+ .main>.pager{padding:12px 16px 20px!important;flex-direction:column;align-items:stretch;gap:12px}
+ .main>.pager>span[style]{display:none}
+ .main>.pager .showing{text-align:center}
+ .main>.pager .pgs{justify-content:center}
+ .bulk{left:8px!important;right:8px!important;transform:none!important}
+}
 </style></head><body>
 <div class="app">
  <div class="rail"><div class="logo">F</div><a class="ri on"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></a><div class="rsp"></div><a class="ri"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18M12 9v11M12 9S10.5 4 8 5s1 4 4 4c3 0 6.5-3 4-4s-4 4-4 4"/></svg></a><a class="ri"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a><a class="ri"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></a><div class="me">AB</div></div>
  <div class="side"><div class="prod"><span class="pav"></span><b>Product Name</b><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 9 5-5 5 5M7 15l5 5 5-5"/></svg></div><div class="ss"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span></div>
 <nav><a><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Overview</a><a><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Performance</a><a><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 2 2 3-3M3 13l2 2 3-3M11 7h10M11 14h10M11 20h10"/></svg>Action Items</a><a><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.5"/><circle cx="16" cy="16" r="3.5"/><path d="M14 6h6M4 18h6"/></svg>Segments</a><a class="on"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h12M3 10h8M3 15h6"/><circle cx="16.5" cy="15.5" r="3.5"/><path d="m19 18 2.5 2.5"/></svg>Research</a>
 <div class="subs"><a class="si"><i style="background:#8ac43f"></i><span>Menu Item</span><em>230</em></a><a class="si"><i style="background:#8ac43f"></i><span>Menu Item</span><em>120</em></a><a class="si"><i style="background:#e8833a"></i><span>Menu Item</span><em>180</em></a><a class="si"><i style="background:#e8833a"></i><span>Menu Item</span><em>180</em></a><a class="si"><i style="background:#b5b3ae"></i><span>Menu Item</span><em>0</em></a><a class="si"><i style="background:#b5b3ae"></i><span>Menu Item</span><em>0</em></a><a class="va">View All (24)</a></div><hr><a><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.2L4 20.5l1.3-4.6A8 8 0 1 1 21 12z"/></svg>Chat History</a></nav></div>
+ <div class="side-scrim" id="mscrim"></div>
  <div class="main">
+<div class="mtop"><button type="button" class="mi" id="mnav" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button><div class="mc-crumb"><small>Robot Vacuum Cleaner</small><b>Narwal</b></div><span class="mcred"><span>✦</span>28</span></div>
   <div class="top"><div class="crumbs"><span class="pt"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></span><span class="cv"></span>Products<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>Robot Vacuum Cleaner<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg><b>Narwal</b></div><div class="cred"><span class="spk">✦</span>Credits 28<a>Upgrade</a></div></div>
   <div class="head">
    <div class="title"><div><h1>Study Name</h1>
@@ -1286,7 +1362,7 @@ table #rows tr:is(:hover,:has(.play.on)) td{background:var(--cr-50)!important}
       
    <div class="tbl">
     <div class="tbar"><div class="tseg"><button class="on" data-f="all">All <span class="count">84</span></button><button data-f="link">Shared link <span class="count"></span></button><button data-f="widget">Widget <span class="count"></span></button><button data-f="panel">Panels <span class="count">12</span></button><button data-f="sim">Simulations <span class="count">6</span></button></div><div class="tright"><div class="srch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> Search</div><div class="fwrap"><button class="tb" id="fbtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="fp"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg> Filter<span class="fcount" id="fcount" hidden></span></button><div class="fp" id="fp" role="dialog" aria-label="Filter interviews" hidden></div></div><button class="tb ic" title="Columns" aria-label="Columns"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg></button></div><div class="fchips" id="fchips" aria-label="Active filters" hidden></div></div>
-    <section class="pnls hidden" id="pnls" aria-label="Panels"></section><div class="simintro hidden" id="simintro"><span class="si-ic" aria-hidden="true">✦</span><div class="si-t"><h5>Test interviews with AI personas</h5><p>Check your guide before real participants see it. These never count toward your results.</p></div><button class="btn"><span class="spark sim-spark">✦</span>Run test interview</button></div><table><thead><tr class="cols"><th class="cb"><span class="box"></span></th><th class="md"><span class="sr">Media</span></th><th>Participant</th><th>Date <span class="so"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></svg></span></th><th>Engagement <span class="so"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></svg></span></th><th>Status <span class="so"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></svg></span></th><th>Rating <span class="so"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></svg></span></th><th>Country</th><th>Source</th><th class="acts-h"><span class="sr">Actions</span></th></tr><tr class="selbar" hidden><th colspan="10"><div class="sb" role="toolbar" aria-label="Selected interviews"><span class="sb-n" id="sbn">0</span><span class="sb-l">selected</span><span class="sb-div" aria-hidden="true"></span><button type="button" class="sb-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4 16.5V18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5"/></svg>Download All</button><button type="button" class="sb-btn" onclick="clearSel()">Clear</button><button type="button" class="sb-btn sb-ic" aria-label="More actions" aria-haspopup="menu"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></button></div></th></tr></thead><tbody id="rows"></tbody></table>
+    <section class="pnls hidden" id="pnls" aria-label="Panels"></section><div class="simintro hidden" id="simintro"><span class="si-ic" aria-hidden="true">✦</span><div class="si-t"><h5>Test interviews with AI personas</h5><p>Check your guide before real participants see it. These never count toward your results.</p></div><button class="btn"><span class="spark sim-spark">✦</span>Run test interview</button></div><table><thead><tr class="cols"><th class="cb"><span class="box"></span></th><th class="md"><span class="sr">Media</span></th><th>Participant</th><th>Date <span class="so"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></svg></span></th><th>Engagement <span class="so"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></svg></span></th><th>Status <span class="so"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></svg></span></th><th>Rating <span class="so"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></svg></span></th><th>Country</th><th>Source</th><th class="acts-h"><span class="sr">Actions</span></th></tr><tr class="selbar" hidden><th colspan="10"><div class="sb" role="toolbar" aria-label="Selected interviews"><span class="sb-n" id="sbn">0</span><span class="sb-l">selected</span><span class="sb-div" aria-hidden="true"></span><button type="button" class="sb-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4 16.5V18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5"/></svg>Download All</button><button type="button" class="sb-btn" onclick="clearSel()">Clear</button><button type="button" class="sb-btn sb-ic" aria-label="More actions" aria-haspopup="menu"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></button></div></th></tr></thead><tbody id="rows"></tbody></table><ul class="mlist" id="mrows" aria-label="Interviews"></ul>
     
    </div>
   </div><div class="pager"><span class="showing" id="showing"></span><span style="flex:1"></span><span class="pgs" id="pgs"></span></div>
@@ -1470,6 +1546,33 @@ c._t=setTimeout(()=>{c.querySelector(".sp-cl").textContent="Copy link"},1600)};}
   const drawP=()=>{pn.innerHTML=`<div class="pnls-h"><h5><button type="button" class="pnls-tg" aria-expanded="${SHOW}" aria-controls="pcs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>${PNL.length} panels</button></h5><p>${got} of ${want} people recruited</p>${find}</div><ul class="pcs" id="pcs"${SHOW?"":" hidden"}>${PNL.map(card).join("")}</ul>`;pn.classList.toggle("folded",!SHOW)};
   drawP();
   pn.addEventListener("click",e=>{if(e.target.closest(".pnls-tg")){SHOW=!SHOW;drawP();if(!e.detail)pn.querySelector(".pnls-tg").focus();return}const t=e.target.closest("[data-tg]");if(t){const k=+t.dataset.tg;OPEN.has(k)?OPEN.delete(k):OPEN.add(k);drawP();if(!e.detail)pn.querySelector(`[data-tg="${k}"]`).focus();return}const z=e.target.closest("[data-pause]");if(z){const k=+z.dataset.pause;PNL[k].state=PNL[k].state==="live"?"paused":"live";drawP();drawRP();if(!e.detail)pn.querySelector(`[data-pause="${k}"]`)?.focus();return}const b=e.target.closest("[data-stop]");if(!b)return;PNL[+b.dataset.stop].state="stopped";drawP();drawRP()});
+})();
+</script>
+<script>
+/* Mobile: interview cards from the rows the table just rendered */
+(function(){
+ const mrows=document.getElementById("mrows"),app=document.querySelector(".app");
+ const STAR='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>';
+ const PLAY='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.89 12.85c-.35 1.34-2.02 2.29-5.36 4.19-3.23 1.83-4.85 2.75-6.15 2.38a3.2 3.2 0 0 1-1.42-.84C5 17.61 5 15.74 5 12s0-5.61.96-6.58c.4-.4.89-.69 1.42-.84 1.3-.37 2.92.55 6.15 2.38 3.34 1.9 5.01 2.85 5.36 4.19.15.56.15 1.14 0 1.7Z"/></svg>';
+ const MORE='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg>';
+ const SHARE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg>';
+ function draw(){
+  const trs=[...rows.querySelectorAll("tr[data-n]")];
+  if(!trs.length){mrows.innerHTML='<li class="fp-none">No interviews match these filters.</li>';return}
+  mrows.innerHTML=trs.map(tr=>{const d=D.find(x=>x.n===tr.dataset.n);if(!d)return"";
+   const st=d.st[0]==="Stopped"?["Dropped","",1]:d.st;const sub=d.sim?d.sub.split(" · ")[1]:d.sub.split(" · ")[0];
+   const ctry=d.sim?"":d.sub.split(" · ")[1];
+   return `<li class="mc${d.sim?" sim":""}"><button type="button" class="mc-open" aria-label="Open interview with ${d.n}"></button>
+    <div class="who"><div class="av${d.sim?" p":""}"><span class="ini">${d.i}</span></div><div><div class="nm">${d.n}</div><div class="sub2">${sub}</div></div></div>
+    <span class="badge st ${st[2]?"dr":"ok"}"><i></i>${st[0]}</span>
+    <div class="mc-meta"><span>Dec 3, ${d.t}</span><span class="dot"></span>${/\d/.test(d.r)?`<span class="rt">${STAR}${d.r}</span>`:`<span>No rating</span>`}${ctry?`<span class="dot"></span><span>${ctry}</span>`:""}</div>
+    <div class="mc-foot"><button type="button" class="mp" aria-label="${d.m==="v"?"Play video":"Play audio"}">${PLAY}${d.len}</button>${src(d)}<span class="mc-sp"></span><button class="ra" aria-label="Share">${SHARE}</button><button class="ra ra-m" aria-label="More actions" aria-haspopup="menu">${MORE}</button></div></li>`}).join("");
+ }
+ const _r=render;render=function(){_r.apply(this,arguments);draw()};draw();
+ const nav=document.getElementById("mnav"),scrim=document.getElementById("mscrim");
+ const setNav=o=>{app.classList.toggle("nav-open",o);nav.setAttribute("aria-expanded",o)};
+ nav.onclick=()=>setNav(!app.classList.contains("nav-open"));scrim.onclick=()=>setNav(false);
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&app.classList.contains("nav-open"))setNav(false)});
 })();
 </script>
 </body></html>
