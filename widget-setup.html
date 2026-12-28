@@ -1101,11 +1101,10 @@ body { font-size: 14px; }
   const RESEARCH_ID = "rs_7Kq2mX9pLw";
   const defaultLook = () => ({ theme: "frank", bg: "tinted", corners: "round", brand: null, font: "theme" });
 
-  // Light or dark is not a setting: the widget follows the visitor's device. The preview starts on this device's setting; its switch is only for looking.
-  const deviceDark = matchMedia("(prefers-color-scheme: dark)"), deviceMode = () => deviceDark.matches ? "dark" : "light";
+  // Light or dark is not a setting: the widget follows the visitor's device. The preview always opens in light; its switch is only for looking.
 
   const state = {
-    pvMode: deviceMode(), pvPicked: false,
+    pvMode: "light",
     active: false, wasLive: false, domains: [], format: "floating", position: "right", identity: "variable",
     vars: { name: { on: true, v: "user.name" }, email: { on: true, v: "user.email" }, id: { on: true, v: "user.id" } },
     floatText: DEF.btn, ctaText: DEF.cta, title: DEF.title, desc: DEF.desc,
@@ -1275,8 +1274,7 @@ body { font-size: 14px; }
   group($("#cornerGroup"), "corners", v => { look().corners = v; render(); });
   group($("#devGroup"), "device", v => { state.device = v; sync($("#devGroup"), "device", v); fitPreview(); });
   group($("#idGroup"), "id", v => { state.identity = v; if (v === "participant") state.screen = "setup"; render(); });
-  group($("#pvMode"), "mode", v => { state.pvMode = v; state.pvPicked = true; render(); });
-  deviceDark.addEventListener("change", () => { if (state.pvPicked) return; state.pvMode = deviceMode(); render(); });
+  group($("#pvMode"), "mode", v => { state.pvMode = v; render(); });
   group($("#caTabs"), "ca", v => { if (state.ca === v) return; state.ca = v; state.screen = v === "privacy" ? "setup" : "intro"; render(); renderCA(true); }, "h");
   group($("#mainTabs"), "tab", v => { state.tab = v; renderTabs(); }, "h");
   group($("#screenTabs"), "screen", v => { state.screen = v; render(); }, "h");
