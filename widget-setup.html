@@ -399,7 +399,7 @@ body { font-size: 14px; }
 .g-val { font-size: 14px; color: var(--ink-3); }
 .chev-c { width: 20px; height: 20px; background: none !important; border-radius: 0; color: var(--ink-3); }
 .chev-c svg { width: 16px; height: 16px; }
-.grp-body { padding: 0 12px 20px; gap: 32px; }
+.grp-body { padding: 0 20px 20px; gap: 32px; }
 .reset-row { padding-top: 8px; }
 
 /* inputs: fully rounded, white, #e5e5e5 border, xs shadow */
@@ -803,14 +803,6 @@ body { font-size: 14px; }
                 <span class="chev-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
               </button>
               <div class="grp-body" id="g-content">
-              <div class="field" id="floatField">
-                <div class="field-top"><label class="label" for="f-float">Floating button text <span class="opt-tag">(optional)</span></label><span class="counter" data-count="f-float"></span></div>
-                <input class="input" id="f-float" maxlength="40" placeholder="Share your feedback" data-field="floatText">
-              </div>
-              <div class="field">
-                <div class="field-top"><label class="label" for="f-cta">CTA button text <span class="opt-tag">(optional)</span></label><span class="counter" data-count="f-cta"></span></div>
-                <input class="input" id="f-cta" maxlength="40" placeholder="Start voice interview" data-field="ctaText">
-              </div>
               <div class="field">
                 <div class="field-top"><label class="label" for="f-title">Title</label><span class="counter" data-count="f-title"></span></div>
                 <input class="input" id="f-title" maxlength="50" data-field="title">
@@ -818,6 +810,14 @@ body { font-size: 14px; }
               <div class="field">
                 <div class="field-top"><label class="label" for="f-desc">Description</label><span class="counter" data-count="f-desc"></span></div>
                 <textarea class="textarea" id="f-desc" maxlength="350" rows="3" data-field="desc"></textarea>
+              </div>
+              <div class="field">
+                <div class="field-top"><label class="label" for="f-cta">CTA button text <span class="opt-tag">(optional)</span></label><span class="counter" data-count="f-cta"></span></div>
+                <input class="input" id="f-cta" maxlength="40" placeholder="Start voice interview" data-field="ctaText">
+              </div>
+              <div class="field" id="floatField">
+                <div class="field-top"><label class="label" for="f-float">Floating button text <span class="opt-tag">(optional)</span></label><span class="counter" data-count="f-float"></span></div>
+                <input class="input" id="f-float" maxlength="40" placeholder="Share your feedback" data-field="floatText">
               </div>
                 <div class="reset-row content-reset">
                   <button type="button" class="pill pill-ghost" id="resetContent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reset content to default</button>
