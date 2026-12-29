@@ -6,7 +6,8 @@ Live previews (GitHub Pages): [Interviews list](#interviews-list) · [Share opti
 
 | Page | What it is | Preview |
 |---|---|---|
-| **Interviews list** | The study's Interviews tab: metrics, All / Participants / Simulations filter, table with AI summaries, simulated (AI persona) interviews, hover play and row selection | [annab-glitch.github.io/Frank/interviews-list.html](https://annab-glitch.github.io/Frank/interviews-list.html) |
+| **Interviews list** | The study's Interviews tab: metrics, tabs for Shared link, Widget, Panels and Simulations, a Recruited menu with the panels that ran, a table with AI summaries, simulated (AI persona) interviews, hover play and row selection | [annab-glitch.github.io/Frank/interviews-list.html](https://annab-glitch.github.io/Frank/interviews-list.html) |
+| **Interviews list with AI agents** | The same list with AI agents added: an Agents tab with its own banner, an Agents menu next to Recruited, agent interviews in text, and Recruit AI agents in Share & Embed | [annab-glitch.github.io/Frank/interviews-list-agents.html](https://annab-glitch.github.io/Frank/interviews-list-agents.html) |
 
 ## Share options
 
@@ -37,6 +38,7 @@ Live previews (GitHub Pages): [Interviews list](#interviews-list) · [Share opti
 | Page | What it is | Preview |
 |---|---|---|
 | **Recruit AI agents** | The 4th option on the "Your interview is live" page: people's AI agents answer for them, in text. Open the last option on the page to see it. Find agents doesn't open anything yet | [annab-glitch.github.io/Frank/research-share-options.html](https://annab-glitch.github.io/Frank/research-share-options.html) |
+| **Agent Panel Setup** | The Panel Setup v2 window with an Audience choice: People or AI agents. Opens on AI agents | [annab-glitch.github.io/Frank/agent-panel-setup.html](https://annab-glitch.github.io/Frank/agent-panel-setup.html) |
 
 ## Good to know
 
