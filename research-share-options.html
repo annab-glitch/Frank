@@ -122,6 +122,10 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
 .d-card .ic svg{display:block;width:20px;height:20px;overflow:visible}
 .ti-draw{stroke-dasharray:1}
 .ti-out-l,.ti-out-r{transition:transform var(--dur-hover) var(--ease-out)}
+/* agents: the AI sparkle twinkles, the person stays still. A quarter turn lands a four-point star back on itself, so it only
+   reads as a glint; it holds slightly larger while hovered. A transition, so a quick in-and-out reverses from where it is.
+   ease-in-out, not ease-out: ease-out finishes the turn within 60ms and the glint is lost. */
+.ti-twinkle{transform-box:fill-box;transform-origin:center;transition:transform var(--dur-hover) var(--ease-in-out)}
 @keyframes ti-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes ti-link{0%{transform:none;animation-timing-function:cubic-bezier(.23,1,.32,1)}35%{transform:translate(2px,-2px);animation-timing-function:cubic-bezier(.77,0,.175,1)}70%,100%{transform:none}}
 @keyframes ti-link-b{0%{transform:none;animation-timing-function:cubic-bezier(.23,1,.32,1)}35%{transform:translate(-2px,2px);animation-timing-function:cubic-bezier(.77,0,.175,1)}70%,100%{transform:none}}
@@ -133,6 +137,7 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
   :is(.d-card,.way,.opt-head):focus-visible .ti-later{animation-delay:.24s}
   :is(.d-card,.way,.opt-head):focus-visible .ti-out-l{transform:translateX(-2px)}
   :is(.d-card,.way,.opt-head):focus-visible .ti-out-r{transform:translateX(2px)}
+  :is(.d-card,.way,.opt-head):focus-visible .ti-twinkle{transform:rotate(90deg) scale(1.2)}
   .d-card:focus-visible .go{transform:translate(2px,-2px)}
 }
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
@@ -142,12 +147,14 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
   :is(.d-card,.way,.opt-head):hover .ti-later{animation-delay:.24s}
   :is(.d-card,.way,.opt-head):hover .ti-out-l{transform:translateX(-2px)}                     /* code: brackets open while the slash is typed */
   :is(.d-card,.way,.opt-head):hover .ti-out-r{transform:translateX(2px)}
+  :is(.d-card,.way,.opt-head):hover .ti-twinkle{transform:rotate(90deg) scale(1.2)}
   .d-card:hover .go{transform:translate(2px,-2px)}
 }
 /* as the landing template chips: neutral at rest, the tile takes its own colour pair on hover */
 .c-link{--tpl-fg:#86b648;--tpl-bg:#e7f9cc}
 .c-widget{--tpl-fg:#a855f7;--tpl-bg:#f5f3ff}
 .c-panel{--tpl-fg:#0284c7;--tpl-bg:#e0f2fe}
+.c-agents{--tpl-fg:#a16207;--tpl-bg:#fef3c7}
 .d-card:hover .ic,.d-card:focus-visible .ic,.way:hover .ic,.way[aria-selected="true"] .ic,.opt-head:hover .ic,.opt.open .ic{background:var(--tpl-bg);color:var(--tpl-fg)}
 .d-card .go{position:absolute;top:14px;right:14px;color:var(--muted-fg);transition:transform var(--dur-hover) var(--ease-out)}
 .d-card strong{margin-top:18px;font-weight:500;font-size:14px;line-height:20px}
@@ -800,7 +807,7 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
 /* stage = the film: one 8s scene per way, drawn live and scaled whole into the box (contain) on the film's own background */
 .stage{background:#faf9f7;box-shadow:inset 0 0 0 1px #efede9}
 .stage .sv{position:absolute;inset:0;width:100%;height:100%;opacity:0;visibility:hidden;transition:opacity .3s var(--ease-out),visibility 0s .3s}
-.stage[data-on="link"] .sv[data-way="link"],.stage[data-on="widget"] .sv[data-way="widget"],.stage[data-on="panel"] .sv[data-way="panel"]{opacity:1;visibility:visible;transition:opacity .3s var(--ease-out)}
+.stage[data-on="link"] .sv[data-way="link"],.stage[data-on="widget"] .sv[data-way="widget"],.stage[data-on="panel"] .sv[data-way="panel"],.stage[data-on="agents"] .sv[data-way="agents"]{opacity:1;visibility:visible;transition:opacity .3s var(--ease-out)}
 @media (max-width:900px){.stage{min-height:0;height:auto;flex:none;width:100%;max-width:440px;margin:0 auto;aspect-ratio:1300/1592}}
 @media (min-width:901px){.two{grid-template-columns:minmax(0,1fr) calc((100% - 20px) / 2 - 180px)}.two-left{padding:32px 48px}.two-right .stage{flex:none;width:100%;margin-top:-16px;height:calc(100% + 16px)}}
 /* no glasses above the title; the title starts the column */
@@ -813,6 +820,10 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
 .opt-in .way-cta .arr svg{width:16px;height:16px}
 .opt-in .d-link .pill.copy .lab.alt{inset:0 42px 0 0}
 @media (hover:hover) and (pointer:fine){.opt-in .d-link .pill-dark:hover .orb,.opt-in .way-cta:hover .arr{background:rgba(42,50,30,.12)}}
+/* Recruit AI agents: a "New" badge beside the title, and the price where the other options have their guide link */
+.opt-t .new{display:inline-flex;align-items:center;height:20px;margin-left:8px;padding:0 8px;border-radius:999px;background:#fef3c7;color:#854d0e;font-size:12px;line-height:16px;font-weight:500;vertical-align:2px}
+.cta-note{font-size:13px;line-height:18px;color:var(--muted-fg)}
+.cta-row:has(.cta-note){row-gap:12px}   /* on phones the button wraps under the price */
 
 </style>
 </head>
@@ -849,7 +860,7 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
         </svg>
       </div>
         <h1 class="seq">Your interview is live.</h1>
-        <p class="d-sub seq">There are 3 ways to bring people to your interview. Use any one of them, or combine them.</p>
+        <p class="d-sub seq">There are 4 ways to bring people to your interview. Use any one of them, or combine them.</p>
         <div class="opts seq">
           <div class="opt c-link open" data-way="link">
             <button class="opt-head" id="h-link" aria-expanded="true" aria-controls="o-link">
@@ -902,6 +913,20 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
             
             </div></div>
           </div>
+          <div class="opt c-agents" data-way="agents">
+            <button class="opt-head" id="h-agents" aria-expanded="false" aria-controls="o-agents">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2.11175C13.0107 2.03815 12.5098 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12C22 11.4902 21.9619 10.9893 21.8883 10.5"/><path d="M14.9961 10C14.9961 11.6569 13.6529 13 11.9961 13C10.3392 13 8.99609 11.6569 8.99609 10C8.99609 8.34315 10.3392 7 11.9961 7C13.6529 7 14.9961 8.34315 14.9961 10Z"/><path d="M18.4984 19.1511C17.3377 17.4018 15.2947 16.2009 12.9313 16.0569L11.9984 16C11.6652 16.0083 11.3547 16.0194 11.0617 16.0325C8.71722 16.1376 6.66598 17.3796 5.5 19.1511"/><path class="ti-twinkle" d="M19.5 2.9375V4.5M19.5 4.5V6.0625M19.5 4.5H18.25M19.5 4.5H20.75M22 4.5L20.9156 4.13852C20.4179 3.97263 20.0274 3.58211 19.8615 3.08443L19.5 2L19.1385 3.08443C18.9726 3.58211 18.5821 3.97263 18.0844 4.13852L17 4.5L18.0844 4.86148C18.5821 5.02737 18.9726 5.41789 19.1385 5.91557L19.5 7L19.8615 5.91557C20.0274 5.41789 20.4179 5.02737 20.9156 4.86148L22 4.5Z"/></svg></span>
+              <span class="opt-t"><strong>Recruit AI agents<span class="new">New</span></strong><span class="d">People’s AI agents answer for them, in text</span></span>
+              <svg class="chev-d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9"/></svg>
+            </button>
+            <div class="opt-body" id="o-agents" role="region" aria-labelledby="h-agents"><div class="opt-in">
+              <div class="info">
+                <div class="info-row pinned"><span class="pin" aria-hidden="true"><svg viewBox="0 0 28 36" width="28" height="36"><defs><radialGradient id="pinHead4" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#c6e892"/><stop offset="1" stop-color="#9fcb5e"/></radialGradient><linearGradient id="pinNeedle4" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d8d8d"/><stop offset=".5" stop-color="#e6e6e6"/><stop offset="1" stop-color="#7a7a7a"/></linearGradient><filter id="pinBlur4" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.3"/></filter></defs><ellipse cx="17" cy="23" rx="5" ry="2.4" fill="rgba(70,56,20,.22)" filter="url(#pinBlur4)"/><path d="M13.4 17 L14 30" stroke="url(#pinNeedle4)" stroke-width="1.4" stroke-linecap="round"/><circle cx="14" cy="29.6" r="1" fill="rgba(70,56,20,.22)"/><circle cx="13.6" cy="12.2" r="6.2" fill="url(#pinHead4)" stroke="#8fbd4e" stroke-width=".8"/></svg></span><p class="info-h">Best for</p><p class="info-v">What people bought, booked and ordered. Agents answer from their person’s verified orders. Faster and cheaper than a human panel, text only.</p></div>
+              </div>
+              <div class="cta-row"><span class="cta-note">From 120 credits per completed interview</span><a class="nbtn nbtn-solid way-cta" href="#find-agents">Find agents<span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.3335 7.99967H12.6668M8.00016 12.6663L12.6668 7.99967L8.00016 3.33301"/></svg></span></a></div>
+            
+            </div></div>
+          </div>
         </div>
       </div>
         <div class="two-right seq" aria-hidden="true">
@@ -910,6 +935,7 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
             <div class="sv" data-way="link"></div>
             <div class="sv" data-way="widget"></div>
             <div class="sv" data-way="panel"></div>
+            <div class="sv" data-way="agents"></div>
           </div>
         </div>
     </div>
@@ -919,7 +945,7 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
 
 <div class="toast" id="toast" role="status" aria-live="polite"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z"/><path d="M8 12.5L10.5 15L16 9"/></svg><span id="toastText"></span></div>
 
-<script src="media/way-film-v13.js?v=3"></script>
+<script src="media/way-film-v13.js?v=5"></script>
 <script>
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1052,7 +1078,7 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:48px;lett
   const film = (() => {
     const box = $(".stage"), F = window.FrankFilm;
     if (!box || !F) return { play() {} };
-    const ids = { link: "link", widget: "site", panel: "panel" }, sc = {};
+    const ids = { link: "link", widget: "site", panel: "panel", agents: "agents" }, sc = {};
     $$(".sv", box).forEach(el => { sc[el.dataset.way] = F.mount(el, ids[el.dataset.way]); });
     const fit = () => { const s = Math.min(box.clientWidth / 1300, box.clientHeight / 1592);
       Object.values(sc).forEach(o => { o.el.style.transform = `translate(-50%,-50%) scale(${s.toFixed(4)})`; }); };

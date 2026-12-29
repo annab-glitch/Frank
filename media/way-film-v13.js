@@ -1,4 +1,4 @@
-/* Frank: 3 ways to bring people to your interview. Built from the Motion film "Frank Motion minimal"
+/* Frank: 4 ways to bring people to your interview. Built from the Motion film "Frank Motion minimal"
    (claude.ai/artifact/Pd7ZAVDsztgKDJijkxTbm6). Scenes are the film's own code; every frame is a pure function of t (seconds). */
 (() => {
 
@@ -297,6 +297,65 @@ kit.scene('panel', {
       W.swap(kit, this.wait[i], this.ok[i], t, 4.95 + i * 0.3);
     });
     W.capsRender(kit, this.caps, t, [0, 2.3, 4.1]);
+  },
+});
+
+  };
+
+
+  // drawn for this page (not in the original film): a person's AI agent answers in text, from orders Frank has checked
+  FILM["agents"] = (kit) => {
+const { seg, eo, eio, lerp } = kit;
+kit.scene('agents', {
+  init(kit) {
+    const agent = (w) => '<svg viewBox="0 0 24 24" style="width:' + w + 'px;height:' + w + 'px;flex:none;display:block"><path d="M13.5 2.11175C13.0107 2.03815 12.5098 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12C22 11.4902 21.9619 10.9893 21.8883 10.5 M14.9961 10C14.9961 11.6569 13.6529 13 11.9961 13C10.3392 13 8.99609 11.6569 8.99609 10C8.99609 8.34315 10.3392 7 11.9961 7C13.6529 7 14.9961 8.34315 14.9961 10Z M18.4984 19.1511C17.3377 17.4018 15.2947 16.2009 12.9313 16.0569L11.9984 16C11.6652 16.0083 11.3547 16.0194 11.0617 16.0325C8.71722 16.1376 6.66598 17.3796 5.5 19.1511 M19.5 2.9375V4.5M19.5 4.5V6.0625M19.5 4.5H18.25M19.5 4.5H20.75M22 4.5L20.9156 4.13852C20.4179 3.97263 20.0274 3.58211 19.8615 3.08443L19.5 2L19.1385 3.08443C18.9726 3.58211 18.5821 3.97263 18.0844 4.13852L17 4.5L18.0844 4.86148C18.5821 5.02737 18.9726 5.41789 19.1385 5.91557L19.5 7L19.8615 5.91557C20.0274 5.41789 20.4179 5.02737 20.9156 4.86148L22 4.5Z" style="fill:none;stroke:var(--accent);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round"/></svg>';
+    const tick = '<svg viewBox="0 0 24 24" style="width:20px;height:20px;flex:none"><path d="M5.5 12.5 L10 16.5 L18.5 8" style="fill:none;stroke:var(--lime-deep);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"/></svg>';
+    const row = (id, info) => '<div class="m-row agents-row"><span class="m-av" style="background:none">' + agent(52) + '</span><div class="m-who"><span>Agent · ' + id + '</span><small>' + info + '</small></div><span class="m-pill">Done</span></div>';
+    kit.stage.append(kit.h('<div class="ground">' +
+      // screens 1 and 2: a text interview; the answer is checked against an order
+      '<div class="agents-chat" style="position:absolute;left:230px;top:590px;width:840px">' +
+        '<div class="agents-q" style="display:flex;align-items:flex-end;gap:16px"><span style="width:60px;height:60px;border-radius:50%;background:var(--lime-soft);display:grid;place-items:center;flex:none;box-shadow:0 0 0 2.5px var(--main)">' + W.glasses('agents-g', 35) + '</span>' +
+          '<div style="max-width:560px;padding:22px 28px;border-radius:28px 28px 28px 8px;background:var(--card);box-shadow:0 0 0 1.5px var(--line);font-size:26px;line-height:1.45;color:var(--second)">How did you choose the last running shoes you bought?</div></div>' +
+        '<div class="agents-ans" style="margin-top:32px;display:flex;align-items:flex-end;justify-content:flex-end;gap:16px">' +
+          '<div class="m-stack" style="justify-items:end;align-items:end">' +
+            '<div class="agents-typing" style="display:flex;gap:8px;align-items:center;height:72px;padding:0 28px;border-radius:28px 28px 8px 28px;background:var(--wash)">' + [0, 1, 2].map(() => '<i class="agents-dot" style="display:block;width:10px;height:10px;border-radius:50%;background:var(--accent)"></i>').join('') + '</div>' +
+            '<div class="agents-a" style="max-width:560px;padding:22px 28px;border-radius:28px 28px 8px 28px;background:var(--wash);font-size:26px;line-height:1.45;color:var(--second)">Same model as before, one size up. Free returns decided it.</div>' +
+          '</div><span class="m-av" style="background:none">' + agent(56) + '</span></div>' +
+        '<div class="agents-order" style="margin:24px 76px 0 auto;width:560px;box-sizing:border-box;display:flex;align-items:center;gap:18px;padding:20px 24px;border-radius:24px;background:var(--card);box-shadow:0 0 0 1.5px var(--line),0 24px 48px -24px rgba(42,50,30,.12)">' +
+          '<div class="m-who"><span>Running shoes</span><small>Ordered 14 Oct · $129.90</small></div>' +
+          '<span class="m-stack" style="justify-items:end"><span class="m-pill wait agents-wait">Checking…</span><span class="m-pill agents-ok" style="gap:6px;padding-left:10px">' + tick + 'Verified</span></span></div>' +
+      '</div>' +
+      // screen 3: text interviews come in
+      '<div class="m-card agents-list" style="left:210px;top:540px;width:880px;padding:36px 44px 20px">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between"><span style="font-size:24px;color:var(--muted-fg)">Agent interviews</span><span class="m-pill" style="gap:8px"><i class="agents-live" style="width:10px;height:10px;border-radius:50%;background:var(--lime-strong);display:block"></i>Live</span></div>' +
+        '<div style="margin-top:14px;display:flex;align-items:baseline;gap:14px"><span class="agents-n" style="font-size:64px;line-height:1;font-weight:500;letter-spacing:-0.02em;color:var(--second);font-variant-numeric:tabular-nums">38</span><span style="font-size:26px;color:var(--second)">done</span><span style="margin-left:auto;font-size:24px;color:var(--muted-fg)">of 50</span></div>' +
+        '<div style="margin-top:20px;margin-bottom:12px;height:6px;border-radius:3px;background:var(--wash)"><div class="agents-bar" style="height:6px;border-radius:3px;background:var(--lime-strong);transform-origin:0 50%"></div></div>' +
+        row('A13C', '9 verified orders') + row('77F0', '4 verified orders') + row('5D21', '6 verified orders') +
+      '</div>' +
+    '</div>' + W.caps(['Frank interviews a person’s AI agent', 'Answers are checked against real orders', 'Text interviews come in'])));
+    const q = (s) => kit.stage.querySelector(s), all = (s) => [...kit.stage.querySelectorAll(s)];
+    Object.assign(this, { chat: q('.agents-chat'), qn: q('.agents-q'), ans: q('.agents-ans'), typing: q('.agents-typing'), dots: all('.agents-dot'), a: q('.agents-a'), order: q('.agents-order'), wait: q('.agents-wait'), ok: q('.agents-ok'), list: q('.agents-list'), n: q('.agents-n'), bar: q('.agents-bar'), live: q('.agents-live'), rows: all('.agents-row'), caps: all('.m-cap') });
+  },
+  render(t) {
+    // screen 1: Frank asks, the agent types and answers
+    W.rise(kit, this.qn, t, -0.2, 14);
+    W.rise(kit, this.ans, t, 0.9, 14);
+    this.dots.forEach((el, i) => { el.style.opacity = 0.25 + 0.6 * (0.5 + 0.5 * Math.sin(t * 7 - i * 0.9)); });
+    W.swap(kit, this.typing, this.a, t, 1.9);
+    W.blink(kit.stage, 'agents-g', t, [1.4, 3.4]);
+    // screen 2: the order behind the answer is checked
+    W.rise(kit, this.order, t, 2.8, 16);
+    W.swap(kit, this.wait, this.ok, t, 3.8);
+    const out = eio(seg(t, 4.9, 5.3));
+    this.chat.style.opacity = 1 - out;
+    this.chat.style.transform = 'translateY(' + (-30 * out).toFixed(1) + 'px)';
+    // screen 3: interviews come in
+    W.rise(kit, this.list, t, 5.3, 24);
+    kit.count(this.n, t, 5.45, 6.9, { from: 12 });
+    this.bar.style.transform = 'scaleX(' + lerp(12 / 50, 38 / 50, eio(seg(t, 5.45, 6.9))).toFixed(4) + ')';
+    this.rows.forEach((el, i) => W.rise(kit, el, t, 5.8 + i * 0.3, 10));
+    this.live.style.opacity = 0.55 + 0.45 * (0.5 + 0.5 * Math.sin(t * 2.4));
+    W.capsRender(kit, this.caps, t, [0, 2.7, 5.1]);
   },
 });
 
