@@ -710,7 +710,6 @@ button{font-family:inherit}
 .cred-upg .nbtn:hover{background:var(--lime);color:var(--lime-ink)}
 .cred-upg .nbtn .arr{width:24px;height:24px;margin:0;background:rgb(255 255 255 / .14)}
 .cred-upg .nbtn:hover .arr{background:rgb(42 50 30 / .1)}
-[data-plan="free"] #c-note{display:none}
 .ps-field>.lab.t-row,.ps-pair>div>.lab.t-row{align-items:center;gap:6px;justify-content:flex-start}
 .ps-field>.lab.t-row label,.ps-field>.lab.t-row span{opacity:.9}
 
@@ -749,6 +748,16 @@ button{font-family:inherit}
 /* v2: more room between a title and its input */
 .ps-field>.lab.t-row{margin-bottom:12px}
 #sec-how>h3{padding-bottom:10px}
+
+/* Not enough credits: cost, balance, what's missing in red, then one full-width Buy credits button (same as the agent panel) */
+.ps-aside[data-short="true"] #c-tot{color:var(--destructive)}
+.ps-cred .buy{display:none;width:100%;height:40px;margin-top:14px;gap:8px;background:var(--background);color:var(--foreground);box-shadow:inset 0 0 0 1px var(--hair-2),var(--shadow-xs)}
+.ps-aside[data-short="true"] .ps-cred .buy{display:flex}
+.ps-cred .buy .cred-ico{color:#f59e0b}  /* same star as the Credits title */
+.ps-cred .buy:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.ps-cred .buy:hover{background:var(--accent)}}
+[data-plan="free"] .c-bal-row{display:none}
+.ps-toast[popover]{top:auto;right:auto;margin:0;border:0;width:max-content;overflow:visible}
 </style>
 </head>
 <body>
@@ -855,10 +864,10 @@ button{font-family:inherit}
 
         <div class="ps-cred" id="cred">
           <div class="sum-k t-row"><svg class="t-ico cred-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3c.5 5 3 8.5 9 9-6 .5-8.5 4-9 9-.5-5-3-8.5-9-9 6-.5 8.5-4 9-9z"/></svg><span>Credits</span></div>
-          <div class="sum-line" style="margin-top:12px"><span>Per interview</span><span id="c-per">5 credits</span></div>
-          <div class="sum-line"><span>Interviews</span><span id="c-l1">× 20</span></div>
-          <div class="sum-line tot"><span>Credits needed</span><span id="c-need">100 credits</span></div>
-          <p class="cred-note" id="c-note">140 credits left after this.</p>
+          <div class="sum-line" style="margin-top:12px"><span id="c-per">20 interviews × 5 credits</span><span id="c-need">100</span></div>
+          <div class="sum-line c-bal-row"><span>Your balance</span><span id="c-bal">240</span></div>
+          <div class="sum-line tot"><span id="c-tot-l">Balance after</span><span id="c-tot">140</span></div>
+          <button type="button" class="nbtn buy" id="buy-btn"><svg class="cred-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3c.5 5 3 8.5 9 9-6 .5-8.5 4-9 9-.5-5-3-8.5-9-9 6-.5 8.5-4 9-9z"/></svg>Buy credits</button>
           <div class="cred-upg"><span>The panel is on paid plans.</span><button type="button" class="nbtn" id="upg-btn">Upgrade<span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg></span></button></div>
         </div>
 
@@ -1144,11 +1153,13 @@ button{font-family:inherit}
 
     // credits
     const need = n * PER, left = BALANCE - need;
-    $("#c-per").textContent = PER + " credits"; $("#c-l1").textContent = "× " + n;
-    $("#c-need").textContent = $("#ft-need").textContent = fmt(need) + " credits";
-    const note = $("#c-note");
-    note.className = "cred-note" + (left < 0 ? " low" : "");
-    note.innerHTML = left < 0 ? `You need ${fmt(-left)} more credits. <a href="#credits">Add credits</a>` : `${fmt(left)} of ${fmt(BALANCE)} credits left after this.`;
+    $("#c-per").textContent = `${fmt(n)} interview${n === 1 ? "" : "s"} × ${PER} credits`;
+    $("#c-need").textContent = fmt(need); $("#ft-need").textContent = fmt(need) + " credits";
+    $("#c-bal").textContent = fmt(BALANCE);
+    $("#c-tot-l").textContent = isFree() ? "Credits needed" : left < 0 ? "More credits needed" : "Balance after";
+    $("#c-tot").textContent = fmt(isFree() ? need : Math.abs(left));
+    // no Buy credits when nobody matches: more credits wouldn't help
+    $(".ps-aside").dataset.short = left < 0 && people !== 0 && !isFree();
 
     // who
     $("#who-desc").textContent = a?.desc ? "“" + a.desc + "”" : ""; $("#who-desc").hidden = !a?.desc;
@@ -1225,7 +1236,7 @@ button{font-family:inherit}
       : people == null ? "Counting people who match…"
       : people === 0 ? "Change who you want to recruit to find people."
       : people < n ? "Not enough people for this many interviews."
-      : left < 0 ? "Add credits to start recruiting." : "";
+      : left < 0 ? `Add ${fmt(-left)} credits to start recruiting.` : "";
   }
   $$(".step", dlg).forEach(b => b.addEventListener("click", () => { const i = $("#n"); i.value = Math.max(1, Math.min(500, (+i.value || 0) + +b.dataset.step)); update(); }));
   $("#n").addEventListener("input", update);
@@ -1298,6 +1309,13 @@ button{font-family:inherit}
 
     countLater(seg);
   }
+  let buyT;
+  $("#buy-btn").addEventListener("click", () => {   // a popover, so the message shows above the open modal
+    const t = $("#toast"); $("#toastText").textContent = "Opening credits…"; clearTimeout(buyT);
+    if (t.showPopover) { t.popover = "manual"; if (!t.matches(":popover-open")) t.showPopover(); }
+    requestAnimationFrame(() => t.classList.add("show"));
+    buyT = setTimeout(() => { t.classList.remove("show"); buyT = setTimeout(() => t.removeAttribute("popover"), 300); }, 2400);
+  });
   $("#upg-btn").addEventListener("click", () => { const t = $("#toast"); $("#toastText").textContent = "Opening plans…"; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2400); });
   $("#ps-form").addEventListener("submit", e => {
     e.preventDefault();
