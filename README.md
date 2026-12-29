@@ -1,12 +1,17 @@
 # Frank · "Your interview is live" page
 
-Live previews (GitHub Pages): [Panel](#panel) · [Widget](#widget) · [Interviews list](#interviews-list) · [Agent panel](#agent-panel)
+Live previews (GitHub Pages): [Share options](#share-options) · [Panel](#panel) · [Widget](#widget) · [Interviews list](#interviews-list) · [Agent panel](#agent-panel)
+
+## Share options
+
+| Page | What it is | Preview |
+|---|---|---|
+| **Research share options** | The "Your interview is live" page: share a link, add to your website, recruit from a panel, or recruit AI agents (formerly v13). The old v13 link forwards here | [annab-glitch.github.io/Frank/research-share-options.html](https://annab-glitch.github.io/Frank/research-share-options.html) |
 
 ## Panel
 
 | Page | What it is | Preview |
 |---|---|---|
-| **Research share options** | The "Your interview is live" page: share a link, add to your website, recruit from a panel, or recruit AI agents (formerly v13). The old v13 link forwards here | [annab-glitch.github.io/Frank/research-share-options.html](https://annab-glitch.github.io/Frank/research-share-options.html) |
 | **Panel Setup v2** | A simpler Panel Setup: describe who you want and pick countries. Frank counts the people who match on the right (with a short counting animation), shows the credits needed, then Start recruiting | Start on the share page: [research-share-options.html?panel=v2](https://annab-glitch.github.io/Frank/research-share-options.html?panel=v2&v=20261210-5) · Modal only: [panel-setup-v2.html](https://annab-glitch.github.io/Frank/panel-setup-v2.html?v=20261210-5) |
 | **Panel Setup v2 · Free plan** | Panel Setup v2 as a Free-plan user sees it: they describe who they want and see how many people match and the credits needed. Under the Credits card, a banner with Frank's animated glasses says the panel is on paid plans, with an Upgrade button; Start recruiting stays off | Start on the share page: [research-share-options.html?panel=v2-free](https://annab-glitch.github.io/Frank/research-share-options.html?panel=v2-free&v=20261210-5) · Modal only: [panel-setup-v2-free.html](https://annab-glitch.github.io/Frank/panel-setup-v2-free.html?v=20261210-5) |
 | **Panel Setup v2 · Not enough credits** | Panel Setup v2 for a paid user whose credits don't cover the interviews (demo balance: 60 credits). The Credits card says in red how many more credits are needed, with a Buy credits link; under the card, how many interviews their credits cover | Start on the share page: [research-share-options.html?panel=v2-credits](https://annab-glitch.github.io/Frank/research-share-options.html?panel=v2-credits&v=20261210-5) · Modal only: [panel-setup-v2-credits.html](https://annab-glitch.github.io/Frank/panel-setup-v2-credits.html?v=20261210-5) |
