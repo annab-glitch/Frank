@@ -285,7 +285,6 @@ button{font-family:inherit}
 .ps-cred{margin-top:24px;padding:16px;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 1px #ecebe7}
 .cred-note{margin-top:10px;font-size:13px;line-height:18px;color:var(--muted-fg)}
 .cred-note.low{color:#9a3412}
-.cred-note .note-fit{font:inherit;padding:0;border:0;background:none;cursor:pointer;color:var(--foreground);font-weight:500;text-decoration:underline;text-underline-offset:3px}
 .cred-note a{color:var(--foreground);font-weight:500;text-decoration:underline;text-underline-offset:3px}
 .ps-foot .ft-sum span{font-size:12px}
 
@@ -706,7 +705,7 @@ button{font-family:inherit}
 .ppl-wait .pw-row .pw-step{white-space:nowrap}
 .cred-upg{display:none}
 /* upgrade: its own small white box under the Credits card, styled like it */
-.ps-aside[data-short="true"] .cred-upg{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px 14px 12px 12px;border-radius:12px;background:var(--background);box-shadow:inset 0 0 0 1px var(--hair-2),var(--shadow-xs)}
+[data-plan="free"] .cred-upg{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px 14px 12px 12px;border-radius:12px;background:var(--background);box-shadow:inset 0 0 0 1px var(--hair-2),var(--shadow-xs)}
 .ps-aside[data-empty="true"] .cred-upg{display:none}
 .cred-upg .upg-ic{position:relative;width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:9999px;background:#ece1fd;color:#a555f9}  /* brand-secondary violet: custom-violet-200 circle, sparkle in brand-secondary-strong (custom-violet-600) */
 .cred-upg .upg-lock{position:absolute;right:-3px;bottom:-3px;width:18px;height:18px;display:grid;place-items:center;border-radius:9999px;background:var(--background);box-shadow:0 0 0 1px var(--hair-2),var(--shadow-xs);color:#37234f}
@@ -747,16 +746,6 @@ button{font-family:inherit}
 .ps-aside{margin-left:20px}
 @media (max-width:760px){.ps-form{border-right:0}.ps-aside{margin-left:16px}}
 
-/* Not enough credits: a red line in the Credits card says how many more are needed (no separate box) */
-html:not([data-plan="free"]) .ps-aside[data-short="true"] .cred-upg{display:none}
-.cred-note .need-more{display:block;margin-bottom:4px;color:#c4320a;font-weight:500}
-.cred-note .note-buy{font:inherit;padding:0;border:0;background:none;cursor:pointer;color:var(--foreground);font-weight:500;text-decoration:underline;text-underline-offset:3px}
-
-/* "Your N credits cover X interviews." sits under the Credits card */
-.cover-note{margin:8px 2px 0;font-size:13px;line-height:18px;color:var(--muted-fg)}
-.cover-note[hidden]{display:none}
-.cred-note .need-more{margin-bottom:0}
-
 /* No one matches: grey 0 and an info box asking to loosen the criteria */
 .ppl-zero{display:none}
 .ppl[data-zero="true"] .ppl-zero{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:12px 14px;border-radius:12px;background:#fdf6e7;box-shadow:inset 0 0 0 1px #f3dfb0;color:#5c3d00}
@@ -772,6 +761,16 @@ html:not([data-plan="free"]) .ps-aside[data-short="true"] .cred-upg{display:none
 /* v2: more room between a title and its input */
 .ps-field>.lab.t-row{margin-bottom:12px}
 #sec-how>h3{padding-bottom:10px}
+
+/* Not enough credits: cost, balance, what's missing in red, then one full-width Buy credits button (same as the agent panel) */
+.ps-aside[data-short="true"] #c-tot{color:var(--destructive)}
+.ps-cred .buy{display:none;width:100%;height:40px;margin-top:14px;gap:8px;background:var(--background);color:var(--foreground);box-shadow:inset 0 0 0 1px var(--hair-2),var(--shadow-xs)}
+.ps-aside[data-short="true"] .ps-cred .buy{display:flex}
+.ps-cred .buy .cred-ico{color:#f59e0b}  /* same star as the Credits title */
+.ps-cred .buy:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.ps-cred .buy:hover{background:var(--accent)}}
+[data-plan="free"] .c-bal-row{display:none}
+.ps-toast[popover]{top:auto;right:auto;margin:0;border:0;width:max-content;overflow:visible}
 </style>
 </head>
 <body>
@@ -878,12 +877,11 @@ html:not([data-plan="free"]) .ps-aside[data-short="true"] .cred-upg{display:none
 
         <div class="ps-cred" id="cred">
           <div class="sum-k t-row"><svg class="t-ico cred-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3c.5 5 3 8.5 9 9-6 .5-8.5 4-9 9-.5-5-3-8.5-9-9 6-.5 8.5-4 9-9z"/></svg><span>Credits</span></div>
-          <div class="sum-line" style="margin-top:12px"><span>Per interview</span><span id="c-per">5 credits</span></div>
-          <div class="sum-line"><span>Interviews</span><span id="c-l1">× 20</span></div>
-          <div class="sum-line tot"><span>Credits needed</span><span id="c-need">100 credits</span></div>
-          <p class="cred-note" id="c-note">140 credits left after this.</p>
+          <div class="sum-line" style="margin-top:12px"><span id="c-per">20 interviews × 5 credits</span><span id="c-need">100</span></div>
+          <div class="sum-line c-bal-row"><span>Your balance</span><span id="c-bal">60</span></div>
+          <div class="sum-line tot"><span id="c-tot-l">More credits needed</span><span id="c-tot">40</span></div>
+          <button type="button" class="nbtn buy" id="buy-btn"><svg class="cred-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3c.5 5 3 8.5 9 9-6 .5-8.5 4-9 9-.5-5-3-8.5-9-9 6-.5 8.5-4 9-9z"/></svg>Buy credits</button>
         </div>
-        <p class="cover-note" id="c-cover" hidden></p>
 
         <div class="cred-upg"><span class="upg-ic"><svg class="upg-spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3c.5 5 3 8.5 9 9-6 .5-8.5 4-9 9-.5-5-3-8.5-9-9 6-.5 8.5-4 9-9z"/></svg></span><div class="upg-t"><b id="upg-title">Not enough credits</b><span id="upg-sub">Top up to start recruiting</span></div><button type="button" class="nbtn" id="upg-btn">Buy credits</button></div>
 
@@ -1168,18 +1166,13 @@ html:not([data-plan="free"]) .ps-aside[data-short="true"] .cred-upg{display:none
 
     // credits
     const need = n * PER, left = BALANCE - need;
-    $("#c-per").textContent = PER + " credits"; $("#c-l1").textContent = "× " + n;
-    $("#c-need").textContent = $("#ft-need").textContent = fmt(need) + " credits";
-    const note = $("#c-note"), short = left < 0, fit = Math.floor(BALANCE / PER);
-    $(".ps-aside").dataset.short = short;
-    note.className = "cred-note";
-    note.innerHTML = !short ? `${fmt(left)} of ${fmt(BALANCE)} credits left after this.`
-      : `<span class="need-more">You need ${fmt(-left)} more credits. <button type="button" class="note-buy">Buy credits</button></span>`;
-    // what their credits do cover sits under the card, outside it
-    const cover = $("#c-cover");
-    cover.textContent = fit > 0 ? `Your ${fmt(BALANCE)} credits cover ${fit} interview${fit === 1 ? "" : "s"}.` : "You have no credits yet.";
-    cover.hidden = !short || isFree();
-    if (short) { $("#upg-title").textContent = `${fmt(-left)} credits short`; $("#upg-sub").textContent = `You have ${fmt(BALANCE)} credits`; }
+    $("#c-per").textContent = `${fmt(n)} interview${n === 1 ? "" : "s"} × ${PER} credits`;
+    $("#c-need").textContent = fmt(need); $("#ft-need").textContent = fmt(need) + " credits";
+    $("#c-bal").textContent = fmt(BALANCE);
+    $("#c-tot-l").textContent = isFree() ? "Credits needed" : left < 0 ? "More credits needed" : "Balance after";
+    $("#c-tot").textContent = fmt(isFree() ? need : Math.abs(left));
+    // no Buy credits when nobody matches: more credits wouldn't help
+    $(".ps-aside").dataset.short = left < 0 && people !== 0 && !isFree();
 
     // who
     $("#who-desc").textContent = a?.desc ? "“" + a.desc + "”" : ""; $("#who-desc").hidden = !a?.desc;
@@ -1329,8 +1322,13 @@ html:not([data-plan="free"]) .ps-aside[data-short="true"] .cred-upg{display:none
 
     countLater(seg);
   }
-  $("#c-note").addEventListener("click", e => { const b = e.target.closest(".note-fit"); if (!b) return; $("#n").value = b.dataset.n; update(); });
-  $("#c-note").addEventListener("click", e => { if (e.target.closest(".note-buy")) $("#upg-btn").click(); });
+  let buyT;
+  $("#buy-btn").addEventListener("click", () => {   // a popover, so the message shows above the open modal
+    const t = $("#toast"); $("#toastText").textContent = "Opening credits…"; clearTimeout(buyT);
+    if (t.showPopover) { t.popover = "manual"; if (!t.matches(":popover-open")) t.showPopover(); }
+    requestAnimationFrame(() => t.classList.add("show"));
+    buyT = setTimeout(() => { t.classList.remove("show"); buyT = setTimeout(() => t.removeAttribute("popover"), 300); }, 2400);
+  });
   $("#upg-btn").addEventListener("click", () => { const t = $("#toast"); $("#toastText").textContent = "Opening credits…"; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2400); });
   $("#ps-form").addEventListener("submit", e => {
     e.preventDefault();
